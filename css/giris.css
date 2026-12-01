@@ -54,3 +54,35 @@ body.acikSayfa #toast{background:#0e1116;color:#fff;border-color:#0e1116}
 
 body.acikSayfa .ops{color:#8a919c;font-weight:400}
 body.acikSayfa .ipucu{color:#8a919c;font-size:12.5px;margin-top:.35rem;line-height:1.45}
+
+/* V95: ana sayfa düzeni (giriş kartı yerine düğmeler + açılır pencere) */
+body.acikSayfa .kahraman{display:grid}
+body.acikSayfa .hAksiyon{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.8rem}
+body.acikSayfa .btn.buyuk{padding:.8rem 1.3rem;font-size:15px;border-radius:10px}
+body.acikSayfa .konsol{margin:0}
+/* fiyat kartları */
+body.acikSayfa .fiyatBolum{border-top:1px solid #eceef2;background:#fafbfc}
+body.acikSayfa .fbIc{max-width:1160px;margin:0 auto;padding:4rem 1.6rem 4.5rem}
+body.acikSayfa .fbIc h2{font-size:1.9rem;margin-bottom:.4rem}
+body.acikSayfa .fbAlt{color:#5d6572;margin-bottom:1.8rem}
+body.acikSayfa .fbNot{margin-top:1.2rem;font-size:14px;color:#5d6572}
+body.acikSayfa .pkGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+body.acikSayfa .pk{border:1px solid #e4e6eb;border-radius:14px;padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;background:#fff}
+body.acikSayfa .pk.on{border-color:#0e1116;box-shadow:0 0 0 1px #0e1116}
+body.acikSayfa .pk h3{font-size:1.15rem}
+body.acikSayfa .pk .fy{font-size:1.55rem;font-weight:600;letter-spacing:-.02em}
+body.acikSayfa .pk .fy small{font-size:13px;font-weight:450;color:#5d6572}
+body.acikSayfa .pk ul{list-style:none;padding:0;margin:.2rem 0 .8rem;color:#5d6572;font-size:14px;display:grid;gap:.35rem}
+body.acikSayfa .pk .btn{margin-top:auto;text-align:center}
+/* giriş / üye ol penceresi */
+.gm{position:fixed;inset:0;background:rgba(14,17,22,.5);z-index:90;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}
+.gm[hidden]{display:none}
+.gm .giris-kutu{position:relative;margin:auto}
+.gm .gKapat{position:absolute;right:.9rem;top:.6rem;background:none;border:0;color:#5d6572;font-size:1.7rem;cursor:pointer;line-height:1}
+.gm .sifreKap{position:relative}
+.gm .sifreKap .goz{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;font-size:13px;padding:.3rem .5rem;border-radius:6px}
+.gm .alan{margin-bottom:.9rem}
+.gm .alan label{display:block}
+.gm .alan input{width:100%}
+.gm .gonder{width:100%}
+@media(max-width:860px){body.acikSayfa .kahraman{padding-top:2.5rem}}

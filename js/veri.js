@@ -18,8 +18,8 @@
   function planListesi(a) {
     function md(m, v) { var L = (m || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); return L.length ? L : v; }
     function kota(l) { return +l ? 'Ayda ' + l + ' MP3 indirme' : 'Sınırsız MP3 indirme'; }
-    var ek = ['Otomatik ve manuel stüdyo', 'Seslendirmen olarak satış yapma hakkı (onay ile)'];
-    var L = [{ k: 'ucretsiz', ad: a.paket_ucretsiz_ad || 'Ücretsiz', fy: '0 TL', fiyat: 0, limit: +a.ucretsiz_indirme_limiti, md: md(a.paket_ucretsiz_md, ['Ayda ' + a.ucretsiz_indirme_limiti + ' MP3 indirme (deneme)', 'Otomatik ve manuel stüdyo', 'Spot ve paket program sipariş verme']) }];
+    var ek = ['Otomatik ve manuel stüdyo'];
+    var L = [{ k: 'ucretsiz', ad: a.paket_ucretsiz_ad || 'Ücretsiz', fy: '0 TL', fiyat: 0, limit: +a.ucretsiz_indirme_limiti, md: md(a.paket_ucretsiz_md, ['Ayda ' + a.ucretsiz_indirme_limiti + ' MP3 indirme (deneme)', 'Otomatik ve manuel stüdyo']) }];
     ['baslangic', 'standart', 'sinirsiz'].forEach(function (k) { var f = +a[k + '_fiyat'], lm = +a[k + '_limit']; L.push({ k: k, ad: a['paket_' + k + '_ad'] || PLAN_AD[k], fy: f.toLocaleString('tr-TR') + ' TL / yıl', fiyat: f, limit: lm, md: md(a['paket_' + k + '_md'], [kota(lm)].concat(ek)) }); });
     return L;
   }
@@ -99,11 +99,6 @@
       return n + 'Fırsatı kaçırmayın! Seçili ürünlerde yüzde yirmiye varan indirim, sadece bu hafta sonu. Detaylar için mağazamızı ziyaret edin ya da bizi arayın. Sesinizi duyuran marka: Ses Efekti.';
     },
     jingleUret: async function () { throw new Error('Otomatik jingle bu denemede kapalı.'); },
-    odemeBaslat: async function () { throw new Error('Kartla ödeme deneme modunda kapalı.'); },
-    siparisVer: async function (s) { var o = await demo.oturum(), l = LS.oku('siparisler', []); var k = Object.assign({ id: uid(), user_id: o && o.id, durum: 'yeni', sonuc_url: '', created_at: new Date().toISOString() }, s); l.push(k); LS.yaz('siparisler', l); return k; },
-    siparislerim: async function () { var o = await demo.oturum(); return LS.oku('siparisler', []).filter(function (x) { return o && x.user_id === o.id; }).reverse(); },
-    siparisTum: async function () { return LS.oku('siparisler', []).reverse(); },
-    siparisGuncelle: async function (id, d) { var l = LS.oku('siparisler', []), k = l.find(function (x) { return x.id === id; }); if (k) Object.assign(k, d); LS.yaz('siparisler', l); },
     liste: async function (t) { return bellek[t].filter(function (x) { return x.aktif !== false; }); },
     hepsi: async function (t) { return bellek[t].slice(); },
     ekle: async function (t, meta, dosya) { var k = Object.assign({ id: uid(), aktif: true, url: URL.createObjectURL(dosya) }, meta); bellek[t].push(k); return k; },
@@ -117,19 +112,6 @@
       return { toplam: top, satirlar: r.slice(bas, bas + o.adet).map(function (u) { return { id: u.id, email: u.email, ad: u.ad, telefon: u.telefon || '', role: u.role, plan: planKey(u.plan), plan_bitis: u.plan_bitis, odendi: !!u.odendi, odeme_tarihi: u.odeme_tarihi || null, created_at: u.created_at, bu_ay_indirme: ind.filter(function (x) { return x.user_id === u.id && x.t >= ayBasi(); }).length, toplam_indirme: ind.filter(function (x) { return x.user_id === u.id; }).length, fatura_tur: (function () { var b = LS.oku('basvurular', []).filter(function (x) { return x.user_id === u.id && x.fatura; }).pop(); return b ? b.fatura.tur : null; })() }; }) };
     },
     uyeGuncelle: async function (id, d) { var l = LS.oku('uyeler', []); var u = l.find(function (x) { return x.id === id; }); if (u) Object.assign(u, d); LS.yaz('uyeler', l); },
-    svBen: async function () { return null; },
-    svBasvuru: async function () { throw new Error('Seslendirmen başvurusu yalnız canlı sitede çalışır.'); },
-    svGuncelle: async function () { throw new Error('Yalnız canlı sitede çalışır.'); },
-    svSiparisleri: async function () { return []; },
-    svTeslim: async function () { throw new Error('Yalnız canlı sitede çalışır.'); },
-    svProgramEkle: async function () { throw new Error('Yalnız canlı sitede çalışır.'); },
-    svProgramlarim: async function () { return []; },
-    teslimUrl: async function () { throw new Error('Yalnız canlı sitede çalışır.'); },
-    musteriOnayla: async function () { throw new Error('Yalnız canlı sitede çalışır.'); },
-    svTum: async function () { return []; },
-    svKarar: async function () { throw new Error('Yalnız canlı sitede çalışır.'); },
-    hakedisListesi: async function () { return []; },
-    hakedisOde: async function () { throw new Error('Yalnız canlı sitede çalışır.'); },
     ozet: async function () {
       var l = LS.oku('uyeler', []), ind = LS.oku('indirmeler', []);
       return { uye: l.length, premium: l.filter(function (u) { return planKey(u.plan) !== 'ucretsiz'; }).length, bekleyen: LS.oku('basvurular', []).filter(function (x) { return x.durum === 'beklemede'; }).length, bu_ay: ind.filter(function (x) { return x.t >= ayBasi(); }).length, ses: bellek.sesler.length, muzik: bellek.muzikler.length };
@@ -176,13 +158,6 @@
       if (r.error) throw new Error('Yapay zeka bağlantısı henüz kurulmadı ya da yanıt vermedi.');
       if (r.data && r.data.hata) throw new Error(r.data.hata); return (r.data && r.data.yanit) || 'Yanıt alınamadı.';
     },
-    odemeBaslat: async function (siparisId) {
-      var r = await sb.functions.invoke('clever-task', { body: { siparis_id: siparisId } });
-      if (r.error) throw new Error('Kartla ödeme şu an başlatılamadı. Havale ile ödeyebilirsiniz.');
-      if (r.data && r.data.hata) throw new Error(r.data.hata);
-      if (!r.data || !r.data.url) throw new Error('Kartla ödeme şu an başlatılamadı.');
-      return r.data.url;
-    },
     jingleUret: async function (soz) {
       var r = await sb.functions.invoke('swift-service', { body: { islem: 'jingle', soz: soz } });
       if (r.error) throw new Error('Jingle şu an üretilemedi.');
@@ -190,10 +165,6 @@
       if (!r.data || !r.data.ses) throw new Error('Jingle şu an üretilemedi.');
       return 'data:' + (r.data.mime || 'audio/mpeg') + ';base64,' + r.data.ses;
     },
-    siparisVer: async function (s) { var o = await canliApi.oturum(); if (!o) throw new Error('Giriş yapmalısınız.'); return hata(await sb.from('siparisler').insert(Object.assign({ user_id: o.id }, s)).select().single()); },
-    siparislerim: async function () { var o = await canliApi.oturum(); return hata(await sb.from('siparisler').select('*').eq('user_id', o.id).order('created_at', { ascending: false })); },
-    siparisTum: async function () { return hata(await sb.from('siparisler').select('*').order('created_at', { ascending: false })); },
-    siparisGuncelle: async function (id, d) { hata(await sb.from('siparisler').update(d).eq('id', id)); },
     liste: async function (t) { return hata(await sb.from(t).select('*').eq('aktif', true).order('ad')); },
     hepsi: async function (t) { return hata(await sb.from(t).select('*').order('created_at', { ascending: false })); },
     ekle: async function (t, meta, dosya) {
@@ -209,35 +180,6 @@
       hata(await sb.from(t).delete().eq('id', id));
     },
     url: async function (k, t) { var r = await sb.storage.from(t).createSignedUrl(k.dosya_yolu, 120); if (r.error) throw new Error(r.error.message); return r.data.signedUrl; },
-    /* V92 seslendirmen */
-    svBen: async function () { var o = await canliApi.oturum(); if (!o) return null; var r = await sb.from('seslendirmenler').select('*').eq('user_id', o.id).maybeSingle(); if (r.error) throw new Error(r.error.message); return r.data; },
-    svBasvuru: async function (d, dosya) {
-      var o = await canliApi.oturum(); if (!o) throw new Error('Giriş yapmalısınız.');
-      var yol = o.id + '/' + Date.now() + '_' + dosya.name.replace(/[^\w.\-]+/g, '_');
-      var u = await sb.storage.from('sesler').upload(yol, dosya, { contentType: dosya.type }); if (u.error) throw new Error(u.error.message);
-      var r = await sb.from('seslendirmenler').insert(Object.assign({ user_id: o.id, dosya_yolu: yol, komisyon_kabul: true }, d)).select().single();
-      if (r.error) throw new Error(/row-level|policy/i.test(r.error.message) ? 'Başvuru için geçerli bir yıllık üyeliğiniz olmalı.' : r.error.message);
-      bildir('Yeni seslendirmen başvurusu: ' + d.ad, { Ad: d.ad, Eposta: o.email, Telefon: d.telefon || '' }); return r.data;
-    },
-    svGuncelle: async function (d) { hata(await sb.rpc('seslendirmen_guncelle', { p_aciklama: d.aciklama || null, p_fiyat: d.fiyat_tl || null, p_teslim: d.teslim_saat || null, p_iban: d.iban || null, p_sahip: d.hesap_sahibi || null })); },
-    svSiparisleri: async function () { return hata(await sb.rpc('seslendirmen_siparisleri')); },
-    svTeslim: async function (id, dosya) {
-      var o = await canliApi.oturum(); var yol = o.id + '/' + id + '_' + Date.now() + '_' + dosya.name.replace(/[^\w.\-]+/g, '_');
-      var u = await sb.storage.from('teslimat').upload(yol, dosya, { contentType: dosya.type }); if (u.error) throw new Error(u.error.message);
-      hata(await sb.rpc('teslim_yukle', { p_id: id, p_yol: yol }));
-    },
-    svProgramEkle: async function (m, dosya) {
-      var o = await canliApi.oturum(); var yol = o.id + '/' + Date.now() + '_' + dosya.name.replace(/[^\w.\-]+/g, '_');
-      var u = await sb.storage.from('sesler').upload(yol, dosya, { contentType: dosya.type }); if (u.error) throw new Error(u.error.message);
-      return hata(await sb.rpc('program_ekle', { p_ad: m.ad, p_aciklama: m.aciklama || null, p_fiyat: m.fiyat_tl || null, p_sure: m.sure_dk || null, p_anons: m.anons_sayisi || null, p_aralik: m.aralik || null, p_teslim: m.teslim_saat || null, p_yol: yol }));
-    },
-    svProgramlarim: async function () { var o = await canliApi.oturum(); return hata(await sb.from('sesler').select('*').eq('seslendirmen_id', o.id).eq('tur', 'program').order('created_at', { ascending: false })); },
-    teslimUrl: async function (yol) { var r = await sb.storage.from('teslimat').createSignedUrl(yol, 300); if (r.error) throw new Error(r.error.message); return r.data.signedUrl; },
-    musteriOnayla: async function (id) { hata(await sb.rpc('musteri_onayla', { p_id: id })); },
-    svTum: async function () { return hata(await sb.from('seslendirmenler').select('*').order('created_at', { ascending: false })); },
-    svKarar: async function (id, onay) { hata(await sb.rpc('seslendirmen_karar', { p_id: id, p_onay: onay })); },
-    hakedisListesi: async function () { return hata(await sb.rpc('hakedis_listesi')); },
-    hakedisOde: async function (uid_) { return hata(await sb.rpc('hakedis_ode', { p_user: uid_ })); },
     uyeler: async function (o) {
       var r = hata(await sb.rpc('uye_listesi', { p_ara: o.ara || '', p_plan: o.plan || '', p_sayfa: o.sayfa || 0, p_adet: o.adet }));
       return r;

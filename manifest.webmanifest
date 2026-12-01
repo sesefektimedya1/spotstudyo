@@ -1,7 +1,7 @@
 {
   "name": "Ses Efekti Spot Stüdyo",
   "short_name": "Ses Efekti",
-  "description": "Radyo ve TV spotlarını kendin yap, otomatik kurgulat ya da bize gönder.",
+  "description": "Radyo ve TV spotlarını kendin yap, otomatik kurgulat.",
   "lang": "tr",
   "start_url": "studyo",
   "scope": "./",

@@ -86,3 +86,7 @@ body.acikSayfa .pk .btn{margin-top:auto;text-align:center}
 .gm .alan input{width:100%}
 .gm .gonder{width:100%}
 @media(max-width:860px){body.acikSayfa .kahraman{padding-top:2.5rem}}
+
+/* V96: logo yazısı hizası */
+body.acikSayfa .ust .logo b{top:0}
+body.acikSayfa .ust .logo span{font-size:.95em}

@@ -99,6 +99,7 @@
       return n + 'Fırsatı kaçırmayın! Seçili ürünlerde yüzde yirmiye varan indirim, sadece bu hafta sonu. Detaylar için mağazamızı ziyaret edin ya da bizi arayın. Sesinizi duyuran marka: Ses Efekti.';
     },
     jingleUret: async function () { throw new Error('Otomatik jingle bu denemede kapalı.'); },
+    odemeBaslat: async function () { throw new Error('Kartla ödeme deneme modunda kapalı.'); },
     liste: async function (t) { return bellek[t].filter(function (x) { return x.aktif !== false; }); },
     hepsi: async function (t) { return bellek[t].slice(); },
     ekle: async function (t, meta, dosya) { var k = Object.assign({ id: uid(), aktif: true, url: URL.createObjectURL(dosya) }, meta); bellek[t].push(k); return k; },
@@ -157,6 +158,13 @@
       var r = await Promise.race([sb.functions.invoke('swift-service', { body: { mesajlar: mesajlar, tur: tur } }), new Promise(function (_, no) { setTimeout(function () { no(new Error('Yapay zeka çok geç yanıt verdi. Lütfen tekrar deneyin.')); }, 60000); })]);
       if (r.error) throw new Error('Yapay zeka bağlantısı henüz kurulmadı ya da yanıt vermedi.');
       if (r.data && r.data.hata) throw new Error(r.data.hata); return (r.data && r.data.yanit) || 'Yanıt alınamadı.';
+    },
+    odemeBaslat: async function (basvuruId) {
+      var r = await sb.functions.invoke('clever-task', { body: { basvuru_id: basvuruId } });
+      if (r.error) throw new Error('Kartla ödeme şu an başlatılamadı. Havale ile ödeyebilirsiniz.');
+      if (r.data && r.data.hata) throw new Error(r.data.hata);
+      if (!r.data || !r.data.url) throw new Error('Kartla ödeme şu an başlatılamadı.');
+      return r.data.url;
     },
     jingleUret: async function (soz) {
       var r = await sb.functions.invoke('swift-service', { body: { islem: 'jingle', soz: soz } });

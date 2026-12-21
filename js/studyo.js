@@ -314,6 +314,7 @@
 
   /* ---------- Çalma ---------- */
   function durdur() { if (S.cal && S.calP) { var q = S.calP; q.durYer = S.imlecCal; q.durAnahtar = q.imlec + '|' + (q.sec ? q.sec.join() : ''); } if (S.cal) { try { S.cal.onended = null; S.cal.stop(); } catch (e) {} S.cal = null; } var pp = S.calP; S.calP = null; oynatIk(0); if (pp && pp.el.isConnected) ciz(pp); guncelle(); }
+  function sesKilitAc() { try { var c = ac(), b = c.createBuffer(1, 1, SR), q = c.createBufferSource(); q.buffer = b; q.connect(c.destination); q.start(0); } catch (e) {} }
   function calDizi(L, R, p, bas, onBitti) {
     if (kayit) return toast('Kayıt sürüyor. Önce durdurun');
     durdur(); if (p) p.durYer = null; if (!L.length) return; var c = ac(), n = L.length - bas; if (n < 100) { bas = 0; n = L.length; }
@@ -1416,20 +1417,23 @@
     var k = S.kut[tur][i], key = tur + i; if (S.cache[key]) return S.cache[key];
     mesaj('Yükleniyor…'); var u = await Veri.url(k, tur), r = await fetch(u), b = await coz(await r.arrayBuffer()), s = stereoAl(b); mesaj(''); S.cache[key] = s; return s;
   }
+  var MIX = { ses: 0, muzik: 0, adim: 1.5, taban: 3 }; /* taban: müzik varsayılan olarak 3 dB daha kısık */
+  function mixUygula() { if (S.z && S.z.muzik) S.z.muzik.altDb = (S.z.muzik.altDb == null ? 10 : S.z.muzik.altDb) + MIX.taban + MIX.ses * MIX.adim - MIX.muzik * MIX.adim; }
+  function mixYaz() { var a = $('#mixSes'), b = $('#mixMuzik'); function f(n) { return n > 0 ? '+' + n : String(n); } if (a) a.textContent = f(MIX.ses); if (b) b.textContent = f(MIX.muzik); }
   async function oto(yeniden) {
     var pv = $('#otoSes').value, p = S.pen.filter(function (z) { return 'p' + z.id === pv; })[0]; if (!p) return toast('Önce bir ses yükleyin, kaydedin ya da listeden seçin');
     if (S.mesgul) return; S.mesgul = true; mesaj('Hazırlanıyor…'); await bekle();
     try {
       var muzik = null, mv = $('#otoMuzik').value;
       if (mv[0] === 'k') muzik = await bankaDizi('muzikler', +mv.slice(1)); else if (mv[0] === 'p') { var mp = S.pen.filter(function (z) { return 'p' + z.id === mv; })[0]; if (mp) muzik = { L: mp.L, R: mp.R }; }
-      var iz = S.z.gurultu.iz; S.tarzNo = yeniden ? S.tarzNo + 1 : 0; var T = Motor.TARZ[S.tarzNo % Motor.TARZ.length];
+      var iz = S.z.gurultu.iz; S.tarzNo = yeniden === 'ayni' ? Math.max(0, S.tarzNo) : yeniden ? S.tarzNo + 1 : 0; if (yeniden !== 'ayni') { MIX.ses = 0; MIX.muzik = 0; mixYaz(); } var T = Motor.TARZ[S.tarzNo % Motor.TARZ.length];
       var ham = mono(p.L, p.R), zem = Motor.istatistik(ham, SR).zeminDb, tm = zem > -34 ? 'cokguclu' : 'guclu'; /* HER SESE güçlü dip ses temizliği uygulanır (en az 'guclu') */
       S.z = Motor.tarzUygula(S.z, Object.assign({}, T, { temizle: tm })); S.z.gurultu.iz = S.iz || iz || null;
       if (S.tarzNo >= Motor.TARZ.length) { var j = function (a) { return (Math.random() - 0.5) * 2 * a; }; S.z.muzik.altDb += j(1); S.z.muzik.yuksel = Math.max(0, S.z.muzik.yuksel + j(1)); S.z.muzik.giris = Math.max(0.5, S.z.muzik.giris + j(0.5)); }
-      var bt = $('#otoBitis').value; if (bt) S.z.muzik.bitis = bt;
+      var bt = $('#otoBitis').value; if (bt) S.z.muzik.bitis = bt; mixUygula();
       hedefUygula(); $('#tarzAd').textContent = T.ad + (S.tarzNo >= Motor.TARZ.length ? ' (ince ayar)' : '');
       S.sonuc = Motor.uret(ham, SR, muzik, S.z); S.sonucAd = p.ad; S.sonuc.zeminOnce = zem; S.sonuc.zeminSonra = Motor.istatistik(S.sonuc.islenmis, SR).zeminDb;
-      if (S.sonuc.zeminSonra > -62 && tm !== 'cokguclu') { /* dip ses hâlâ duyulur: daha güçlü ikinci tur */ S.z = Motor.tarzUygula(S.z, Object.assign({}, T, { temizle: 'cokguclu' })); S.z.gurultu.iz = S.iz || iz || null; if (bt) S.z.muzik.bitis = bt; hedefUygula(); S.sonuc = Motor.uret(ham, SR, muzik, S.z); S.sonucAd = p.ad; S.sonuc.zeminOnce = zem; S.sonuc.zeminSonra = Motor.istatistik(S.sonuc.islenmis, SR).zeminDb; }
+      if (S.sonuc.zeminSonra > -62 && tm !== 'cokguclu') { /* dip ses hâlâ duyulur: daha güçlü ikinci tur */ S.z = Motor.tarzUygula(S.z, Object.assign({}, T, { temizle: 'cokguclu' })); S.z.gurultu.iz = S.iz || iz || null; if (bt) S.z.muzik.bitis = bt; mixUygula(); hedefUygula(); S.sonuc = Motor.uret(ham, SR, muzik, S.z); S.sonucAd = p.ad; S.sonuc.zeminOnce = zem; S.sonuc.zeminSonra = Motor.istatistik(S.sonuc.islenmis, SR).zeminDb; }
       if (telefonMu() && S.sonuc && !muzik) { try { var sz = sessizlikSifirla({ L: S.sonuc.L, R: S.sonuc.R }); if (sz) { S.sonuc.L = sz.L; S.sonuc.R = sz.R; } } catch (ez) {} } /* telefon: baştaki ve sondaki dip ses tam sessizlik */
       sonucCiz(); calDizi(S.sonuc.L, S.sonuc.R, null, 0);
       var sk = $('#otoSonuc'); if (sk && sk.scrollIntoView) sk.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1486,6 +1490,7 @@
     var b = e.target.closest ? e.target.closest('[data-b]') : null; if (!b) return; var i = +b.dataset.i, v = b.dataset.b;
     try {
       if (v === 'cal') {
+        ac(); sesKilitAc(); /* tarayıcı izni: indirmeden ÖNCE, tıklama anında */
         var key = b.dataset.t + i;
         if (S.mzCal === key && S.cal && S.cal === S.mzKaynak) { durdur(); S.mzCal = null; BZ.son = null; bankaCiz(); return; }
         if (BZ.yuk) return; BZ.yuk = true;
@@ -1863,7 +1868,9 @@
   }
   function dzBagla(id, secId) { var el = $(id); ['dragenter', 'dragover'].forEach(function (ev) { el.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); el.classList.add('uzerinde'); }); }); el.addEventListener('dragleave', function () { el.classList.remove('uzerinde'); }); el.addEventListener('drop', function (e) { e.preventDefault(); e.stopPropagation(); el.classList.remove('uzerinde'); birakIsle(e.dataTransfer && e.dataTransfer.files, secId); }); }
   dzBagla('#dzSes', '#otoSes'); dzBagla('#dzMuzik', '#otoMuzik');
-  $('#otoBtn').onclick = function () { oto(false); }; $('#yenidenBtn').onclick = function () { oto(true); };
+  $('#otoBtn').onclick = function () { oto(false); };
+  function mixDeg(k, d) { if (!S.sonuc) return; if (!$('#otoMuzik').value) return toast('Müzik seçili değil; ses ve müzik dengesi için önce müzik seçin'); MIX[k] = Math.max(-6, Math.min(6, MIX[k] + d)); mixYaz(); if (S.mesgul) return; oto('ayni'); }
+  $('#sesAz').onclick = function () { mixDeg('ses', -1); }; $('#sesCok').onclick = function () { mixDeg('ses', 1); }; $('#muzAz').onclick = function () { mixDeg('muzik', -1); }; $('#muzCok').onclick = function () { mixDeg('muzik', 1); }; $('#yenidenBtn').onclick = function () { oto(true); };
   $('#sonucDur').onclick = function () { durdur(); };
   $('#sonucCal').onclick = function () { if (!S.sonuc) return toast('Önce “Otomatik hazırla”ya basın'); if (S.cal) durdur(); else calDizi(S.sonuc.L, S.sonuc.R, null, 0); };
   (function () {

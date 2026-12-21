@@ -108,3 +108,22 @@ body.st:not(.tManuel) .sekmeler .hizli{display:none}
 
 #p-oto #mCalSec{margin-left:auto;margin-right:.5rem}
 #p-oto #mCalSec.cal{background:#ff6a1f}
+
+/* V97: düğme renkleri (yerleşim ve ölçüler değişmedi) */
+#p-oto #otoKayit{background:#d93025;border-color:#d93025;color:#fff}
+#p-oto #otoKayit:hover{background:#b8261c;border-color:#b8261c}
+#p-oto #otoMikSec{background:#4b5563;border-color:#4b5563;color:#fff}
+#p-oto #otoMikSec:hover{background:#374151;border-color:#374151}
+#p-oto .muzikKutu summary{background:#f26b1d;color:#fff;border-radius:12px}
+#p-oto .muzikKutu summary::after{color:#fff}
+#p-oto .muzikKutu[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+#p-oto #otoMuzikAc{background:#0b0b0f;border-color:#0b0b0f;color:#fff}
+#p-oto #otoMuzikAc:hover{background:#2a2d34;border-color:#2a2d34}
+#p-oto #dzMuzik{background:#e5e7eb;border-color:#c9ced6}
+#p-oto #dzMuzik small{color:#374151}
+/* ses / müzik dengesi */
+#p-oto .mixSatir{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;justify-content:center}
+#p-oto .mixGrup{display:flex;align-items:center;gap:.45rem}
+#p-oto .mixGrup span{font-size:13px;color:#6b7280;min-width:2.8rem}
+#p-oto .mixGrup b{min-width:1.8rem;text-align:center;font-size:14px}
+#p-oto .mixGrup .btn.kucuk{width:40px;padding:.3rem 0;font-size:18px;line-height:1}

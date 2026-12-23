@@ -1,0 +1,66 @@
+/* Ses Efekti ana ekran: ne yapmak istiyorsun? */
+(async function () {
+  'use strict';
+  var o = await korumali('ana'); if (!o) return;
+  var IK = {
+    bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+    sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+    cut: '<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 18M8 15.5L20 6"/>',
+    play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>'
+  };
+  var K = [
+    { id: 'hizli', grup: 'Ses', ad: 'Hızlı spot', ik: 'bolt', renk: '#e03a2c', ozet: 'Sesini kaydet ya da yükle, müziği seç. Tek tuşla radyoya hazır çıkar.', et: ['Kaydet', 'Müzik seç', 'Radyoya hazır'], git: 'studyo#oto', talep: 'Radyo spotu',
+      ozBaslik: 'Hızlı spot', ozAlt: 'Radyo spotu, televizyon spotu ve santral anonsu hazırlamak isteyenler için.',
+      oz: ['Sesini mikrofonla kaydet ya da dosya olarak yükle', 'Gürültüyü temizler, sesi dengeler', 'Müziği kütüphaneden seç ya da kendi müziğini yükle, sesin altına kendiliğinden oturur', 'Radyo, televizyon ya da santral için doğru ses seviyesinde çıkarır', 'Beğenmezsen “Başka bir tarz dene” ile yeni bir karışım üretir'] },
+    { id: 'manuel', grup: 'Ses', ad: 'Manuel stüdyo', ik: 'sliders', renk: '#7a1d57', ozet: 'Kırp, gürültüyü temizle, efekt ve ses ayarlarını kendin yap.', et: ['Kırp', 'Gürültü temizle', 'Efektler'], git: 'studyo#manuel', talep: 'Radyo spotu',
+      ozBaslik: 'Manuel stüdyo', ozAlt: 'Sesin üzerinde adım adım kendin çalışmak isteyenler için.',
+      oz: ['Dalga formu üzerinde kayıt, kırpma ve birleştirme', 'Gürültü azaltma, ton ayarı, kompresör ve çok sayıda ses efekti', 'Müzik karışımı ve ses seviyesi ayarı', 'Türkçe menüler', 'MP3, WAV ya da santral dosyası olarak dışa aktarma'] },
+    { id: 'otomatik', grup: 'Video', ad: 'Otomatik kurgu', ik: 'bolt', renk: '#f26b1d', ozet: 'Videolarını yükle, efekt ve müzikle hazır kurgulansın.', et: ['Yükle', 'Müzik', 'Hazır şablonlar'], git: 'video#otomatik', talep: 'Tanıtım videosu',
+      ozBaslik: 'Otomatik kurgu', ozAlt: 'Telefonunda ya da bilgisayarında video hazırlamak isteyenler için. Videolar cihazından çıkmaz.',
+      oz: ['Telefonundan videolarını seç, gerisini Kolay kurgu yapsın', 'Müzik ve başlık ekler, süreyi ayarlar', 'Dikey (Reels, Shorts), yatay ve kare boyutlar', 'MP4 olarak indirilir'] },
+    { id: 'elle', grup: 'Video', ad: 'Elle kurgu', ik: 'cut', renk: '#5a2a0a', ozet: 'Efekt, geçiş, yazı ve renkle kendin kurgula.', et: ['Efekt', 'Geçiş', 'Yazı', 'Renk'], git: 'video#elle', talep: 'Tanıtım videosu',
+      ozBaslik: 'Elle kurgu', ozAlt: 'Telefonunda ya da bilgisayarında video hazırlamak isteyenler için. Videolar cihazından çıkmaz.',
+      oz: ['Videolarını zaman çizelgesinde kesip birleştir, yazı ekle', 'Efekt, geçiş ve renk ayarları', 'Logonu videoya ekle', 'Dikey, yatay ve kare boyutlar, MP4 indirme'] }
+  ];
+  var d = { limit: 5 }; try { d = await Veri.hakDurumu(); } catch (e) {}
+  var pro = Veri.isPro(o.plan), lim = d.limit > 0 ? d.limit : null;
+  var fiyatMetin = '<b>' + (pro ? esc(Veri.planAd(o.plan)) : 'Ücretsiz') + '</b>' + (lim ? '<span class="gr"> · ayda ' + lim + ' indirme</span>' : '<span class="gr"> · sınırsız indirme</span>');
+  function kartHtml(k) {
+    return '<div class="aKart" data-k="' + k.id + '"><div class="aUst"><div class="aIk" style="background:' + k.renk + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IK[k.ik] + '</svg></div><div><h3>' + esc(k.ad) + (k.yakinda ? '<span class="aYak">Yakında</span>' : '') + '</h3></div></div>' +
+      '<p>' + esc(k.ozet) + '</p><div class="aEt">' + k.et.map(function (e) { return '<span>' + esc(e) + '</span>'; }).join('') + '</div>' +
+      '<div class="aAlt"><div class="aS1">' + fiyatMetin + '<button type="button" class="aOz" data-oz="' + k.id + '">Özellikler</button></div>' +
+      '<div class="aS2"><button type="button" class="aTl" data-tl="' + k.id + '">Bizden talep et</button><a class="aAc" href="' + k.git + '">Aç ›</a></div></div></div>';
+  }
+  var grup = function (ad) { return '<section class="anaGrup"><h2>' + ad + '</h2><div class="anaUc">' + K.filter(function (k) { return k.grup === ad; }).map(kartHtml).join('') + '</div></section>'; };
+  $('#kartlar').innerHTML = grup('Ses') + grup('Video');
+  $('#kartlar').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-oz],[data-tl]'); if (!b) return;
+    if (b.dataset.tl) { var k = K.filter(function (x) { return x.id === b.dataset.tl; })[0]; return talepAc(k.talep, 'ana-' + k.id); }
+    var z = K.filter(function (x) { return x.id === b.dataset.oz; })[0], p = document.createElement('div'); p.className = 'mdlPerde';
+    p.innerHTML = '<div class="mdl" role="dialog" aria-modal="true"><button type="button" class="mdlKapat" aria-label="Kapat">×</button><h3>' + esc(z.ozBaslik) + '</h3><p class="mdlAlt">' + esc(z.ozAlt) + '</p><ul class="ozListe">' + z.oz.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<div class="mdlEylem"><button type="button" class="btn" data-t="1">Bizden talep et</button>' + (z.yakinda ? '' : '<a class="btn ana" href="' + z.git + '" style="text-decoration:none">Aç</a>') + '</div></div>';
+    document.body.appendChild(p); document.body.classList.add('mdlAcik');
+    function kapat() { p.remove(); document.body.classList.remove('mdlAcik'); }
+    p.querySelector('.mdlKapat').onclick = kapat; p.addEventListener('mousedown', function (ev) { if (ev.target === p) kapat(); });
+    p.querySelector('[data-t]').onclick = function () { kapat(); talepAc(z.talep, 'ana-' + z.id); };
+  });
+  /* Projelerim: bu tarayıcıda kayıtlı çalışmalar */
+  var SR = 44100;
+  function bosProje() { $('#projeler').innerHTML = '<div class="projBos">Henüz kayıtlı bir çalışman yok. Bir spot hazırlayıp “Kaydet” dediğinde burada görünür.</div>'; }
+  function sureMetin(sn) { sn = Math.round(sn); return Math.floor(sn / 60) + ':' + ('0' + (sn % 60)).slice(-2); }
+  function dalga(c, L) {
+    var w = c.width = 300, h = c.height = 104, g = c.getContext('2d'), n = 60, adim = Math.max(1, Math.floor(L.length / n)); g.fillStyle = 'rgba(255,255,255,.85)';
+    for (var i = 0; i < n; i++) { var mx = 0; for (var j = i * adim; j < Math.min(L.length, (i + 1) * adim); j += 40) { var a = Math.abs(L[j]); if (a > mx) mx = a; } var bh = Math.max(3, Math.min(h * .7, mx * h * 1.1)); g.fillRect(8 + i * 4.8, (h - bh) / 2, 3, bh); }
+  }
+  try {
+    var db = await new Promise(function (res, rej) { var r = indexedDB.open('spotstudyo', 1); r.onupgradeneeded = function () { r.result.createObjectStore('calisma', { keyPath: 'ad' }); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; });
+    var L = await new Promise(function (res, rej) { var q = db.transaction('calisma', 'readonly').objectStore('calisma').getAll(); q.onsuccess = function () { res(q.result || []); }; q.onerror = function () { rej(q.error); }; });
+    L.sort(function (a, b) { return b.t - a.t; });
+    if (!L.length) bosProje(); else {
+      $('#projeler').innerHTML = '<div class="projGrid">' + L.slice(0, 8).map(function (z, i) { return '<button type="button" class="proj" data-p="' + i + '"><div class="th"><canvas></canvas><em>' + sureMetin(z.L.length / SR) + '</em></div><div class="tx"><b>' + esc(z.ad) + '</b><small>Ses · ' + new Date(z.t).toLocaleDateString('tr-TR') + '</small></div></button>'; }).join('') + '</div>';
+      $$('#projeler .proj').forEach(function (b, i) { dalga(b.querySelector('canvas'), L[i].L); b.onclick = function () { try { sessionStorage.setItem('projeAc', L[i].ad); } catch (e) {} location.href = 'studyo#manuel'; }; });
+    }
+  } catch (e) { bosProje(); }
+  var tl = ['Prodüksiyoncu', 'Seslendirmen', 'Radyocu', 'YouTuber ve influencer', 'Emlakçı', 'Turizm ve vlog', 'Amatör şarkıcı', 'Küçük işletme'];
+  $('#kimler').innerHTML = tl.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
+})();

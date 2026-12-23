@@ -2,7 +2,7 @@
   var o = await korumali('yonetim', true); if (!o) return;
   var ic = $('#icerik'), SAYFA = 25, durum = { sayfa: 0, ara: '', plan: '' };
   $$('#sekme button').forEach(function (b) { b.onclick = function () { $$('#sekme button').forEach(function (x) { x.classList.remove('acik'); }); b.classList.add('acik'); ac(b.dataset.s); }; });
-  function ac(s) { try { var p = ({ ozet: ozet, basvuru: basvuru, geri: geri, uyeler: uyeler, kutup: kutupSayfa, ayar: ayar })[s](); if (p && p.catch) p.catch(hataGoster); } catch (e) { hataGoster(e); } }
+  function ac(s) { try { var p = ({ ozet: ozet, basvuru: basvuru, geri: geri, uyeler: uyeler, kutup: kutupSayfa, ayar: ayar, talep: talepSayfa })[s](); if (p && p.catch) p.catch(hataGoster); } catch (e) { hataGoster(e); } }
   function hataGoster(e) { var m = (e && e.message) || String(e); ic.innerHTML = '<div class="kart"><b>Bu sayfa açılamadı.</b><div class="sol" style="margin:.4rem 0">' + esc(/relation|does not exist|schema cache|42P01/i.test(m) ? 'Supabase’de bu bölümün tablosu kurulmamış. İlgili kurulum SQL dosyasını SQL Editor’de çalıştırın.' : m) + '</div><div class="sol" style="font-size:12px">' + esc(m) + '</div></div>'; }
 
   function tl(n) { return Number(n || 0).toLocaleString('tr-TR') + ' TL'; }
@@ -41,6 +41,20 @@
       tr.querySelector('.ok').onclick = function () { karar(true); }; tr.querySelector('.red').onclick = function () { karar(false); };
     });
   }
+
+  async function talepSayfa() {
+    var L = await Veri.talepTum(), DR = { yeni: 'Yeni', arandi: 'Arandı', tamam: 'Tamamlandı', iptal: 'İptal' };
+    ic.innerHTML = '<div class="kart"><h3 style="margin-bottom:.8rem">Prodüksiyon talepleri</h3>' + (L.length ? L.map(function (x) {
+      return '<div class="tpSatir" data-id="' + esc(x.id) + '" style="padding:.9rem 0;border-bottom:1px solid var(--cizgi)"><div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:baseline"><span class="etiket">' + esc(x.konu || '') + '</span><b>' + esc(x.ad || '') + '</b><a href="tel:' + esc(x.telefon || '') + '">' + esc(x.telefon || '') + '</a>' + (x.eposta ? '<span>' + esc(x.eposta) + '</span>' : '') + (x.firma ? '<span class="sol">' + esc(x.firma) + '</span>' : '') + '<span class="sol">' + new Date(x.created_at).toLocaleString('tr-TR') + ' · ' + esc(x.kaynak || '') + '</span></div>' +
+        (x.notu ? '<div style="margin-top:.35rem;white-space:pre-wrap">' + esc(x.notu) + '</div>' : '') +
+        '<div style="display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap;align-items:center"><select class="tpDurum" style="max-width:160px">' + Object.keys(DR).map(function (k) { return '<option value="' + k + '"' + ((x.durum || 'yeni') === k ? ' selected' : '') + '>' + DR[k] + '</option>'; }).join('') + '</select><input type="text" class="tpNot" placeholder="Not" value="' + esc(x.yonetici_notu || '') + '" style="flex:1;min-width:180px"><button class="btn kucuk tpKaydet">Kaydet</button></div></div>';
+    }).join('') : '<span class="sol">Henüz talep yok.</span>') + '</div>';
+    $$('.tpSatir').forEach(function (r) {
+      r.querySelector('.tpKaydet').onclick = async function () {
+        try { await Veri.talepGuncelle(r.dataset.id, { durum: r.querySelector('.tpDurum').value, yonetici_notu: r.querySelector('.tpNot').value.trim() || null }); toast('Kaydedildi'); } catch (e) { toast(e.message); }
+      };
+    });
+  }
   async function geri() {
     var L = await Veri.geriBildirimTum();
     ic.innerHTML = '<div class="kart">' + (L.length ? L.map(function (x) {
@@ -49,7 +63,7 @@
   }
 
   async function uyeler() {
-    ic.innerHTML = '<div class="kart"><div style="display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap"><input type="search" id="ara" placeholder="Ad, e-posta ya da telefon ara" style="max-width:300px" value="' + esc(durum.ara) + '"><select id="pf" style="max-width:180px"><option value="">Tüm paketler</option><option value="ucretsiz">Ücretsiz</option><option value="baslangic">Başlangıç</option><option value="standart">Standart</option><option value="sinirsiz">Premium</option><option value="pro_aylik">Pro Aylık (eski)</option><option value="pro_yillik">Pro Yıllık (eski)</option></select></div><div id="tab"></div></div>';
+    ic.innerHTML = '<div class="kart"><div style="display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap"><input type="search" id="ara" placeholder="Ad, e-posta ya da telefon ara" style="max-width:300px" value="' + esc(durum.ara) + '"><select id="pf" style="max-width:180px"><option value="">Tüm paketler</option><option value="ucretsiz">Ücretsiz</option><option value="baslangic">Başlangıç</option><option value="standart">Standart</option><option value="sinirsiz">Premium</option><option value="pro_aylik">Pro Aylık</option><option value="pro_yillik">Pro Yıllık</option></select></div><div id="tab"></div></div>';
     $('#pf').value = durum.plan;
     var zm; $('#ara').oninput = function () { clearTimeout(zm); zm = setTimeout(function () { durum.ara = $('#ara').value.trim(); durum.sayfa = 0; yukle(); }, 300); };
     $('#pf').onchange = function () { durum.plan = $('#pf').value; durum.sayfa = 0; yukle(); };
@@ -60,7 +74,7 @@
     var r = await Veri.uyeler({ ara: durum.ara, plan: durum.plan, sayfa: durum.sayfa, adet: SAYFA }), top = Math.max(1, Math.ceil(r.toplam / SAYFA));
     $('#tab').innerHTML = '<div style="overflow-x:auto"><table><tr><th>Ad Soyad</th><th>Telefon</th><th>E-posta</th><th>Üyelik tarihi</th><th>Paket</th><th>Ödeme</th><th>Bitiş tarihi</th><th>Kalan</th><th>Bu ay</th><th>Toplam indirme</th><th>Tür</th><th>Rol</th></tr>' + r.satirlar.map(function (u) {
       return '<tr data-id="' + u.id + '"><td>' + esc(u.ad) + '</td><td>' + esc(u.telefon || '—') + '</td><td>' + esc(u.email) + '</td><td>' + new Date(u.created_at).toLocaleDateString('tr-TR') + '</td>' +
-        '<td><select class="pl"><option value="ucretsiz">Ücretsiz</option><option value="baslangic">Başlangıç</option><option value="standart">Standart</option><option value="sinirsiz">Premium</option><option value="pro_aylik">Pro Aylık (eski)</option><option value="pro_yillik">Pro Yıllık (eski)</option></select></td>' +
+        '<td><select class="pl"><option value="ucretsiz">Ücretsiz</option><option value="baslangic">Başlangıç</option><option value="standart">Standart</option><option value="sinirsiz">Premium</option><option value="pro_aylik">Pro Aylık</option><option value="pro_yillik">Pro Yıllık</option></select></td>' +
         '<td class="odc"><label style="display:flex;gap:.35rem;align-items:center;margin:0;white-space:nowrap"><input type="checkbox" class="od" ' + (u.odendi ? 'checked' : '') + ' style="width:auto"><span class="odm">' + (u.odendi ? 'Ödendi' : 'Bekliyor') + '</span></label></td>' +
         '<td><input type="date" class="bt" value="' + (u.plan_bitis || '') + '" style="width:140px"></td><td class="kl">' + kalan(u.plan === 'ucretsiz' ? '' : u.plan_bitis) + '</td><td>' + u.bu_ay_indirme + '</td><td>' + (u.toplam_indirme || 0) + '</td><td>' + (u.role === 'seslendirmen' ? 'Seslendirmen' : u.fatura_tur === 'ticari' ? 'Ticari' : u.fatura_tur === 'bireysel' ? 'Bireysel' : '—') + '</td>' +
         '<td><select class="rol"><option value="uye">Üye</option><option value="seslendirmen">Seslendirmen</option><option value="admin">Yönetici</option></select></td></tr>';
@@ -134,11 +148,10 @@
     function inp(id, et, d, tip) { return '<div style="margin-bottom:.7rem"><label>' + et + '</label><input type="' + (tip || 'text') + '" id="' + id + '"' + (tip === 'number' ? ' min="0"' : '') + ' value="' + esc(d) + '"></div>'; }
     function ta(id, et, d, ek) { return '<div style="margin-bottom:.7rem"><label>' + et + '</label><textarea id="' + id + '" rows="4" placeholder="' + esc(ek || '') + '" style="width:100%">' + esc(d) + '</textarea></div>'; }
     ic.innerHTML = '<div class="kart"><h3 style="font-size:1.3rem;margin-bottom:.3rem">Fiyatlar</h3><div class="sol" style="margin-bottom:1rem">Burada yazdıklarınız Fiyatlar sayfasında ve üyelerin Panelim sayfasındaki paket kartlarında görünür. İndirme limitinde 0 yazarsanız “sınırsız” olur. Madde kutusunu boş bırakırsanız maddeler rakamlardan otomatik yazılır; doldurursanız sizin yazdığınız çıkar (her satır bir madde).</div>' +
-      '<div class="izgara g4" style="gap:1.2rem;align-items:start">' +
+      '<div class="izgara g3" style="gap:1.2rem;align-items:start">' +
       '<div class="kart"><h4 style="margin-bottom:.7rem">1. Ücretsiz paket</h4>' + inp('a_u_ad', 'Paket adı', a.paket_ucretsiz_ad) + inp('a1', 'Ayda indirme', a.ucretsiz_indirme_limiti, 'number') + ta('a_u_md', 'Maddeler (isteğe bağlı)', a.paket_ucretsiz_md, 'Ayda 5 MP3 indirme\nOtomatik ve manuel stüdyo') + '</div>' +
-      '<div class="kart"><h4 style="margin-bottom:.7rem">2. Başlangıç (yıllık)</h4>' + inp('b_ad', 'Paket adı', a.paket_baslangic_ad) + inp('b_fy', 'Fiyat (TL / yıl)', a.baslangic_fiyat, 'number') + inp('b_lm', 'Ayda indirme', a.baslangic_limit, 'number') + ta('b_md', 'Maddeler (isteğe bağlı)', a.paket_baslangic_md, 'Ayda 15 MP3 indirme') + '</div>' +
-      '<div class="kart"><h4 style="margin-bottom:.7rem">3. Standart (yıllık)</h4>' + inp('s_ad', 'Paket adı', a.paket_standart_ad) + inp('s_fy', 'Fiyat (TL / yıl)', a.standart_fiyat, 'number') + inp('s_lm', 'Ayda indirme', a.standart_limit, 'number') + ta('s_md', 'Maddeler (isteğe bağlı)', a.paket_standart_md, 'Ayda 45 MP3 indirme') + '</div>' +
-      '<div class="kart"><h4 style="margin-bottom:.7rem">4. Premium (yıllık)</h4>' + inp('p_ad', 'Paket adı', a.paket_sinirsiz_ad) + inp('p_fy', 'Fiyat (TL / yıl)', a.sinirsiz_fiyat, 'number') + inp('p_lm', 'Ayda indirme (0 = sınırsız)', a.sinirsiz_limit, 'number') + ta('p_md', 'Maddeler (isteğe bağlı)', a.paket_sinirsiz_md, 'Sınırsız MP3 indirme') + '</div></div>' +
+      '<div class="kart"><h4 style="margin-bottom:.7rem">2. Pro Aylık</h4>' + inp('b_ad', 'Paket adı', a.paket_aylik_ad) + inp('b_fy', 'Fiyat (TL / ay)', a.pro_aylik_fiyat, 'number') + inp('b_lm', 'Ayda indirme (0 = sınırsız)', a.pro_aylik_limit, 'number') + ta('b_md', 'Maddeler (isteğe bağlı)', a.paket_aylik_md, 'Ayda 25 indirme') + '</div>' +
+      '<div class="kart"><h4 style="margin-bottom:.7rem">3. Pro Yıllık</h4>' + inp('s_ad', 'Paket adı', a.paket_yillik_ad) + inp('s_fy', 'Fiyat (TL / yıl)', a.pro_yillik_fiyat, 'number') + inp('s_lm', 'Ayda indirme (0 = sınırsız)', a.pro_yillik_limit, 'number') + ta('s_md', 'Maddeler (isteğe bağlı)', a.paket_yillik_md, 'Sınırsız indirme\n2 ay hediye') + '</div></div>' +
       '<div style="max-width:300px;margin-top:1rem">' + inp('a6', 'Yapay zeka: Pro üyeye ayda mesaj', a.yz_mesaj_limiti, 'number') + '</div></div>' +
       '<div class="kart" style="margin-top:1rem"><h3 style="font-size:1.3rem;margin-bottom:.3rem">Ödeme bilgileri (IBAN)</h3><div class="sol" style="margin-bottom:1rem">Müşteri Pro pakete başvurunca bu bilgileri görür ve başvuru koduyla birlikte havale yapar. Boş bırakırsanız “WhatsApp’tan yazın” çıkar.</div>' +
       '<div class="izgara g3" style="gap:1rem">' + inp('o_banka', 'Banka adı', a.banka_adi) + inp('o_sahip', 'Hesap sahibi (ad / unvan)', a.hesap_sahibi) + inp('o_iban', 'IBAN', a.iban) + '</div>' +
@@ -146,8 +159,8 @@
       '<div class="kart" style="margin-top:1rem"><h3 style="font-size:1.3rem;margin-bottom:.3rem">Yapay zeka jingle ve şirket bilgileri</h3><div class="sol" style="margin-bottom:1rem">Şirket bilgileri Mesafeli satış sözleşmesi ve İptal-iade sayfalarında görünür.</div><div class="izgara g3" style="gap:1rem">' + inp('j_oto', 'Yapay zeka otomatik jingle (1 = açık, 0 = kapalı)', a.jingle_oto, 'number') + inp('k_adr', 'Şirket adresi', a.sirket_adres) + inp('k_vd', 'Vergi dairesi', a.sirket_vd) + inp('k_vkn', 'Vergi numarası', a.sirket_vkn) + '</div></div>' +
       '<button class="btn ana" id="a-k" style="margin-top:1.2rem">Hepsini kaydet</button>';
     $('#a-k').onclick = async function () {
-      var M = { a1: 'ucretsiz_indirme_limiti', b_fy: 'baslangic_fiyat', b_lm: 'baslangic_limit', s_fy: 'standart_fiyat', s_lm: 'standart_limit', p_fy: 'sinirsiz_fiyat', p_lm: 'sinirsiz_limit', b_ad: 'paket_baslangic_ad', s_ad: 'paket_standart_ad', p_ad: 'paket_sinirsiz_ad', b_md: 'paket_baslangic_md', s_md: 'paket_standart_md', p_md: 'paket_sinirsiz_md', a6: 'yz_mesaj_limiti', a_u_ad: 'paket_ucretsiz_ad', a_u_md: 'paket_ucretsiz_md', o_banka: 'banka_adi', o_sahip: 'hesap_sahibi', o_iban: 'iban', o_not: 'odeme_notu', o_wa: 'whatsapp', j_oto: 'jingle_oto', k_adr: 'sirket_adres', k_vd: 'sirket_vd', k_vkn: 'sirket_vkn' };
-      var sayi = { j_oto: 1, a1: 1, b_fy: 1, b_lm: 1, s_fy: 1, s_lm: 1, p_fy: 1, p_lm: 1, a6: 1 };
+      var M = { a1: 'ucretsiz_indirme_limiti', b_fy: 'pro_aylik_fiyat', b_lm: 'pro_aylik_limit', s_fy: 'pro_yillik_fiyat', s_lm: 'pro_yillik_limit', b_ad: 'paket_aylik_ad', s_ad: 'paket_yillik_ad', b_md: 'paket_aylik_md', s_md: 'paket_yillik_md', a6: 'yz_mesaj_limiti', a_u_ad: 'paket_ucretsiz_ad', a_u_md: 'paket_ucretsiz_md', o_banka: 'banka_adi', o_sahip: 'hesap_sahibi', o_iban: 'iban', o_not: 'odeme_notu', o_wa: 'whatsapp', j_oto: 'jingle_oto', k_adr: 'sirket_adres', k_vd: 'sirket_vd', k_vkn: 'sirket_vkn' };
+      var sayi = { j_oto: 1, a1: 1, b_fy: 1, b_lm: 1, s_fy: 1, s_lm: 1, a6: 1 };
       try { for (var k in M) { var d = $('#' + k).value; await Veri.ayarKaydet(M[k], sayi[k] ? (d || 0) : d.trim()); } toast('Kaydedildi'); } catch (e) { toast(e.message); }
     };
   }

@@ -1374,7 +1374,7 @@
       try { dosya = new File([blob], ad + '.mp3', { type: 'audio/mpeg' }); } catch (e) {}
       mesaj('');
       if (dosya && navigator.canShare && navigator.canShare({ files: [dosya] })) {
-        try { await navigator.share({ files: [dosya], title: ad, text: 'Ses Efekti Spot Stüdyo ile hazırladım: sesefekti.com' }); }
+        try { await navigator.share({ files: [dosya], title: ad, text: 'Spot Stüdyo ile hazırladım: sesefekti.com' }); }
         catch (e) { if (e && e.name === 'AbortError') return; throw e; }
         await Veri.indirmeHakki(ad, 'paylas'); ustYenile(); toast('Paylaşıldı'); return;
       }
@@ -1382,7 +1382,7 @@
       var r = await Veri.indirmeHakki(ad, 'mp3'); if (!r.ok) return toast('İndirme hakkınız doldu');
       indirDosya(blob, ad + '.mp3'); ustYenile();
       toast('MP3 indirildi. WhatsApp’ta dosyayı ekleyip gönderin.');
-      window.open('https://wa.me/?text=' + encodeURIComponent('Spotum hazır! Ses Efekti Spot Stüdyo: sesefekti.com'), '_blank', 'noopener');
+      window.open('https://wa.me/?text=' + encodeURIComponent('Spotum hazır! Spot Stüdyo: sesefekti.com'), '_blank', 'noopener');
     } catch (e) { mesaj(''); hata(e); }
   }
   async function ustYenile() { var u = $('.kota'); if (u) { var d = await Veri.hakDurumu(); u.textContent = 'Bu ay ' + d.kullanilan + ' / ' + (d.limit > 0 ? d.limit : '∞') + ' indirme'; } }
@@ -1512,7 +1512,7 @@
   $$('#sekmeler button').forEach(function (b) { b.onclick = function () { sekme(b.dataset.t); }; });
   (function () {
     var b = document.createElement('nav'); b.id = 'altSekme'; b.setAttribute('aria-label', 'Ana menü');
-    b.innerHTML = '<button data-t="oto"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8v8M17 7v10M3 11v2M21 11v2"/></svg>Otomatik</button><button data-t="manuel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Manuel</button><button data-t="yz"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>Yapay zeka</button><a href="panel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Panelim</a>';
+    b.innerHTML = '<a href="ana"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Ana ekran</a><button data-t="oto"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8v8M17 7v10M3 11v2M21 11v2"/></svg>Otomatik</button><button data-t="manuel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Manuel</button><button data-t="yz"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>Yapay zeka</button><a href="panel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Panelim</a>';
     document.body.appendChild(b);
     $$('#altSekme [data-t]').forEach(function (x) { x.onclick = function () { sekme(x.dataset.t); }; });
   })();
@@ -2007,5 +2007,9 @@
   window.addEventListener('beforeunload', function (e) { if (S.pen.some(function (p) { return p.kirli; })) { e.preventDefault(); e.returnValue = ''; } });
 
   hedefUygula(); otoListeleri(); guncelle(); bankaYukle();
-  sekme('oto'); /* açılışta Otomatik sayfa */
+  sekme((location.hash || '').replace('#', '') === 'manuel' ? 'manuel' : 'oto'); /* ana ekrandaki karta göre açılır */
+  try {
+    var projeAd = sessionStorage.getItem('projeAc');
+    if (projeAd) { sessionStorage.removeItem('projeAc'); idbIs('readonly', function (st) { return st.get(projeAd); }).then(function (z) { if (z) { var q = pencereAc(z.ad, z.L, z.R || z.L, 'ses'); q.kirli = false; sekme('manuel'); } }).catch(function () {}); }
+  } catch (e) {}
 })();

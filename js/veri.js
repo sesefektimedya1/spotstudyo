@@ -4,7 +4,7 @@
   var C = window.SPOT_CONFIG || {};
   var canli = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase);
   var sb = canli ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
-  var VARSAYILAN_AYAR = { baslangic_fiyat: '1200', baslangic_limit: '15', standart_fiyat: '2500', standart_limit: '45', sinirsiz_fiyat: '4500', sinirsiz_limit: '0', paket_baslangic_ad: 'Başlangıç', paket_standart_ad: 'Standart', paket_sinirsiz_ad: 'Premium', pay_yuzde: '80', ucretsiz_indirme_limiti: '5', pro_aylik_limit: '30', pro_yillik_limit: '100', pro_aylik_fiyat: '1200', pro_yillik_fiyat: '7500', yz_mesaj_limiti: '100', whatsapp: '905331509890', paket_ucretsiz_ad: 'Ücretsiz', paket_aylik_ad: 'Pro Aylık', paket_yillik_ad: 'Pro Yıllık', paket_ucretsiz_md: '', paket_aylik_md: '', paket_yillik_md: '', banka_adi: '', hesap_sahibi: '', iban: '', odeme_notu: '', hizmet_ucreti: '0', kart_odeme: '0', jingle_oto: '0', sirket_adres: '', sirket_vd: '', sirket_vkn: '', kdv_notu: 'Fiyatlara KDV dahildir.', marka: C.marka || 'Ses Efekti Spot Stüdyo' };
+  var VARSAYILAN_AYAR = { baslangic_fiyat: '1200', baslangic_limit: '15', standart_fiyat: '2500', standart_limit: '45', sinirsiz_fiyat: '4500', sinirsiz_limit: '0', paket_baslangic_ad: 'Başlangıç', paket_standart_ad: 'Standart', paket_sinirsiz_ad: 'Premium', pay_yuzde: '80', ucretsiz_indirme_limiti: '5', pro_aylik_limit: '25', pro_yillik_limit: '0', pro_aylik_fiyat: '240', pro_yillik_fiyat: '2400', yz_mesaj_limiti: '100', whatsapp: '905331509890', paket_ucretsiz_ad: 'Ücretsiz', paket_aylik_ad: 'Pro Aylık', paket_yillik_ad: 'Pro Yıllık', paket_ucretsiz_md: '', paket_aylik_md: '', paket_yillik_md: '', banka_adi: '', hesap_sahibi: '', iban: '', odeme_notu: '', hizmet_ucreti: '0', kart_odeme: '0', jingle_oto: '0', sirket_adres: '', sirket_vd: '', sirket_vkn: '', kdv_notu: 'Fiyatlara KDV dahildir.', marka: C.marka || 'Spot Stüdyo' };
   var PLAN_AD = { ucretsiz: 'Ücretsiz', baslangic: 'Başlangıç', standart: 'Standart', sinirsiz: 'Premium', pro_aylik: 'Pro Aylık', pro_yillik: 'Pro Yıllık' };
   var YILLIK = { baslangic: 1, standart: 1, sinirsiz: 1, pro_yillik: 1 };
   var ADLAR = Object.assign({}, PLAN_AD);
@@ -17,10 +17,10 @@
   /* Satışa açık paketler (yeni düzen: yalnız yıllık). Eski pro_* paketler yalnız mevcut üyeler için çalışmaya devam eder. */
   function planListesi(a) {
     function md(m, v) { var L = (m || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); return L.length ? L : v; }
-    function kota(l) { return +l ? 'Ayda ' + l + ' MP3 indirme' : 'Sınırsız MP3 indirme'; }
-    var ek = ['Otomatik ve manuel stüdyo'];
-    var L = [{ k: 'ucretsiz', ad: a.paket_ucretsiz_ad || 'Ücretsiz', fy: '0 TL', fiyat: 0, limit: +a.ucretsiz_indirme_limiti, md: md(a.paket_ucretsiz_md, ['Ayda ' + a.ucretsiz_indirme_limiti + ' MP3 indirme (deneme)', 'Otomatik ve manuel stüdyo']) }];
-    ['baslangic', 'standart', 'sinirsiz'].forEach(function (k) { var f = +a[k + '_fiyat'], lm = +a[k + '_limit']; L.push({ k: k, ad: a['paket_' + k + '_ad'] || PLAN_AD[k], fy: f.toLocaleString('tr-TR') + ' TL / yıl', fiyat: f, limit: lm, md: md(a['paket_' + k + '_md'], [kota(lm)].concat(ek)) }); });
+    function kota(l) { return +l ? 'Ayda ' + l + ' indirme' : 'Sınırsız indirme'; }
+    var ek = ['Ses ve video programlarının hepsi'];
+    var L = [{ k: 'ucretsiz', ad: a.paket_ucretsiz_ad || 'Ücretsiz', fy: '0 TL', fiyat: 0, limit: +a.ucretsiz_indirme_limiti, md: md(a.paket_ucretsiz_md, ['Ayda ' + a.ucretsiz_indirme_limiti + ' indirme (deneme)', 'Ses ve video programlarının hepsi']) }];
+    [['pro_aylik', 'paket_aylik', ' TL / ay'], ['pro_yillik', 'paket_yillik', ' TL / yıl']].forEach(function (t) { var f = +a[t[0] + '_fiyat'], lm = +a[t[0] + '_limit'], mdv = a[t[1] + '_md'], ekM = t[0] === 'pro_yillik' ? ['2 ay hediye'] : []; L.push({ k: t[0], ad: a[t[1] + '_ad'] || PLAN_AD[t[0]], fy: f.toLocaleString('tr-TR') + t[2], fiyat: f, limit: lm, md: md(mdv, [kota(lm)].concat(ek, ekM)) }); });
     return L;
   }
   function tarihYaz(d) { var z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
@@ -92,6 +92,9 @@
     },
     geriBildirim: async function (g) { var o = await demo.oturum(), l = LS.oku('geribildirimler', []); var k = Object.assign({ id: uid(), user_id: o && o.id, eposta: o && o.email, created_at: new Date().toISOString() }, g); l.push(k); LS.yaz('geribildirimler', l); return k; },
     geriBildirimTum: async function () { return LS.oku('geribildirimler', []).reverse(); },
+    talepGonder: async function (t) { var o = await demo.oturum(), l = LS.oku('talepler', []); var k = Object.assign({ id: uid(), user_id: o && o.id, durum: 'yeni', created_at: new Date().toISOString() }, t); l.push(k); LS.yaz('talepler', l); bildir('Produksiyon talebi: ' + (t.konu || ''), { Ad: t.ad || '', Telefon: t.telefon || '', Eposta: t.eposta || '', Firma: t.firma || '', Konu: t.konu || '', Not: t.notu || '' }); return k; },
+    talepTum: async function () { return LS.oku('talepler', []).reverse(); },
+    talepGuncelle: async function (id, d) { var l = LS.oku('talepler', []); var k = l.find(function (x) { return x.id === id; }); if (k) Object.assign(k, d); LS.yaz('talepler', l); },
     yzSor: async function (mesajlar, tur) {
       var son = (mesajlar[mesajlar.length - 1] || {}).content || '', n = '(Örnek metin: yapay zeka bağlanınca burada sizin konunuza göre yazılır.)\n\n';
       if (tur === 'jingle') return n + 'Nakarat:\nSes Efekti, Ses Efekti,\nSesin gücü sende, yayında hemen şimdi!\n\nKıta:\nSpotun hazır, radyon açık,\nHer evde bir melodi, her kalpte bir ses.';
@@ -154,6 +157,14 @@
     basvuruKarar: async function (id, onay) { hata(await sb.rpc('basvuru_karar', { p_id: id, p_onay: onay })); },
     geriBildirim: async function (g) { var o = await canliApi.oturum(); return hata(await sb.from('geri_bildirimler').insert(Object.assign({ user_id: o ? o.id : null, eposta: o ? o.email : null }, g)).select().single()); },
     geriBildirimTum: async function () { return hata(await sb.from('geri_bildirimler').select('*').order('created_at', { ascending: false })); },
+    talepGonder: async function (t) {
+      var o = await canliApi.oturum();
+      var r = await sb.from('produksiyon_talepleri').insert(Object.assign({ user_id: o ? o.id : null }, t)); if (r.error) throw new Error('Talebiniz gönderilemedi. Lütfen biraz sonra tekrar deneyin.');
+      bildir('Produksiyon talebi: ' + (t.konu || ''), { Ad: t.ad || '', Telefon: t.telefon || '', Eposta: t.eposta || '', Firma: t.firma || '', Konu: t.konu || '', Not: t.notu || '' });
+      return true;
+    },
+    talepTum: async function () { return hata(await sb.from('produksiyon_talepleri').select('*').order('created_at', { ascending: false })); },
+    talepGuncelle: async function (id, d) { hata(await sb.from('produksiyon_talepleri').update(d).eq('id', id)); },
     yzSor: async function (mesajlar, tur) {
       var r = await Promise.race([sb.functions.invoke('swift-service', { body: { mesajlar: mesajlar, tur: tur } }), new Promise(function (_, no) { setTimeout(function () { no(new Error('Yapay zeka çok geç yanıt verdi. Lütfen tekrar deneyin.')); }, 60000); })]);
       if (r.error) throw new Error('Yapay zeka bağlantısı henüz kurulmadı ya da yanıt vermedi.');
@@ -197,7 +208,7 @@
   } : null;
 
   var api = canli ? canliApi : demo;
-  window.Veri = Object.assign({ canli: canli, marka: C.marka || 'Ses Efekti Spot Stüdyo', planAd: planAdi, planListesi: planListesi, planFiyat: fiyatOf, planYillik: function (k) { return !!YILLIK[k]; }, basvuruKod: function (b) { return 'SE-' + String(b && b.id || '').replace(/[^a-z0-9]/gi, '').slice(-6).toUpperCase(); }, isPro: function (p) { return planKey(p) !== 'ucretsiz'; }, bildir: bildir }, api);
+  window.Veri = Object.assign({ canli: canli, marka: C.marka || 'Spot Stüdyo', planAd: planAdi, planListesi: planListesi, planFiyat: fiyatOf, planYillik: function (k) { return !!YILLIK[k]; }, basvuruKod: function (b) { return 'SE-' + String(b && b.id || '').replace(/[^a-z0-9]/gi, '').slice(-6).toUpperCase(); }, isPro: function (p) { return planKey(p) !== 'ucretsiz'; }, bildir: bildir }, api);
   var url0 = api.url;
   window.Veri.url = function (k, t) { return url0(k, t); };
 })();

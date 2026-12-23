@@ -1,0 +1,36 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap&subset=latin-ext"><link rel="stylesheet" href="css/video.css?v=98"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2720%27 fill=%27%23e03a2c%27/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#121214"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spot Stüdyo"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><title>Video stüdyosu — Spot Stüdyo</title></head>
+<body class="edit film"><div id="main"></div>
+<script src="js/vendor/supabase.js"></script><script src="js/config.js?v=98"></script><script src="js/veri.js?v=98"></script><script src="js/film.js?v=98"></script>
+<script>
+(async function () {
+  var o = await Veri.oturum();
+  if (!o) { location.replace('./#giris'); return; }
+  var durum = { kullanilan: 0, limit: 0 };
+  async function yenile() { try { durum = await Veri.hakDurumu(); } catch (e) {} }
+  await yenile();
+  function pencere(baslik, metin) {
+    if (document.querySelector('.uyeD')) return;
+    var d = document.createElement('div'); d.className = 'mdl uyeD';
+    d.innerHTML = '<div class="mdlK" style="width:min(440px,100%);text-align:center"><h2>' + baslik + '</h2><p class="muted" style="margin:10px 0 16px">' + metin + '</p><div class="row" style="justify-content:center"><a class="btn pri" href="fiyatlar">Paketleri gör</a><button class="btn" type="button">Kapat</button></div></div>';
+    d.querySelector('button').onclick = function () { d.remove(); }; document.body.appendChild(d);
+  }
+  window.UYE_KAPI = function () { return true; };
+  /* Ses ve video indirmeleri aynı aylık hakkı kullanır. 1 video = 1 indirme. */
+  window.KOTA_KAPI = function () {
+    if (o.role === 'admin') return true;
+    if (durum.limit > 0 && durum.kullanilan >= durum.limit) { pencere('Aylık indirme hakkın doldu', 'Bu ay ' + durum.limit + ' indirme hakkını kullandın. Pro pakete geçersen devam edebilirsin.'); return false; }
+    return true;
+  };
+  window.indirKayit = function (k) { Veri.indirmeHakki((k && k.ad) || 'Video', 'video').then(yenile, function () {}); };
+  var P = { id: o.id, firma_adi: '' };
+  async function kutuphane(tur) {
+    if (tur !== 'muzik') return [];
+    var L = await Veri.liste('muzikler'), R = [];
+    for (var i = 0; i < L.length; i++) { try { var u = await Veri.url(L[i], 'muzikler'); if (u) R.push({ ad: L[i].ad, etiket: L[i].etiketler || L[i].etiket || '', url: u }); } catch (e) {} }
+    return R;
+  }
+  var __h = (location.hash || '').replace('#', '');
+  FilmStudyo.render(document.getElementById('main'), { fmt: null, ana: function () { location.href = 'ana'; }, P: P, kutuphane: kutuphane });
+  if (__h === 'otomatik') setTimeout(function () { var b = document.getElementById('fkKolayB'); if (b && !document.querySelector('.fkW')) b.click(); }, 700);
+})();
+</script></body></html>

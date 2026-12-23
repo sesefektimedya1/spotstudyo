@@ -62,7 +62,7 @@
   (function () {
     /* Yeni sürüm kontrolü: sunucudaki surum.json bu sayfanın sürümünden yeniyse "Yenile" şeridi çıkar */
     (function () {
-      var SURUM = 99, gosterildi = false, ilkKontrol = true;
+      var SURUM = 100, gosterildi = false, ilkKontrol = true;
       async function yenile() {
         try { if (window.caches) { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } } catch (e) {}
         try { if (navigator.serviceWorker) { var rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function (r) { return r.update(); })); } } catch (e) {}
@@ -113,6 +113,7 @@
   })();
 
   window.ustCubuk = async function (aktif, oturum) {
+    var eski = document.getElementById('ustKab'); if (eski) eski.remove();
     try { await Veri.ayarlar(); } catch (e) {}
     if (!Veri.isPro) Veri.isPro = function (p) { return !!p && p !== 'ucretsiz'; };
     if (!Veri.planAd) Veri.planAd = function (p) { return ({ ucretsiz: 'Ücretsiz plan', pro_aylik: 'Pro Aylık', pro_yillik: 'Pro Yıllık', premium: 'Pro Aylık' })[p] || 'Ücretsiz plan'; };
@@ -129,27 +130,45 @@
     }
     h += '</nav><div class="sag">';
     h += '<div class="dilSec" role="group" aria-label="Dil / Language"><button data-dil="tr" class="' + (window.DIL !== 'en' ? 'acik' : '') + '">TR</button><button data-dil="en" class="' + (window.DIL === 'en' ? 'acik' : '') + '">EN</button></div>';
+    if (aktif === 'studyo') h += '<button class="ustDisa" id="ustDisa" title="MP3, WAV ya da santral dosyası olarak dışa aktar (Ctrl+E)"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5M4 17v3h16v-3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Dışa aktar</button>';
     if (oturum) {
       var d = await Veri.hakDurumu(), lim = d.limit > 0 ? d.limit : '∞';
       h += '<a class="plan' + (Veri.isPro(oturum.plan) ? ' pr' : '') + '" href="fiyatlar" title="Fiyatları gör" style="text-decoration:none">' + (Veri.isPro(oturum.plan) ? Veri.planAd(oturum.plan) : Veri.planAd('ucretsiz') + ' plan') + '</a>';
       h += '<span class="kota" title="Bu ayki MP3 indirme hakkınız">Bu ay ' + d.kullanilan + ' / ' + lim + ' indirme</span>';
       h += '<button class="gbBtn" id="gbBtn" title="Bize görüşlerinizi yazın">Geri bildirim</button>';
-      if (aktif === 'studyo') h += '<button class="ustDisa" id="ustDisa" title="MP3, WAV ya da santral dosyası olarak dışa aktar (Ctrl+E)"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5M4 17v3h16v-3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Dışa aktar</button>';
       h += '<span>' + esc(oturum.ad || oturum.email) + '</span><button class="btn kucuk" id="cikisBtn">Çıkış</button>';
-    } else h += '<a class="btn kucuk" href="./#giris">Giriş yap</a><a class="btn kucuk ana" href="./#kayit">Ücretsiz üye ol</a>';
+    } else if (aktif === 'studyo') h += '<button type="button" class="btn kucuk" id="uGiris">Giriş yap</button><button type="button" class="btn kucuk ana" id="uKayit">Ücretsiz üye ol</button>';
+    else h += '<a class="btn kucuk" href="./#giris">Giriş yap</a><a class="btn kucuk ana" href="./#kayit">Ücretsiz üye ol</a>';
     h += '</div>';
     if (aktif !== 'studyo') h += '<button type="button" class="hamb" id="hamb" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>';
     h += '</header>';
-    var kab = document.createElement('div'); kab.innerHTML = h; document.body.insertBefore(kab, document.body.firstChild);
+    var kab = document.createElement('div'); kab.id = 'ustKab'; kab.innerHTML = h; document.body.insertBefore(kab, document.body.firstChild);
     $$('[data-dil]', kab).forEach(function (b) { b.onclick = function () { if (b.dataset.dil !== window.DIL) dilSec(b.dataset.dil); }; });
-    if (aktif !== 'studyo' && !$('#altBilgi')) { var ab = document.createElement('footer'); ab.id = 'altBilgi'; var tn = (aktif === '' || aktif === 'hakkimizda' || aktif === 'kvkk' || aktif === 'sozlesme' || aktif === 'iade' || aktif === 'fiyatlar'); ab.innerHTML = window.odemeSeridi() + (tn ? '<a href="hakkimizda">Hakkımızda</a> · <a href="kvkk">Gizlilik ve KVKK</a> · <a href="sozlesme">Mesafeli satış sözleşmesi</a> · <a href="iade">Teslimat ve iade şartları</a> · <a href="mailto:sesefektimedya@gmail.com">İletişim</a><br>' : '') + '© 2026 sesefekti.com · Tüm hakları saklıdır.'; document.body.appendChild(ab); }
+    if (aktif !== 'studyo' && !$('#altBilgi')) {
+      var ab = document.createElement('footer'); ab.id = 'altBilgi';
+      var tam = ['', 'ana', 'fiyatlar', 'hakkimizda', 'kvkk', 'sozlesme', 'iade'].indexOf(aktif) >= 0;
+      if (tam) {
+        ab.className = 'ftr';
+        ab.innerHTML = '<div class="ftrBand"><div class="ftrIc ftrBandIc"><h2>Ses ve video üret</h2><div class="ftrBt"><button type="button" class="ftrB" id="ftrTalep">Bizden talep et</button><a class="ftrB kara" href="studyo">Ücretsiz dene</a></div></div></div>' +
+          '<div class="ftrGov"><div class="ftrIc ftrGovIc"><div class="ftrSol"><a class="ftrLogo" href="./">sesefekti.com</a></div><div class="ftrKol">' +
+          '<div><h3>Ses</h3><a href="studyo#oto">Hızlı spot</a><a href="studyo#manuel">Manuel stüdyo</a></div>' +
+          '<div><h3>Video</h3><a href="video#otomatik">Otomatik kurgu</a><a href="video#elle">Elle kurgu</a></div>' +
+          '<div><h3>Şirket</h3><a href="fiyatlar">Fiyatlar</a><a href="hakkimizda">Hakkımızda</a><a href="mailto:sesefektimedya@gmail.com">İletişim</a></div>' +
+          '<div><h3>Yasal</h3><a href="kvkk">Gizlilik ve KVKK</a><a href="sozlesme">Mesafeli satış sözleşmesi</a><a href="iade">Teslimat ve iade şartları</a></div>' +
+          '</div></div></div>' +
+          '<div class="ftrAlt"><div class="ftrIc ftrAltIc">' + window.odemeSeridi() + '<span>© 2026 sesefekti.com · Tüm hakları saklıdır.</span></div></div>';
+      } else ab.innerHTML = window.odemeSeridi() + '© 2026 sesefekti.com · Tüm hakları saklıdır.';
+      document.body.appendChild(ab);
+      var ft = $('#ftrTalep'); if (ft) ft.onclick = function () { if (window.talepAc) talepAc('Diğer', 'altmenu'); else location.href = './'; };
+    }
     var hb = $('#hamb'); if (hb) { var us = $('.ust', kab); hb.onclick = function () { var a = us.classList.toggle('ac'); hb.setAttribute('aria-expanded', a ? 'true' : 'false'); }; $$('.ust nav a', kab).forEach(function (a) { a.addEventListener('click', function () { us.classList.remove('ac'); }); }); }
     var gb = $('#gbBtn'); if (gb) gb.onclick = function () { geriBildirimAc(aktif); };
+    [['uGiris', false], ['uKayit', true]].forEach(function (x) { var b = $('#' + x[0], kab); if (b) b.onclick = async function () { if (!window.uyelikAc) return; var ok = await uyelikAc(x[1]); if (!ok) return; var o2 = await Veri.oturum(); if (window.uyeOldu) await window.uyeOldu(o2); else location.reload(); }; });
     var c = $('#cikisBtn'); if (c) c.onclick = async function () { await Veri.cikis(); location.href = './'; };
   };
   /* Ödeme şeridi: iyzico ile Öde + Mastercard, Visa, American Express, Troy (iyzico'nun resmî logo bandı). Koyu zeminde okunsun diye beyaz kutu içinde. */
   window.odemeSeridi = function (kucuk) {
-    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=99" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
+    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=100" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
   };
   window.korumali = async function (aktif, yonetici) {
     var o = await Veri.oturum();

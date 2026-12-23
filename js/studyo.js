@@ -1,7 +1,11 @@
 /* Stüdyo: pencereli (Sound Forge mantığında) çalışma alanı */
 (async function () {
   'use strict';
-  var oturum = await korumali('studyo'); if (!oturum) return;
+  var oturum = null; try { oturum = await Veri.oturum(); } catch (e) {}
+  await ustCubuk('studyo', oturum);
+  /* Stüdyo üyeliksiz açılır; yalnız indirirken üyelik istenir. */
+  async function uyeMi(neden) { if (oturum) return true; var o = await uyeKapi(neden || 'Dosyayı indirmek için ücretsiz üye olun.'); if (o) { oturum = o; return true; } return false; }
+  window.uyeOldu = async function (o) { oturum = o; await ustCubuk('studyo', o); try { yzDurum(); } catch (e) {} };
   var SR = Motor.SR, A = Araclar, ctx = null;
   function ac() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SR }); if (ctx.state === 'suspended') ctx.resume(); return ctx; }
 
@@ -1280,6 +1284,7 @@
   async function kaydetYaz(p, tur, ad) {
     var dos = ad.replace(/[^\wÇĞİÖŞÜçğıöşü\- ]+/g, '').replace(/\s+/g, '_') || 'Ses';
     if (tur === 'calisma') { p.ad = ad; $('.bas b', p.el).textContent = ad; await calismayaKaydet(p); guncelle(); return true; }
+    if (!(await uyeMi())) return false;
     var mp3 = tur === 'mp3', uzanti = mp3 ? '.mp3' : '.wav', tip = mp3 ? 'audio/mpeg' : 'audio/wav', handle = null;
     if (mp3) { var h = await Veri.hakDurumu(); if (h.limit > 0 && h.kullanilan >= h.limit) { bilgi('Aylık indirme hakkınız doldu', '<p>Bu ay ' + h.limit + ' MP3 indirme hakkınızı kullandınız. WAV olarak ya da çalışma alanınıza kaydedebilirsiniz.</p>'); return false; } }
     if (window.showSaveFilePicker) {
@@ -1351,6 +1356,7 @@
     else { var p = S.pen.filter(function (z) { return 'p' + z.id === d.kay; })[0]; if (!p) return toast('Pencere bulunamadı'); var a = 0, b = p.L.length; if (d.yalnizSecim && p.sec) { a = p.sec[0]; b = p.sec[1]; } L = p.L.slice(a, b); R = p.R === p.L ? L : p.R.slice(a, b); }
     var tur = d.bicim === 'wav' ? 'wav' : (d.bicim === 'santral' ? 'santral' : 'mp3'), ad = (d.ad || 'Spot').trim() || 'Spot';
     if (!L.length) return toast('Boş ses dışa aktarılamaz');
+    if (!(await uyeMi())) return;
     try {
       var r = await Veri.indirmeHakki(ad, tur);
       if (!r.ok) return bilgi('Aylık indirme hakkınız doldu', '<p>Bu ay ' + r.limit + ' indirme hakkınızı kullandınız. Yeni ay başında hak yenilenir. Hemen devam etmek için Premium üyeliğe geçebilirsiniz; yönetimle iletişime geçin.</p><p class="sol">Hazırlamayı ve dinlemeyi sınırsız sürdürebilirsiniz.</p>');
@@ -1366,6 +1372,7 @@
 
   async function paylas() {
     if (!S.sonuc) return toast('Önce “Otomatik hazırla”ya basın');
+    if (!(await uyeMi('Spotu paylaşmak için ücretsiz üye olun.'))) return;
     var ad = (S.sonucAd || 'Spot').replace(/\.[a-z0-9]+$/i, '').replace(/[^\wÇĞİÖŞÜçğıöşü\- ]+/g, '').replace(/\s+/g, '_') || 'Spot';
     try {
       var d = await Veri.hakDurumu(); if (d.limit > 0 && d.kullanilan >= d.limit) return bilgi('Aylık indirme hakkınız doldu', '<p>Bu ay ' + d.limit + ' hakkınızı kullandınız. Panelim sayfasından Pro pakete geçebilirsiniz.</p>');
@@ -1512,7 +1519,7 @@
   $$('#sekmeler button').forEach(function (b) { b.onclick = function () { sekme(b.dataset.t); }; });
   (function () {
     var b = document.createElement('nav'); b.id = 'altSekme'; b.setAttribute('aria-label', 'Ana menü');
-    b.innerHTML = '<a href="ana"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Ana ekran</a><button data-t="oto"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8v8M17 7v10M3 11v2M21 11v2"/></svg>Otomatik</button><button data-t="manuel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Manuel</button><button data-t="yz"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>Yapay zeka</button><a href="panel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Panelim</a>';
+    b.innerHTML = '<a href="' + (oturum ? 'ana' : './') + '"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>' + (oturum ? 'Ana ekran' : 'Ana sayfa') + '</a><button data-t="oto"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8v8M17 7v10M3 11v2M21 11v2"/></svg>Otomatik</button><button data-t="manuel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Manuel</button><button data-t="yz"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>Yapay zeka</button><a href="panel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Panelim</a>';
     document.body.appendChild(b);
     $$('#altSekme [data-t]').forEach(function (x) { x.onclick = function () { sekme(x.dataset.t); }; });
   })();

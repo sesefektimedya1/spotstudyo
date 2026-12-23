@@ -61,6 +61,6 @@
       $$('#projeler .proj').forEach(function (b, i) { dalga(b.querySelector('canvas'), L[i].L); b.onclick = function () { try { sessionStorage.setItem('projeAc', L[i].ad); } catch (e) {} location.href = 'studyo#manuel'; }; });
     }
   } catch (e) { bosProje(); }
-  var tl = ['Prodüksiyoncu', 'Seslendirmen', 'Radyocu', 'YouTuber ve influencer', 'Emlakçı', 'Turizm ve vlog', 'Amatör şarkıcı', 'Küçük işletme'];
+  var tl = ['Prodüksiyoncu ve seslendirmen', 'Radyocu', 'YouTuber ve influencer', 'İşletmeler'];
   $('#kimler').innerHTML = tl.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
 })();

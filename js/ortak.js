@@ -62,7 +62,7 @@
   (function () {
     /* Yeni sürüm kontrolü: sunucudaki surum.json bu sayfanın sürümünden yeniyse "Yenile" şeridi çıkar */
     (function () {
-      var SURUM = 125, gosterildi = false, ilkKontrol = true;
+      var SURUM = 126, gosterildi = false, ilkKontrol = true;
       async function yenile() {
         try { if (window.caches) { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } } catch (e) {}
         try { if (navigator.serviceWorker) { var rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function (r) { return r.update(); })); } } catch (e) {}
@@ -181,7 +181,8 @@
           '</div></div>' +
           '</div>' +
           '<div class="ftrAlt"><div class="ftrIc ftrAltIc">' + window.odemeSeridi() + '<span>© 2026 sesefekti.com · Tüm hakları saklıdır.</span></div></div>' +
-          '<div class="ftrM"><a href="kvkk">Gizlilik ve KVKK</a><a href="sozlesme">Mesafeli satış sözleşmesi</a><a href="iade">Teslimat ve iade</a><a href="hakkimizda">Hakkımızda</a><a href="#iletisim" data-ilt="1">İletişim</a><span class="ftrDilM"><a href="#" data-d2="tr">TR</a> · <a href="#" data-d2="en">EN</a></span></div>';
+          '<div class="ftrM"><a href="kvkk">Gizlilik ve KVKK</a><a href="sozlesme">Mesafeli satış sözleşmesi</a><a href="iade">Teslimat ve iade</a><a href="hakkimizda">Hakkımızda</a><a href="#iletisim" data-ilt="1">İletişim</a><span class="ftrDilM"><a href="#" data-d2="tr">TR</a> · <a href="#" data-d2="en">EN</a></span></div>' +
+          '<div class="ftrCp">© 2026 sesefekti.com · Tüm hakları saklıdır.</div>';
       } else ab.innerHTML = window.odemeSeridi() + '© 2026 sesefekti.com · Tüm hakları saklıdır.';
       document.body.appendChild(ab);
       $$('[data-ilt]', ab).forEach(function (x) { x.onclick = function (e) { e.preventDefault(); iletisimAc(); }; });
@@ -195,7 +196,7 @@
   };
   /* Ödeme şeridi: iyzico ile Öde + Mastercard, Visa, American Express, Troy (iyzico'nun resmî logo bandı). Koyu zeminde okunsun diye beyaz kutu içinde. */
   window.odemeSeridi = function (kucuk) {
-    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=125" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
+    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=126" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
   };
 
   /* Kartların üstündeki küçük resim: ses için dalga, video için kare dizisi */

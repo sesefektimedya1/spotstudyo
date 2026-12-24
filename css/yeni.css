@@ -204,3 +204,22 @@ body.capAna .ust .sag .dilSec{display:none!important}
 .st{aspect-ratio:1/1!important;height:auto!important}
 @media(min-width:701px){.stSat{grid-template-columns:repeat(4,120px)!important;justify-content:start!important;gap:12px!important}}
 body.capAna .ust .kota,body.capAna:not(.capKat) .ust .kota{color:#22324f!important}
+.stSat{display:flex!important;gap:12px!important;overflow-x:auto!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:min(880px,calc(100vw - 32px))!important;grid-template-columns:none!important;justify-content:flex-start!important;padding:0 0 14px!important;margin-bottom:-6px}
+.stSat::-webkit-scrollbar{display:none}
+.stSat .st{flex:0 0 120px!important;width:120px!important;aspect-ratio:1/1!important;scroll-snap-align:start}
+.st:nth-child(4n+1){background:linear-gradient(180deg,#6a8fdb,#5a80d2)!important}
+.st:nth-child(4n+2){background:linear-gradient(180deg,#7c9de2,#6b8fda)!important}
+.st:nth-child(4n+3){background:linear-gradient(180deg,#8eacea,#7c9ee1)!important}
+.st:nth-child(4n){background:linear-gradient(180deg,#9fb9ee,#8dabe8)!important}
+.st span,.st b,.st em,.st .ad{color:#fff!important;text-shadow:0 1px 3px rgba(20,40,100,.45)!important}
+@media(max-width:700px){.stSat{gap:10px!important}.stSat .st{flex:0 0 calc((100vw - 32px - 30px)/4.35)!important;width:calc((100vw - 32px - 30px)/4.35)!important}}
+.stSat{flex-wrap:nowrap!important}
+.stSat{padding-bottom:24px!important;margin-bottom:-14px!important}
+.stSat .st{box-shadow:0 4px 10px rgba(50,80,150,.14)!important}
+.stSat{margin-bottom:0!important}
+.stSat{padding-bottom:14px!important;margin-bottom:-6px!important}
+.stSat .st{box-shadow:0 3px 7px rgba(50,80,150,.12)!important}
+.capKoyu{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.12) 26%,rgba(0,0,0,.22) 44%,rgba(0,0,0,.62) 66%,rgba(255,255,255,0) 74%,#fff 100%)!important}
+.capMetin{text-shadow:0 1px 8px rgba(0,0,0,.55)}
+@media(min-width:701px){.arGrid{margin-top:22px!important}}
+@media(min-width:701px){.arGrid{margin-top:44px!important}}

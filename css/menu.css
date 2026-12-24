@@ -51,7 +51,7 @@ body.acikSayfa .iltM a.iltBt{text-decoration:none}body.acikSayfa .iltM a.iltBt.k
 /* V113: zemin beyaz = üst banner; kartlar açık gri; küçük başlıklar; TR kırmızı; alt menü hafif koyu ve yanlardan oval */
 body.acikSayfa,body.acikSayfa:has(.aKart){background:#fff}
 body.acikSayfa .ust{background:#fff;border-bottom:1px solid #f0f2f6;box-shadow:none}
-body.acikSayfa .dilSec button.acik{background:var(--kirmizi,#e03a2c);color:#fff}
+body.acikSayfa .dilSec button.acik{background:#0e1116;color:#fff}
 body.acikSayfa .fiyatBolum{background:#fff;border-top:0}
 .aKart,.bolum .aKart{background:#f5f6fa;border:1px solid #e6e9f1;box-shadow:none}
 .aKart .aAlt{border-top-color:#e3e6ee}
@@ -64,8 +64,16 @@ body.acikSayfa .pk.on{background:#fff}
 .aKart h3{font-size:1.1rem;font-weight:700}
 .aKart p{font-size:14.5px}
 .bKim b{font-size:15px}
-#altBilgi.ftr{background:#eff1f6;margin:3rem 14px 0;border-radius:28px 28px 0 0;overflow:hidden}
+#altBilgi.ftr{background:#fff;margin:3rem 0 0;border-radius:0;overflow:visible}
+.ftrUstK{background:#eff1f6;margin:0 14px;border-radius:28px 28px 0 0;overflow:hidden}
+.ftrAlt{border-top:1px solid #eceef2}
 .ftrBand,.ftrIc::before,.ftrIc::after{border-color:#e1e5ee}
 .ftrIc::before,.ftrIc::after{background:#e1e5ee}
 .ftr .ftrPay,.ftr .ftrAlt{border-color:#e1e5ee}
-@media(max-width:600px){#altBilgi.ftr{margin-inline:8px;border-radius:22px 22px 0 0}}
+@media(max-width:600px){.ftrUstK{margin-inline:8px;border-radius:22px 22px 0 0}}
+
+.ftrUstK .ftrBand{border-bottom:2px solid #fff}
+.ftrUstK .ftrIc::before,.ftrUstK .ftrIc::after{background:#fff;width:2px}
+.ftrUstK .ftrBand{border-top:0;border-bottom:2px solid #fff}
+.ftrAlt .ftrIc::before,.ftrAlt .ftrIc::after{display:none}
+.ftrAlt{border-top:0}

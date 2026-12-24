@@ -238,3 +238,11 @@ body.capAna .ust .kota,body.capAna:not(.capKat) .ust .kota{color:#22324f!importa
 .stSat .st:nth-child(7){background:#a6bfee!important}
 .stSat .st:nth-child(8){background:#adc5ef!important}
 .stSat .st:nth-child(9){background:#b4cbf1!important}
+/* V197: ana sayfa mavi kutular = Projelerim (yana kayar) */
+.prjSira{display:flex;gap:10px;overflow-x:auto;margin:0 0 22px;padding:2px 2px 4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}.prjSira::-webkit-scrollbar{display:none}
+.pj{flex:0 0 auto;scroll-snap-align:start;position:relative;width:82px;height:104px;border-radius:16px;border:0;padding:0;font:inherit;background-size:cover;background-position:center;cursor:pointer;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.pj span{position:relative;width:100%;padding:18px 6px 7px;font-size:10.5px;font-weight:600;color:#fff;text-align:center;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj.bos{cursor:default;background:#eef0f6;border:1.5px dashed #d6dbe6;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#c2c8d6}
+.pj.bos svg{width:30px;height:30px}.pj.bos span{padding:0;background:none;color:#aab2c3;font-size:11px;width:auto}
+@media(min-width:701px){.pj{width:110px;height:136px}}
+.prjSira{margin-left:0;margin-right:0;padding-left:16px;padding-right:16px}

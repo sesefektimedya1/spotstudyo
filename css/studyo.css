@@ -251,3 +251,10 @@ body.st .ust nav a,body.st .sag{font-size:13px}
 @media(min-width:1420px){.aracSag{width:340px}}
 .skala{padding-right:4px}
 body.st .ust{padding-right:34px}
+
+/* V124: girilen stüdyo tek başına açılır; sekmeler ve yapay zeka yok */
+body.st .sekmeler>button,body.st #p-yz{display:none!important}
+body.st.kOto .hizli{display:none}
+body.st .stBas{font-size:15px;font-weight:600;color:var(--yazi);flex:1;text-align:center;letter-spacing:-.01em}
+body.st .ust nav{flex:1}
+body.st .dilSec button.acik{background:#0e1116;color:#fff}

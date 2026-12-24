@@ -136,6 +136,7 @@
     'Tanıtım videosu': 'Promo video', 'Diğer': 'Other', 'Aydınlatma metnini': 'the privacy notice', 'okudum, bilgilerimin bu talep için kullanılmasını kabul ediyorum.': 'and agree that my details are used for this request.', 'Talebi gönder': 'Send request',
     'Radyo ve video için spotunu kendin hazırla.': 'Make your own spots for radio and video.', 'Ücretsiz üye ol ›': 'Sign up free ›', 'Bizden talep et ›': 'Request from us ›',
     'Ses stüdyosu': 'Audio studio', 'Video stüdyosu': 'Video studio', 'Daha fazla': 'More', 'Keşfedin': 'Explore',
+    'Spotunu ya da videonu biz hazırlayalım.': 'Let us prepare your spot or video.', 'Giriş': 'Log in', 'Teslimat ve iade': 'Delivery and refunds', 'Ana ekran': 'Home', 'Ücretsiz plan': 'Free plan',
     'Yükleniyor…': 'Loading…',
   };
   var RE = [

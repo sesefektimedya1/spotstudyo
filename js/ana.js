@@ -32,7 +32,10 @@
       '<div class="aS2"><button type="button" class="aTl" data-tl="' + k.id + '">Bizden talep et</button><a class="aAc" href="' + k.git + '">Aç ›</a></div></div></div>';
   }
   var grup = function (ad) { return '<section class="anaGrup"><h2>' + ad + '</h2><div class="anaUc">' + K.filter(function (k) { return k.grup === ad; }).map(kartHtml).join('') + '</div></section>'; };
-  $('#kartlar').innerHTML = grup('Ses') + grup('Video');
+  var kul = d.kullanilan || 0, yuzde = lim ? Math.min(100, Math.round(kul / lim * 100)) : 0;
+  var kotaSerit = '<div class="mKota"><div class="mKotaS"><b>' + (pro ? esc(Veri.planAd(o.plan)) : 'Ücretsiz plan') + '</b><span>Bu ay ' + kul + ' / ' + (lim || '∞') + ' indirme</span></div>' + (lim ? '<div class="mKotaB"><i style="width:' + yuzde + '%"></i></div>' : '') + '</div>';
+  $('#kartlar').innerHTML = kotaSerit + grup('Ses') + grup('Video');
+  var mt = $('#mTalep'); if (mt) mt.onclick = function (e) { e.preventDefault(); talepAc('Diğer', 'ana-mobil'); };
   $('#kartlar').addEventListener('click', function (e) {
     var b = e.target.closest('[data-oz],[data-tl]'); if (!b) return;
     if (b.dataset.tl) { var k = K.filter(function (x) { return x.id === b.dataset.tl; })[0]; return talepAc(k.talep, 'ana-' + k.id); }

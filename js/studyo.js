@@ -1509,7 +1509,11 @@
   });
 
   /* ---------- Sekmeler ---------- */
+  var KILIT = (location.hash || '').replace('#', '') === 'manuel' ? 'manuel' : 'oto'; /* girilen stüdyo: yalnızca o açılır */
+  document.body.classList.add(KILIT === 'manuel' ? 'kManuel' : 'kOto');
+  window.addEventListener('hashchange', function () { location.reload(); });
   function sekme(t) {
+    if (t !== KILIT) return;
     if (S.tab !== t) { try { durdur(); } catch (ed) {} } /* sekme değişince çalan ses kesilir */
     S.eskiSes = null; S.tab = t; document.body.classList.toggle('tManuel', t === 'manuel'); $$('#sekmeler button').forEach(function (b) { b.classList.toggle('acik', b.dataset.t === t); }); $$('.panel').forEach(function (pn) { pn.classList.toggle('acik', pn.id === 'p-' + t); });
     ['#menu', '#arac', '.durum', '#mobSerit'].forEach(function (q) { $(q).style.display = t === 'manuel' ? '' : 'none'; });
@@ -1519,9 +1523,10 @@
   $$('#sekmeler button').forEach(function (b) { b.onclick = function () { sekme(b.dataset.t); }; });
   (function () {
     var b = document.createElement('nav'); b.id = 'altSekme'; b.setAttribute('aria-label', 'Ana menü');
-    b.innerHTML = '<a href="' + (oturum ? 'ana' : './') + '"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>' + (oturum ? 'Ana ekran' : 'Ana sayfa') + '</a><button data-t="oto"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8v8M17 7v10M3 11v2M21 11v2"/></svg>Otomatik</button><button data-t="manuel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Manuel</button><button data-t="yz"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>Yapay zeka</button><a href="panel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Panelim</a>';
+    var ikn = { ev: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', ses: '<path d="M12 3v18M7 8v8M17 7v10M3 11v2M21 11v2"/>', vid: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>', fyt: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>', kul: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>' };
+    var tbb = function (u, ad, k, on) { return '<a href="' + u + '"' + (on ? ' class="acik"' : '') + '><svg viewBox="0 0 24 24">' + ikn[k] + '</svg>' + ad + '</a>'; };
+    b.innerHTML = tbb(oturum ? 'ana' : './', oturum ? 'Ana ekran' : 'Ana sayfa', 'ev', false) + tbb('studyo#oto', 'Ses', 'ses', true) + tbb('video#otomatik', 'Video', 'vid', false) + tbb('fiyatlar', 'Fiyatlar', 'fyt', false) + (oturum ? tbb('panel', 'Panelim', 'kul', false) : tbb('./#giris', 'Giriş', 'kul', false));
     document.body.appendChild(b);
-    $$('#altSekme [data-t]').forEach(function (x) { x.onclick = function () { sekme(x.dataset.t); }; });
   })();
 
   /* ---------- Menüler ---------- */

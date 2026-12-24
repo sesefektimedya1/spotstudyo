@@ -1,0 +1,106 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.webmanifest"><title>Çekim ve kayıt — Spot Stüdyo</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#v{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
+#v.on{transform:scaleX(-1)}
+.ust{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0;z-index:5}
+.ib{width:40px;height:40px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ib svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+.ses{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0;border-radius:999px;padding:9px 16px;color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.ses svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sag{position:fixed;right:10px;top:calc(76px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:14px;z-index:5}
+.sag .ib{flex-direction:column;font-size:10px;font-weight:600;gap:2px;height:46px}
+.alt{position:fixed;left:0;right:0;bottom:0;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px);background:linear-gradient(0deg,#000 40%,rgba(0,0,0,0))}
+.sure{display:flex;justify-content:center;gap:10px;margin-bottom:14px}
+.sure button{border:0;background:none;color:#fff;font:600 15px Inter,system-ui,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;opacity:.85}
+.sure button.on{background:#fff;color:#000;opacity:1}
+.cek{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 28px}
+.alb{justify-self:end;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#fff;cursor:pointer}
+.alb i{width:40px;height:40px;border:2px solid #fff;border-radius:9px;display:block;background:#111}
+.bos{justify-self:start;width:40px}
+#kayit{width:78px;height:78px;border-radius:50%;border:4px solid #fff;background:transparent;padding:5px;cursor:pointer;margin:0 auto}
+#kayit i{display:block;width:100%;height:100%;border-radius:50%;background:#e03a2c;transition:all .15s}
+#kayit.on i{border-radius:14px;transform:scale(.55)}
+.mod{display:flex;justify-content:center;gap:34px;padding:16px 0 18px;font-size:16px;font-weight:700}
+.mod button{border:0;background:none;color:#8d9097;font:inherit;cursor:pointer;position:relative;padding:0}
+.mod button.on{color:#fff}
+.mod button.on::after{content:"";position:absolute;left:50%;bottom:-9px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#fff}
+#sayac{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#e03a2c;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;z-index:5;display:none}
+#tp{position:fixed;left:0;right:0;top:calc(120px + env(safe-area-inset-top,0px));bottom:260px;overflow:hidden;z-index:4;display:none;padding:0 26px;text-align:center;font-size:26px;line-height:1.5;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.8);background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.2))}
+#tp div{white-space:pre-wrap}
+.panel{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.72);display:none;align-items:flex-end}
+.panel.a{display:flex}
+.pk{width:100%;max-width:560px;margin:0 auto;background:#fff;color:#0e1116;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.pk h3{margin:0 0 10px;font-size:16px}
+.pk textarea{width:100%;height:150px;border:1px solid #dfe3e8;border-radius:12px;padding:10px;font:15px Inter,system-ui,sans-serif;resize:none}
+.pk .bt{display:flex;gap:10px;margin-top:12px}
+.pk button{flex:1;border:0;border-radius:999px;padding:12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;background:#0e1116;color:#fff}
+.pk button.g{background:#eef0f3;color:#0e1116}
+.pk p{font-size:13px;color:#69707c;margin:0 0 8px}
+#iz{position:fixed;inset:0;z-index:15;background:#000;display:none;flex-direction:column}
+#iz.a{display:flex}
+#iz video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
+#iz .bt{display:flex;gap:10px;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+#iz button,#iz a{flex:1;text-align:center;border:0;border-radius:999px;padding:13px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;background:#fff;color:#000;text-decoration:none}
+#iz button.g{background:#2a2d33;color:#fff}
+#msg{position:fixed;left:20px;right:20px;top:50%;transform:translateY(-50%);text-align:center;z-index:6;font-size:14px;color:#c9ced6;display:none}
+</style></head><body>
+<video id="v" autoplay muted playsinline></video>
+<div class="ust"><button class="ib" id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button class="ses" id="sesBtn"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12M9 18a3 3 0 11-6 0 3 3 0 016 0zM19 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span id="sesAd">Ses ekle</span></button><button class="ib" id="cevir" aria-label="Kamerayı çevir"><svg viewBox="0 0 24 24"><path d="M20 8a8 8 0 00-14-2M4 4v4h4M4 16a8 8 0 0014 2M20 20v-4h-4"/></svg></button></div>
+<div class="sag"><button class="ib" id="tpBtn" aria-label="Teleprompter"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H4zM8 19h8M12 15v4M8 9h8M8 12h5"/></svg></button><button class="ib" id="zmBtn" aria-label="Zamanlayıcı"><svg viewBox="0 0 24 24"><path d="M12 8v5l3 2M10 3h4M12 21a8 8 0 100-16 8 8 0 000 16z"/></svg><span id="zmEt">Kapalı</span></button></div>
+<div id="sayac">0:00</div><div id="tp"><div id="tpMetin"></div></div><div id="msg"></div>
+<div class="alt"><div class="sure"><button data-s="180">3 dk.</button><button data-s="60">60 sn.</button><button data-s="15" class="on">15 sn.</button></div>
+<div class="cek"><span class="bos"></span><button id="kayit" aria-label="Çekimi başlat"><i></i></button><label class="alb"><i></i>Albüm<input type="file" id="dosya" accept="video/*" hidden></label></div>
+<div class="mod"><button data-m="tek">Tek çekim</button><button data-m="coklu" class="on">Çoklu klip</button></div></div>
+<div class="panel" id="tpP"><div class="pk"><h3>Teleprompter</h3><p>Metni yapıştır. Çekim başlayınca ekranda yavaşça kayar.</p><textarea id="tpYaz" placeholder="Okuyacağın metin…"></textarea><div class="bt"><button class="g" id="tpKapat">Kapat</button><button id="tpTamam">Kullan</button></div></div></div>
+<div class="panel" id="sesP"><div class="pk"><h3>Ses ekle</h3><p>Müzik kütüphanesinden seçim bir sonraki sürümde. Şimdilik kendi müzik dosyanı seçebilirsin.</p><div class="bt"><button class="g" id="sesKapat">Kapat</button><button id="sesSec">Dosya seç</button></div><input type="file" id="sesDosya" accept="audio/*" hidden></div></div>
+<div id="iz"><video id="izV" controls playsinline></video><div class="bt"><button class="g" id="tekrar">Tekrar çek</button><a id="indir" download="spot-studyo-video.webm">Kaydet</a></div></div>
+<script>
+(function(){
+var v=document.getElementById('v'),akim=null,yuz='user',kr=null,parca=[],sure=15,kay=false,sy=0,tm=null,zm=0,mod='coklu',tpAcik=false,tpT=null;
+function $(i){return document.getElementById(i);}
+function msg(t){var m=$('msg');m.textContent=t||'';m.style.display=t?'block':'none';}
+async function ac(){
+ try{ if(akim) akim.getTracks().forEach(function(t){t.stop();});
+  akim=await navigator.mediaDevices.getUserMedia({video:{facingMode:yuz,width:{ideal:1080},height:{ideal:1920}},audio:true});
+  v.srcObject=akim; v.className=yuz==='user'?'on':''; msg('');
+ }catch(e){ msg('Kameraya izin verilmedi ya da kamera bulunamadı. Tarayıcı ayarlarından izin ver, ya da Albüm\'den video seç.'); }
+}
+$('cevir').onclick=function(){yuz=yuz==='user'?'environment':'user';ac();};
+$('kapat').onclick=function(){ if(history.length>1) history.back(); else location.href='./'; };
+document.querySelectorAll('.sure button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.sure button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');sure=+b.dataset.s;};});
+document.querySelectorAll('.mod button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.mod button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');mod=b.dataset.m;};});
+$('zmBtn').onclick=function(){zm=zm===0?3:zm===3?10:0;$('zmEt').textContent=zm?zm+' sn.':'Kapalı';};
+function sayac(){var m=Math.floor(sy/60),s=sy%60;$('sayac').textContent=m+':'+(s<10?'0':'')+s;}
+function basla(){
+ if(!akim||typeof MediaRecorder==='undefined'){msg('Bu tarayıcı kayda izin vermiyor. Albüm\'den video seçebilirsin.');return;}
+ parca=[]; var tip=['video/webm;codecs=vp9,opus','video/webm','video/mp4'].filter(function(t){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t);})[0]||'';
+ kr=new MediaRecorder(akim,tip?{mimeType:tip}:undefined);
+ kr.ondataavailable=function(e){if(e.data&&e.data.size)parca.push(e.data);};
+ kr.onstop=function(){var b=new Blob(parca,{type:kr.mimeType||'video/webm'});izle(b);};
+ kr.start(); kay=true; sy=0; sayac(); $('sayac').style.display='block'; $('kayit').classList.add('on');
+ tm=setInterval(function(){sy++;sayac();if(sy>=sure)dur();},1000);
+ if(tpAcik) tpBasla();
+}
+function dur(){ if(!kay)return; kay=false; clearInterval(tm); $('sayac').style.display='none'; $('kayit').classList.remove('on'); try{kr.stop();}catch(e){} tpDur(); }
+$('kayit').onclick=function(){
+ if(kay){dur();return;}
+ if(zm){var n=zm;msg(n);var t=setInterval(function(){n--;if(n<=0){clearInterval(t);msg('');basla();}else msg(n);},1000);}else basla();
+};
+function izle(b){ var u=URL.createObjectURL(b); $('izV').src=u; $('indir').href=u; $('indir').download='spot-studyo-video.'+(b.type.indexOf('mp4')>-1?'mp4':'webm'); $('iz').classList.add('a'); }
+$('tekrar').onclick=function(){ $('iz').classList.remove('a'); $('izV').pause(); };
+$('dosya').onchange=function(){ var f=this.files[0]; if(f) izle(f); };
+/* teleprompter */
+$('tpBtn').onclick=function(){$('tpP').classList.add('a');};
+$('tpKapat').onclick=function(){$('tpP').classList.remove('a');};
+$('tpTamam').onclick=function(){var t=$('tpYaz').value.trim();tpAcik=!!t;$('tpMetin').textContent=t;$('tp').style.display=t?'block':'none';$('tp').scrollTop=0;$('tpP').classList.remove('a');};
+function tpBasla(){ tpDur(); var e=$('tp'); e.scrollTop=0; tpT=setInterval(function(){e.scrollTop+=1;},40); }
+function tpDur(){ if(tpT){clearInterval(tpT);tpT=null;} }
+/* ses ekle (şimdilik dosya) */
+$('sesBtn').onclick=function(){$('sesP').classList.add('a');};
+$('sesKapat').onclick=function(){$('sesP').classList.remove('a');};
+$('sesSec').onclick=function(){$('sesDosya').click();};
+$('sesDosya').onchange=function(){var f=this.files[0];if(f){$('sesAd').textContent=f.name.length>14?f.name.slice(0,12)+'…':f.name;}$('sesP').classList.remove('a');};
+ac();
+})();
+</script></body></html>

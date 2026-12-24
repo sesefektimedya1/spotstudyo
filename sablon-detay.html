@@ -6,6 +6,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,syst
 .on{position:fixed;inset:0 0 86px;background:var(--b);overflow:hidden}
 .on::before{content:"";position:absolute;inset:-20%;background:radial-gradient(60% 40% at 30% 30%,rgba(255,255,255,.22),transparent 70%);animation:gez 6s ease-in-out infinite alternate}
 @keyframes gez{to{transform:translate(30%,25%) scale(1.2)}}
+@media(min-width:701px){.on,.alt{left:50%!important;right:auto!important;width:400px;margin-left:-200px}.geri{left:calc(50% - 190px)}}
 .ad{position:absolute;left:24px;right:24px;top:36%;font:700 34px/1.12 Inter,system-ui,sans-serif;text-shadow:0 2px 16px rgba(0,0,0,.4)}
 .geri{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:10px;z-index:5;width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .geri svg{width:26px;height:26px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}

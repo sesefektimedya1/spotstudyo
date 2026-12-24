@@ -62,7 +62,7 @@
   (function () {
     /* Yeni sürüm kontrolü: sunucudaki surum.json bu sayfanın sürümünden yeniyse "Yenile" şeridi çıkar */
     (function () {
-      var SURUM = 105, gosterildi = false, ilkKontrol = true;
+      var SURUM = 111, gosterildi = false, ilkKontrol = true;
       async function yenile() {
         try { if (window.caches) { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } } catch (e) {}
         try { if (navigator.serviceWorker) { var rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function (r) { return r.update(); })); } } catch (e) {}
@@ -153,12 +153,14 @@
           '<div class="ftrIc ftrGovIc"><div class="ftrSol"><a class="ftrLogo" href="./">sesefekti.com</a></div><div class="ftrKol">' +
           '<div><h3>Ses</h3><a href="studyo#oto">Hızlı spot</a><a href="studyo#manuel">Manuel stüdyo</a></div>' +
           '<div><h3>Video</h3><a href="video#otomatik">Otomatik kurgu</a><a href="video#elle">Elle kurgu</a></div>' +
-          '<div><h3>Şirket</h3><a href="fiyatlar">Fiyatlar</a><a href="hakkimizda">Hakkımızda</a><a href="mailto:sesefektimedya@gmail.com">İletişim</a></div>' +
+          '<div><h3>Şirket</h3><a href="fiyatlar">Fiyatlar</a><a href="hakkimizda">Hakkımızda</a><a href="#iletisim" data-ilt="1">İletişim</a></div>' +
+          '<div><h3>Sosyal medya</h3><a href="https://www.instagram.com/sesefekti/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@sesefektiproduksiyon" target="_blank" rel="noopener">YouTube</a></div>' +
           '<div><h3>Yasal</h3><a href="kvkk">Gizlilik ve KVKK</a><a href="sozlesme">Mesafeli satış sözleşmesi</a><a href="iade">Teslimat ve iade şartları</a></div>' +
           '</div></div>' +
           '<div class="ftrAlt"><div class="ftrIc ftrAltIc">' + window.odemeSeridi() + '<span>© 2026 sesefekti.com · Tüm hakları saklıdır.</span></div></div>';
       } else ab.innerHTML = window.odemeSeridi() + '© 2026 sesefekti.com · Tüm hakları saklıdır.';
       document.body.appendChild(ab);
+      $$('[data-ilt]', ab).forEach(function (x) { x.onclick = function (e) { e.preventDefault(); iletisimAc(); }; });
       var ft = $('#ftrTalep'); if (ft) ft.onclick = function () { if (window.talepAc) talepAc('Diğer', 'altmenu'); else location.href = './'; };
     }
     var hb = $('#hamb'); if (hb) { var us = $('.ust', kab); hb.onclick = function () { var a = us.classList.toggle('ac'); hb.setAttribute('aria-expanded', a ? 'true' : 'false'); }; $$('.ust nav a', kab).forEach(function (a) { a.addEventListener('click', function () { us.classList.remove('ac'); }); }); }
@@ -168,23 +170,47 @@
   };
   /* Ödeme şeridi: iyzico ile Öde + Mastercard, Visa, American Express, Troy (iyzico'nun resmî logo bandı). Koyu zeminde okunsun diye beyaz kutu içinde. */
   window.odemeSeridi = function (kucuk) {
-    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=105" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
+    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=111" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
   };
 
   /* Kartların üstündeki küçük resim: ses için dalga, video için kare dizisi */
   window.kartGorsel = function (tur) {
     var h = '';
     if (tur === 'ses') {
-      var n = 56, i, x, y, v;
-      h = '<svg viewBox="0 0 560 104" preserveAspectRatio="none" aria-hidden="true"><g fill="currentColor">';
-      for (i = 0; i < n; i++) { v = Math.abs(Math.sin(i * 0.43) * 0.55 + Math.sin(i * 1.17 + 1) * 0.3 + Math.sin(i * 0.11) * 0.15); y = 8 + v * 78; x = 8 + i * 9.9; h += '<rect x="' + x.toFixed(1) + '" y="' + (52 - y / 2).toFixed(1) + '" width="5" height="' + y.toFixed(1) + '" rx="2.5" opacity="' + (i > 30 && i < 40 ? '.95' : '.45') + '"/>'; }
+      var n = 72, i, x, y, v;
+      h = '<svg viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true"><g fill="currentColor">';
+      for (i = 0; i < n; i++) { v = Math.abs(Math.sin(i * 0.43) * 0.55 + Math.sin(i * 1.17 + 1) * 0.3 + Math.sin(i * 0.11) * 0.15); y = 5 + v * 38; x = 10 + i * 9.8; h += '<rect x="' + x.toFixed(1) + '" y="' + (30 - y / 2).toFixed(1) + '" width="2.6" height="' + y.toFixed(1) + '" rx="1.3" opacity="' + (i > 38 && i < 50 ? '.8' : '.35') + '"/>'; }
       h += '</g></svg>';
     } else {
-      h = '<svg viewBox="0 0 560 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="currentColor">';
-      for (var k = 0; k < 5; k++) h += '<rect x="' + (20 + k * 108) + '" y="14" width="96" height="60" rx="8" opacity="' + (k === 2 ? '.9' : '.3') + '"/>';
-      h += '<path d="M290 31v26l22-13z" fill="#fff"/><rect x="20" y="86" width="520" height="6" rx="3" opacity=".2"/><rect x="20" y="86" width="290" height="6" rx="3" opacity=".85"/></g></svg>';
+      h = '<svg viewBox="0 0 720 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="currentColor">';
+      for (var k = 0; k < 9; k++) h += '<rect x="' + (14 + k * 78) + '" y="10" width="62" height="34" rx="6" opacity="' + (k === 4 ? '.75' : '.22') + '"/>';
+      h += '<path d="M351 20v14l11-7z" fill="#fff"/><rect x="14" y="51" width="692" height="3" rx="1.5" opacity=".15"/><rect x="14" y="51" width="380" height="3" rx="1.5" opacity=".6"/></g></svg>';
     }
     return '<div class="aGor">' + h + '</div>';
+  };
+
+  /* İletişim penceresi: e-posta programı olmasa da numara ve adres görünür, kopyalanır */
+  window.iletisimAc = function () {
+    if (document.getElementById('iltM')) return;
+    var EP = 'sesefektimedya@gmail.com';
+    var d = document.createElement('div'); d.id = 'iltM'; d.className = 'iltM';
+    d.innerHTML = '<div class="iltK" role="dialog" aria-modal="true"><button type="button" class="iltX" aria-label="Kapat">×</button><h2>İletişim</h2><p>Bize ulaşın, en kısa sürede dönelim.</p>' +
+      '<div class="iltS"><div><small>E-posta</small><b>' + EP + '</b></div><div class="iltB"><a class="iltBt kara" href="mailto:' + EP + '">E-posta yaz</a><button type="button" class="iltBt" data-k="' + EP + '">Kopyala</button></div></div>' +
+      '<div class="iltS"><div><small>Instagram</small><b>@sesefekti</b></div><div class="iltB"><a class="iltBt kara" href="https://www.instagram.com/sesefekti/" target="_blank" rel="noopener">Aç</a></div></div>' +
+      '<div class="iltS"><div><small>YouTube</small><b>@sesefektiproduksiyon</b></div><div class="iltB"><a class="iltBt kara" href="https://www.youtube.com/@sesefektiproduksiyon" target="_blank" rel="noopener">Aç</a></div></div></div>';
+    document.body.appendChild(d);
+    function kapat() { d.remove(); document.removeEventListener('keydown', kd, true); }
+    function kd(e) { if (e.key === 'Escape') kapat(); }
+    document.addEventListener('keydown', kd, true);
+    d.addEventListener('mousedown', function (e) { if (e.target === d) kapat(); });
+    d.querySelector('.iltX').onclick = kapat;
+    $$('[data-k]', d).forEach(function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-k'), ok = function () { b.textContent = 'Kopyalandı'; setTimeout(function () { b.textContent = 'Kopyala'; }, 1600); };
+        try { navigator.clipboard.writeText(v).then(ok, function () { sec(v); }); } catch (e) { sec(v); }
+        function sec(t) { var r = document.createRange(), el = b.parentNode.previousSibling.querySelector('b'); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      };
+    });
   };
   window.korumali = async function (aktif, yonetici) {
     var o = await Veri.oturum();

@@ -1,0 +1,116 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><title>Ses kayıt stüdyosu</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;background:#0b1220;color:#fff;font-family:Inter,system-ui,sans-serif}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:calc(14px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.ust{display:flex;align-items:center;justify-content:space-between;max-width:520px;width:100%;margin:0 auto}
+.ib{width:40px;height:40px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ib svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ust b{font-size:15px;font-weight:600;color:#cfd8ea}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;max-width:520px;width:100%;margin:0 auto;text-align:center}
+h1{font-size:24px;line-height:1.25;margin:0;font-weight:700;text-wrap:balance}
+.alt{margin:0;color:#9fb0cf;font-size:14.5px;line-height:1.5;max-width:340px}
+#dalga{width:100%;height:110px;display:block}
+#sayac{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#kay{width:92px;height:92px;border-radius:50%;border:4px solid #fff;background:transparent;padding:6px;cursor:pointer}
+#kay i{display:block;width:100%;height:100%;border-radius:50%;background:#e03a2c;transition:all .15s}
+#kay.on i{border-radius:16px;transform:scale(.55)}
+.btn{border:0;border-radius:999px;padding:14px 22px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;background:#fff;color:#0b1220;text-decoration:none;display:inline-block;text-align:center}
+.btn.g{background:#1b2740;color:#fff}.btn.y{background:#ffd23f;color:#0b1220}
+.bt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}.bt .btn{flex:1 1 140px}
+.kart{width:100%;background:#131d33;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.kart h2{margin:0;font-size:15px;color:#cfd8ea}
+audio{width:100%}
+.sec{display:flex;gap:8px}.sec button{flex:1;border:0;border-radius:12px;padding:10px 6px;background:#1b2740;color:#cfd8ea;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer}.sec button.on{background:#fff;color:#0b1220}
+#msg{color:#ffb4a8;font-size:14px;min-height:20px}
+.ad{display:none;flex-direction:column;gap:14px;width:100%;align-items:center}.ad.a{display:flex}
+.dur{display:none}
+.spin{width:40px;height:40px;border-radius:50%;border:4px solid #2a3652;border-top-color:#ff5a2c;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+</style></head><body>
+<div class="ust"><button class="ib" id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><b>Ses kayıt stüdyosu</b><span style="width:40px"></span></div>
+<main>
+ <div class="ad a" id="e1">
+  <h1>Mikrofona konuş, sesin stüdyo kalitesine gelsin</h1>
+  <p class="alt">Kaydı bitirince dip ses ve gürültü temizlenir, ses seviyesi dengelenir.</p>
+  <canvas id="dalga" width="640" height="220"></canvas>
+  <div id="sayac">0:00</div>
+  <button id="kay" aria-label="Kaydı başlat"><i></i></button>
+  <div id="msg"></div>
+ </div>
+ <div class="ad" id="e2"><div class="spin"></div><h1 id="e2b">Ses temizleniyor…</h1><p class="alt">Telefonunda işleniyor, dosyan cihazından çıkmaz.</p></div>
+ <div class="ad" id="e3">
+  <h1>Sesin hazır</h1>
+  <div class="kart"><h2>Dinle</h2><audio id="au" controls></audio>
+   <div class="sec"><button data-v="1" class="on">Temizlenmiş</button><button data-v="0">Ham kayıt</button></div></div>
+  <div class="bt"><a class="btn y" id="indir" download="ses-kaydi.mp3">Sesi indir</a><button class="btn g" id="tekrar">Yeniden kaydet</button></div>
+  <div class="bt"><a class="btn g" href="studyo#oto">Müzikle spota çevir</a></div>
+ </div>
+</main>
+<script src="js/vendor/lame.min.js"></script><script src="js/motor.js"></script><script src="js/devir.js"></script>
+<script>
+(function(){
+function $(i){return document.getElementById(i);}
+var SR=44100,akim=null,kr=null,parca=[],kay=false,sy=0,tm=null,ac=null,an=null,raf=0,ham=null,temiz=null,urlH=null,urlT=null;
+function git(n){['e1','e2','e3'].forEach(function(k){$(k).classList.toggle('a',k==='e'+n);});}
+function msg(t){$('msg').textContent=t||'';}
+$('kapat').onclick=function(){ dur(true); if(history.length>1) history.back(); else location.href='./'; };
+function cizim(){
+ var c=$('dalga'),g=c.getContext('2d'),W=c.width,H=c.height; g.clearRect(0,0,W,H);
+ if(!an){ g.fillStyle='#2a3652'; for(var i=0;i<64;i++) g.fillRect(i*10+2,H/2-3,6,6); return; }
+ var d=new Uint8Array(an.fftSize); an.getByteTimeDomainData(d); var n=64,st=Math.floor(d.length/n);
+ g.fillStyle='#fff'; for(var i=0;i<n;i++){ var m=0; for(var j=0;j<st;j++){ var v=Math.abs(d[i*st+j]-128)/128; if(v>m)m=v; } var h=Math.max(6,m*H*1.6); g.fillRect(i*10+2,(H-h)/2,6,h); }
+ raf=requestAnimationFrame(cizim);
+}
+cizim();
+async function izin(){
+ if(akim) return true;
+ try{ akim=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1,sampleRate:48000}}); return true; }
+ catch(e){ msg('Mikrofona izin verilmedi. Tarayıcı ayarlarından mikrofon iznini aç.'); return false; }
+}
+async function basla(){
+ if(typeof MediaRecorder==='undefined'){ msg('Bu tarayıcı ses kaydına izin vermiyor.'); return; }
+ if(!(await izin())) return; msg('');
+ var AC=window.AudioContext||window.webkitAudioContext; ac=new AC(); var kn=ac.createMediaStreamSource(akim); an=ac.createAnalyser(); an.fftSize=1024; kn.connect(an);
+ parca=[]; var tip=['audio/webm;codecs=opus','audio/webm','audio/mp4'].filter(function(t){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t);})[0]||'';
+ kr=new MediaRecorder(akim,tip?{mimeType:tip,audioBitsPerSecond:192000}:{audioBitsPerSecond:192000});
+ kr.ondataavailable=function(e){ if(e.data&&e.data.size) parca.push(e.data); };
+ kr.onstop=function(){ isle(new Blob(parca,{type:kr.mimeType||'audio/webm'})); };
+ kr.start(); kay=true; sy=0; $('sayac').textContent='0:00'; $('kay').classList.add('on'); cancelAnimationFrame(raf); cizim();
+ tm=setInterval(function(){ sy++; $('sayac').textContent=Math.floor(sy/60)+':'+('0'+(sy%60)).slice(-2); if(sy>=600) dur(); },1000);
+}
+function dur(iptal){
+ if(!kay) return; kay=false; clearInterval(tm); $('kay').classList.remove('on'); cancelAnimationFrame(raf);
+ if(iptal){ kr.onstop=null; } try{ kr.stop(); }catch(e){}
+ if(akim){ akim.getTracks().forEach(function(t){t.stop();}); akim=null; }
+ try{ ac&&ac.close(); }catch(e){} ac=null; an=null;
+}
+$('kay').onclick=function(){ if(kay){ if(sy<1){ return; } dur(); } else basla(); };
+function tek(b){ var n=b.length,o=new Float32Array(n),c=b.numberOfChannels; for(var k=0;k<c;k++){ var d=b.getChannelData(k); for(var i=0;i<n;i++) o[i]+=d[i]/c; } return o; }
+async function coz(ab){
+ var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+ var AC=window.AudioContext||window.webkitAudioContext, k=ab.slice(0), b;
+ try{ b=await new Promise(function(ok,no){ var r=new OC(1,1,SR).decodeAudioData(ab,ok,no); if(r&&r.then) r.then(ok,no); }); }catch(e){ var c=new AC(); b=await c.decodeAudioData(k); try{c.close();}catch(_){ } }
+ if(Math.round(b.sampleRate)!==SR){ var oc=new OC(1,Math.max(1,Math.ceil(b.duration*SR)),SR),s=oc.createBufferSource(); s.buffer=b; s.connect(oc.destination); s.start(0); b=await oc.startRendering(); }
+ return b;
+}
+function bekle(){ return new Promise(function(r){ setTimeout(r,40); }); }
+function wavBlob(x){ return new Blob([Motor.wav16([x],SR)],{type:'audio/wav'}); }
+async function isle(blob){
+ git(2); await bekle();
+ try{
+  var b=await coz(await blob.arrayBuffer()), x=tek(b);
+  var z=Motor.varsayilanZincir(), zem=Motor.istatistik(x,SR).zeminDb;
+  z=Motor.tarzUygula(z,Object.assign({},Motor.TARZ[0],{temizle:zem>-34?'cokguclu':'guclu'}));
+  z.muzik=null; z.kes=true; await bekle();
+  var s=Motor.uret(x,SR,null,z);
+  ham=x; temiz=s.L;
+  var mp=new Blob(Motor.mp3Kodla(s.L,s.R,SR,192),{type:'audio/mpeg'});
+  if(urlH) URL.revokeObjectURL(urlH); if(urlT) URL.revokeObjectURL(urlT);
+  urlT=URL.createObjectURL(mp); urlH=URL.createObjectURL(wavBlob(x));
+  $('au').src=urlT; $('indir').href=urlT; document.querySelectorAll('.sec button').forEach(function(q){q.classList.toggle('on',q.dataset.v==='1');});
+  git(3);
+ }catch(e){ console.error(e); git(1); msg('Ses işlenemedi. Tekrar kaydetmeyi dene.'); }
+}
+document.querySelectorAll('.sec button').forEach(function(q){ q.onclick=function(){ document.querySelectorAll('.sec button').forEach(function(w){w.classList.remove('on');}); q.classList.add('on'); var a=$('au'),t=a.currentTime; a.src=q.dataset.v==='1'?urlT:urlH; a.currentTime=0; a.play().catch(function(){}); }; });
+$('tekrar').onclick=function(){ $('au').pause(); git(1); cizim(); };
+})();
+</script></body></html>

@@ -1520,6 +1520,7 @@
     if (t === 'manuel') guncelle(); if (t === 'oto') { otoListeleri(); sonucCiz(); } if (t === 'yz') yzDurum();
   }
   $$('#sekmeler button').forEach(function (b) { b.onclick = function () { sekme(b.dataset.t); }; });
+
   (function () {
     var b = document.createElement('nav'); b.id = 'altSekme'; b.setAttribute('aria-label', 'Ana menü');
     var ikn = { ev: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', ses: '<path d="M12 3v18M7 8v8M17 7v10M3 11v2M21 11v2"/>', vid: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>', fyt: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>', kul: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>' };

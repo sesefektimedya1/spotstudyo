@@ -122,3 +122,16 @@
   body:not(.st) .ust.ac nav a{display:block;padding:.85rem .2rem;font-size:16px;border-bottom:1px solid var(--cizgi,#323840)}
   body:not(.st) .ust.ac nav a:last-child{border-bottom:0}
 }
+
+/* V165: Otomatik spot sayfasında alt menü şeridi yok; logo ana sayfaya götürür */
+body:not(.tManuel) #altSekme{display:none!important}
+@media(max-width:860px){body:not(.tManuel){padding-bottom:0!important}}
+
+/* V166: Manuel stüdyoda da alt menü şeridi yok; yerini boşalttık */
+#altSekme{display:none!important}
+@media(max-width:860px){
+  body.st .panel{bottom:env(safe-area-inset-bottom,0px)!important}
+  body.st .acilir{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  #kurBand{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .yzSohbet{min-height:calc(100dvh - 90px)!important}
+}

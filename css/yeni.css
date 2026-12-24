@@ -225,3 +225,16 @@ body.capAna .ust .kota,body.capAna:not(.capKat) .ust .kota{color:#22324f!importa
 @media(min-width:701px){.arGrid{margin-top:44px!important}}
 @media(min-width:701px){.capArka{height:calc(440px + var(--hx,0px))!important}.cap{padding-top:calc(440px + var(--hx,0px))!important}}
 @media(min-width:701px){.capArka{height:calc(540px + var(--hx,0px))!important}.cap{padding-top:calc(540px + var(--hx,0px))!important}.capV{object-position:50% 34%!important}}
+
+/* V164: düğmeler tıklanır, hero düğmeleri yarı saydam, kutucuklar 9 kademe */
+.capYz,.capAr,.capPro,.capDil{z-index:5!important}
+.capB{background:rgba(222,234,252,.46)!important;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 8px 22px rgba(10,14,24,.12)!important}
+.stSat .st:nth-child(1){background:#5a7fd2!important}
+.stSat .st:nth-child(2){background:#6a8ed8!important}
+.stSat .st:nth-child(3){background:#789ade!important}
+.stSat .st:nth-child(4){background:#86a6e3!important}
+.stSat .st:nth-child(5){background:#93b0e8!important}
+.stSat .st:nth-child(6){background:#a0baec!important}
+.stSat .st:nth-child(7){background:#a6bfee!important}
+.stSat .st:nth-child(8){background:#adc5ef!important}
+.stSat .st:nth-child(9){background:#b4cbf1!important}

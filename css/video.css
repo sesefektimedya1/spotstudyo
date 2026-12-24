@@ -310,7 +310,7 @@ body.film #tdYeni:hover{background:#8BE0EC}
 @keyframes fkWsp{to{transform:rotate(360deg)}}
 .fkKb{display:none}
 @media(max-width:860px){.fkKb{display:inline-flex}.fkKolay .fkSol,.fkKolay .fkDetay,.fkKolay .fkAlt,.fkKolay .fkTR,.fkKolay .fkAd,.fkKolay .fkKb{display:none!important}.fkKolay .fkOrta{padding-bottom:84px}.fkWB{position:fixed;left:0;right:0;bottom:0;z-index:300;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#141519;border-top:1px solid #2A2D36}.fkWB .btn{min-height:50px;font-size:15px;border-radius:14px}}
-@media(min-width:861px){.fkWB{display:none}.fkW{display:none}}
+@media(min-width:861px){.fkWB{display:none}.fkW>*{width:100%;max-width:560px;margin-left:auto;margin-right:auto}}
 /* V159: kolay kurgu sihirbazı açıkken arkadaki çizelge görünmesin, kaydırma sihirbazda kalsın */
 .fkHost:has(>.fkW)>.fk{visibility:hidden!important}
 .fkW{height:100vh;height:100dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#141519}
@@ -360,3 +360,27 @@ body.film .fk{position:fixed;inset:0;height:100dvh}body.film #main{display:conte
 .fk .mdlHak{display:flex;gap:8px;align-items:center;color:var(--ft);margin:10px 0}
 .mdlK .mdlHak{justify-content:flex-start}.mdlK .mdlHak span{color:inherit}
 .mdlK{color:var(--ink)}.mdl .btn.pri{background:var(--yellow);border-color:var(--yellow)}
+
+.fkAjL{display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px;text-align:left;margin-top:6px}
+.fkAjS{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#1d2029;opacity:.45;transition:opacity .25s}
+.fkAjS i{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:2px solid #3a3f4d;box-sizing:border-box}
+.fkAjS.ca{opacity:1}.fkAjS.ca i{border-color:#FF5A2C;border-top-color:transparent;animation:fkWsp 1s linear infinite}
+.fkAjS.ok{opacity:1}.fkAjS.ok i{background:#2fbf71;border-color:#2fbf71;position:relative}
+.fkAjS.ok i::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fkAjS b{display:block;font-size:15px}.fkAjS small{color:#9aa1b4;font-size:12.5px}
+
+/* Otomatik iyileştir paneli */
+.fkIy{position:fixed;left:0;right:0;bottom:0;z-index:300;display:flex;flex-direction:column;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:#141519;border-top:1px solid #2A2D36;color:#fff}
+.fkIyT{display:flex;align-items:center;justify-content:space-between;gap:10px}.fkIyT b{font-size:15px}
+.fkIyO{border:0;border-radius:999px;padding:8px 14px;background:#2A2D36;color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}.fkIyO.on{background:#FF5A2C}
+.fkIyC{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fkIyC button{border:0;border-radius:12px;padding:11px 4px;background:#1f222b;color:#C9CFE0;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}.fkIyC button.on{background:#fff;color:#141519}
+.fkIyA{display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr;gap:6px}.fkIyA .btn{min-height:48px;font-size:15px;border-radius:14px}
+.fkIyK .fkOrta{padding-bottom:190px}
+@media(min-width:861px){.fkIy{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:min(560px,94vw);border:1px solid #2A2D36;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.45)}.fkIyK .fkOrta{padding-bottom:0}}
+
+.fkWB .btn.on,.fkIyA .btn.on,#fkLogoB.on{background:#FF5A2C!important;color:#fff!important}
+@media(max-width:860px){.fkWB{grid-template-columns:repeat(6,1fr)!important;gap:8px!important}.fkWB .btn{font-size:14px!important;padding:0 4px!important;grid-column:span 2}.fkWB .btn.pri{grid-column:span 4}.fkKolay .fkOrta{padding-bottom:140px!important}}
+.fkLgM{position:fixed;z-index:900;width:180px;background:#1d2029;border:1px solid #2A2D36;border-radius:14px;padding:6px;box-shadow:0 12px 36px rgba(0,0,0,.5);display:flex;flex-direction:column}
+.fkLgM button{border:0;background:none;color:#fff;text-align:left;padding:12px 12px;border-radius:9px;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer}.fkLgM button:hover{background:#2A2D36}.fkLgM .kp{color:#ff8a78}
+.fkLgT{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:900;background:#fff;color:#141519;padding:10px 16px;border-radius:999px;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4)}

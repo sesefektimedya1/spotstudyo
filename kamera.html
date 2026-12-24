@@ -54,7 +54,7 @@
 <div class="mod"><button data-m="tek">Tek çekim</button><button data-m="coklu" class="on">Çoklu klip</button></div></div>
 <div class="panel" id="tpP"><div class="pk"><h3>Teleprompter</h3><p>Metni yapıştır. Çekim başlayınca ekranda yavaşça kayar.</p><textarea id="tpYaz" placeholder="Okuyacağın metin…"></textarea><div class="bt"><button class="g" id="tpKapat">Kapat</button><button id="tpTamam">Kullan</button></div></div></div>
 <div class="panel" id="sesP"><div class="pk"><h3>Ses ekle</h3><p>Müzik kütüphanesinden seçim bir sonraki sürümde. Şimdilik kendi müzik dosyanı seçebilirsin.</p><div class="bt"><button class="g" id="sesKapat">Kapat</button><button id="sesSec">Dosya seç</button></div><input type="file" id="sesDosya" accept="audio/*" hidden></div></div>
-<div id="iz"><video id="izV" controls playsinline></video><div class="bt"><button class="g" id="tekrar">Tekrar çek</button><a id="indir" download="spot-studyo-video.webm">Kaydet</a></div></div>
+<div id="iz"><video id="izV" controls playsinline></video><div class="bt"><button class="g" id="tekrar">Tekrar çek</button><button class="g" id="logoK">Logo: Kapalı</button><button class="g" id="oto">Otomatik kurgu</button><a id="indir" download="spot-studyo-video.webm">Kaydet</a></div></div>
 <script>
 (function(){
 var v=document.getElementById('v'),akim=null,yuz='user',kr=null,parca=[],sure=15,kay=false,sy=0,tm=null,zm=0,mod='coklu',tpAcik=false,tpT=null;
@@ -87,7 +87,7 @@ $('kayit').onclick=function(){
  if(kay){dur();return;}
  if(zm){var n=zm;msg(n);var t=setInterval(function(){n--;if(n<=0){clearInterval(t);msg('');basla();}else msg(n);},1000);}else basla();
 };
-function izle(b){ var u=URL.createObjectURL(b); $('izV').src=u; $('indir').href=u; $('indir').download='spot-studyo-video.'+(b.type.indexOf('mp4')>-1?'mp4':'webm'); $('iz').classList.add('a'); }
+function izle(b){ window.__kayit=b; var u=URL.createObjectURL(b); $('izV').src=u; $('indir').href=u; $('indir').download='spot-studyo-video.'+(b.type.indexOf('mp4')>-1?'mp4':'webm'); $('iz').classList.add('a'); }
 $('tekrar').onclick=function(){ $('iz').classList.remove('a'); $('izV').pause(); };
 $('dosya').onchange=function(){ var f=this.files[0]; if(f) izle(f); };
 /* teleprompter */
@@ -103,4 +103,4 @@ $('sesSec').onclick=function(){$('sesDosya').click();};
 $('sesDosya').onchange=function(){var f=this.files[0];if(f){$('sesAd').textContent=f.name.length>14?f.name.slice(0,12)+'…':f.name;}$('sesP').classList.remove('a');};
 ac();
 })();
-</script></body></html>
+</script><script src="js/devir.js"></script><script>(function(){var lk=document.getElementById('logoK');if(lk)lk.onclick=function(){var a=sessionStorage.getItem('spot_devir_logo')==='1';try{if(a)sessionStorage.removeItem('spot_devir_logo');else sessionStorage.setItem('spot_devir_logo','1');}catch(e){}lk.textContent='Logo: '+(a?'Kapalı':'Açık');};var o=document.getElementById('oto');if(!o)return;o.onclick=function(){var b=window.__kayit;if(!b)return;o.textContent='Hazırlanıyor…';var f=new File([b],'kamera.'+(b.type.indexOf('mp4')>-1?'mp4':'webm'),{type:b.type});Devir.koy([f]).then(function(){location.href='video#otomatik'},function(){location.href='video#otomatik'})}})();</script></body></html>

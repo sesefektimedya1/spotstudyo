@@ -389,3 +389,35 @@ body.film .fk{position:fixed;inset:0;height:100dvh}body.film #main{display:conte
 @media(max-width:860px){.fkWB .btn.pri.fkWInd{grid-column:span 6!important}.fkKolay .fkOrta{padding-bottom:210px!important}}
 .fkWg.fkWst{grid-template-columns:repeat(2,1fr)!important}
 .fkWg.fkWst .fkWo small{display:block;opacity:.75;font-size:12px;margin-top:2px}
+/* V194: telefon sade sonuç ekranı + yumuşak müzik kartı */
+@media(max-width:860px){.fkKolay .fkPH,.fkKolay #fkFmt,.fkKolay .fkOr{display:none!important}.fkKolay .fkOnizle{border:0;background:transparent}.fkKolay .fkTuval{padding:0 4px}.fkKolay .fkKum{justify-content:center}.fkKolay #fkPlay{width:64px;height:64px}}
+.fkW .fkWf{background:linear-gradient(135deg,#FF8A3C,#FF5A2C);border-color:transparent;padding:22px 18px;box-shadow:0 8px 22px rgba(255,90,44,.28)}
+.fkW .fkWf b{font-size:19px}.fkW .fkWf span{color:rgba(255,255,255,.9);font-size:15px}
+.fkW .fkWf::before{content:"\266A";font-size:30px;line-height:1}
+.fkW .fkWf.on{outline:3px solid #fff}
+.fkW .fkWf.fkWf:has(#kwF){background:#1E2027;box-shadow:none;border:1px solid #33363F}.fkW .fkWf:has(#kwF)::before{content:none}
+.fkW .fkWf:has(#kwF).pri{background:#FF5A2C}
+#fkA{display:none}label.btn:has(#fkA){display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;font-size:17px;font-weight:700;color:#fff;border:0;border-radius:16px;background:linear-gradient(135deg,#FF8A3C,#FF5A2C)}
+label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
+/* V194b: telefon görünümü cilası */
+@media(max-width:860px){
+.fkW{background:radial-gradient(120% 60% at 50% 0,#1d1f2b 0,#121318 60%)}
+.fkW h2{font-size:28px;letter-spacing:-.4px}
+.fkW .fkWo{border-radius:16px;background:#1B1D26;border:1px solid #2c3040;min-height:64px}
+.fkW .fkWo.on{background:linear-gradient(135deg,#FF8A3C,#FF5A2C);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(255,90,44,.3)}
+.fkW .fkWo.on small{color:rgba(255,255,255,.9)}
+.fkW .fkWc{border-radius:20px;background:#1B1D26;border:1px solid #2c3040}
+.fkW .fkWc.on{border-color:#FF5A2C;box-shadow:0 0 0 2px rgba(255,90,44,.35)}
+.fkW .fkWn,.fkW .btn.pri{border-radius:18px;min-height:56px;font-size:17px;background:linear-gradient(135deg,#FFE23A,#FFC400);color:#1a1400;border:0;box-shadow:0 8px 20px rgba(255,196,0,.25)}
+.fkW .fkWf{flex-direction:row;align-items:center;gap:14px}
+.fkW .fkWf::before{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22);font-size:24px;flex:none}
+.fkW .fkWf>b,.fkW .fkWf>span{display:block}
+.fkKolay .fkTuval{border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.55);margin:8px 8px 0}
+.fkKolay #fkPlay{background:linear-gradient(135deg,#FF8A3C,#FF5A2C);border:0;color:#fff;box-shadow:0 8px 22px rgba(255,90,44,.4)}
+.fkKolay #fkZ{font-size:15px}
+.fkWB{background:rgba(20,21,25,.96)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.fkWB .btn{background:#1E2027!important;color:#fff!important;border:1px solid #33363F!important;font-weight:600}
+.fkWB .btn.pri,.fkWB .btn.fkWInd{background:linear-gradient(135deg,#FFE23A,#FFC400)!important;color:#1a1400!important;border:0!important;font-weight:800}
+}
+@media(max-width:860px){.fkW .fkWf{display:grid!important;grid-template-columns:46px 1fr;column-gap:14px;row-gap:2px;align-items:center}.fkW .fkWf::before{grid-row:1/3}.fkW .fkWf:has(#kwF)::before{content:none}.fkW .fkWf:has(#kwF){display:flex!important;flex-direction:column;align-items:flex-start}
+.fkKolay .fkOrta{display:flex!important;flex-direction:column;justify-content:center}}

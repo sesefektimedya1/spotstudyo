@@ -49,21 +49,34 @@
   });
   /* Projelerim: bu tarayıcıda kayıtlı çalışmalar */
   var SR = 44100;
-  function bosProje() { $('#projeler').innerHTML = '<div class="projBos">Henüz kayıtlı bir çalışman yok. Bir spot hazırlayıp “Kaydet” dediğinde burada görünür.</div>'; }
+  var UKk = String((o && o.id) || 'yerel');
+  var BOSKAPAK = '<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ecf3"/><stop offset="1" stop-color="#dfe3ec"/></linearGradient></defs><rect width="120" height="80" fill="url(#pg)"/><rect x="38" y="24" width="44" height="32" rx="6" fill="none" stroke="#c3c9d6" stroke-width="2"/><path d="M55 33v14l12-7z" fill="#c3c9d6"/></svg>';
   function sureMetin(sn) { sn = Math.round(sn); return Math.floor(sn / 60) + ':' + ('0' + (sn % 60)).slice(-2); }
   function dalga(c, L) {
     var w = c.width = 300, h = c.height = 104, g = c.getContext('2d'), n = 60, adim = Math.max(1, Math.floor(L.length / n)); g.fillStyle = 'rgba(255,255,255,.85)';
     for (var i = 0; i < n; i++) { var mx = 0; for (var j = i * adim; j < Math.min(L.length, (i + 1) * adim); j += 40) { var a = Math.abs(L[j]); if (a > mx) mx = a; } var bh = Math.max(3, Math.min(h * .7, mx * h * 1.1)); g.fillRect(8 + i * 4.8, (h - bh) / 2, 3, bh); }
   }
-  try {
-    var db = await new Promise(function (res, rej) { var r = indexedDB.open('spotstudyo', 1); r.onupgradeneeded = function () { r.result.createObjectStore('calisma', { keyPath: 'ad' }); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; });
-    var L = await new Promise(function (res, rej) { var q = db.transaction('calisma', 'readonly').objectStore('calisma').getAll(); q.onsuccess = function () { res(q.result || []); }; q.onerror = function () { rej(q.error); }; });
-    L.sort(function (a, b) { return b.t - a.t; });
-    if (!L.length) bosProje(); else {
-      $('#projeler').innerHTML = '<div class="projGrid">' + L.slice(0, 8).map(function (z, i) { return '<button type="button" class="proj" data-p="' + i + '"><div class="th"><canvas></canvas><em>' + sureMetin(z.L.length / SR) + '</em></div><div class="tx"><b>' + esc(z.ad) + '</b><small>Ses · ' + new Date(z.t).toLocaleDateString('tr-TR') + '</small></div></button>'; }).join('') + '</div>';
-      $$('#projeler .proj').forEach(function (b, i) { dalga(b.querySelector('canvas'), L[i].L); b.onclick = function () { try { sessionStorage.setItem('projeAc', L[i].ad); } catch (e) {} location.href = 'studyo#manuel'; }; });
-    }
-  } catch (e) { bosProje(); }
+  function idbAl(ad, ver, depo, kur) {
+    return new Promise(function (res) { try { var r = indexedDB.open(ad, ver); r.onupgradeneeded = function () { try { kur(r.result); } catch (e) {} }; r.onsuccess = function () { try { var q = r.result.transaction(depo, 'readonly').objectStore(depo).getAll(); q.onsuccess = function () { r.result.close(); res(q.result || []); }; q.onerror = function () { res([]); }; } catch (e) { res([]); } }; r.onerror = function () { res([]); }; } catch (e) { res([]); } });
+  }
+  var ses = await idbAl('spotstudyo', 1, 'calisma', function (d) { d.createObjectStore('calisma', { keyPath: 'ad' }); });
+  var film = (await idbAl('spotfilm_db', 1, 'proje', function (d) { d.createObjectStore('proje', { keyPath: 'id' }); d.createObjectStore('dosya'); })).filter(function (r) { return r.uid === UKk; });
+  var PL = [];
+  ses.forEach(function (z) { PL.push({ t: z.t, k: 'ses', z: z }); });
+  film.forEach(function (z) { PL.push({ t: z.t, k: 'film', z: z }); });
+  PL.sort(function (a, b) { return b.t - a.t; });
+  var h = '';
+  PL.forEach(function (x, i) {
+    var z = x.z, tarih = new Date(z.t).toLocaleDateString('tr-TR');
+    if (x.k === 'ses') h += '<button type="button" class="proj" data-i="' + i + '"><div class="th"><canvas></canvas><em>' + sureMetin(z.L.length / SR) + '</em></div><div class="tx"><b>' + esc(z.ad) + '</b><small>Ses · ' + tarih + '</small></div></button>';
+    else { var m0 = (z.media || []).filter(function (m) { return m.thumb; })[0]; h += '<button type="button" class="proj" data-i="' + i + '"><div class="th" style="background:#14161c">' + (m0 ? '<img src="' + m0.thumb + '" alt="">' : '') + '<em>' + sureMetin(z.total || 0) + '</em></div><div class="tx"><b>' + esc(z.ad || 'Film') + '</b><small>Video · ' + tarih + '</small></div></button>'; }
+  });
+  for (var e = PL.length; e < 4; e++) h += '<div class="proj bos" aria-hidden="true"><div class="th">' + BOSKAPAK + '</div><div class="tx"><b>Proje</b><small>Kaydettiğin çalışma burada görünür</small></div></div>';
+  $('#projeler').innerHTML = '<div class="projSira">' + h + '</div>';
+  $$('#projeler .proj[data-i]').forEach(function (b) {
+    var x = PL[+b.dataset.i]; if (x.k === 'ses') dalga(b.querySelector('canvas'), x.z.L);
+    b.onclick = function () { try { if (x.k === 'ses') { sessionStorage.setItem('projeAc', x.z.ad); location.href = 'studyo#manuel'; } else { sessionStorage.setItem('filmAc', String(x.z.id)); location.href = 'video'; } } catch (er) {} };
+  });
   var tl = ['Prodüksiyoncu ve seslendirmen', 'Radyocu', 'YouTuber ve influencer', 'İşletmeler'];
   $('#kimler').innerHTML = tl.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
 })();

@@ -53,6 +53,6 @@ dos.onchange=function(){al(dos.files)};
 ['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('s')})});
 dz.addEventListener('dragleave',function(){dz.classList.remove('s')});
 dz.addEventListener('drop',function(e){e.preventDefault();al(e.dataTransfer.files)});
-haz.onclick=function(){nt.style.display='block';nt.textContent='Videoların şablona yerleştirilecek. Otomatik kurgu bu akşam bağlanıyor.'};
+haz.onclick=function(){nt.style.display='block';nt.textContent='Otomatik kurguya geçiliyor…';setTimeout(function(){location.href='video#otomatik'},700)};
 })();
 </script></body></html>

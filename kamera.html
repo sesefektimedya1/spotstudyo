@@ -62,7 +62,7 @@ function $(i){return document.getElementById(i);}
 function msg(t){var m=$('msg');m.textContent=t||'';m.style.display=t?'block':'none';}
 async function ac(){
  try{ if(akim) akim.getTracks().forEach(function(t){t.stop();});
-  akim=await navigator.mediaDevices.getUserMedia({video:{facingMode:yuz,width:{ideal:1080},height:{ideal:1920}},audio:true});
+  akim=await navigator.mediaDevices.getUserMedia({video:{facingMode:yuz,width:{ideal:1080},height:{ideal:1920}},audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,sampleRate:48000}});
   v.srcObject=akim; v.className=yuz==='user'?'on':''; msg('');
  }catch(e){ msg('Kameraya izin verilmedi ya da kamera bulunamadı. Tarayıcı ayarlarından izin ver, ya da Albüm\'den video seç.'); }
 }
@@ -75,7 +75,7 @@ function sayac(){var m=Math.floor(sy/60),s=sy%60;$('sayac').textContent=m+':'+(s
 function basla(){
  if(!akim||typeof MediaRecorder==='undefined'){msg('Bu tarayıcı kayda izin vermiyor. Albüm\'den video seçebilirsin.');return;}
  parca=[]; var tip=['video/webm;codecs=vp9,opus','video/webm','video/mp4'].filter(function(t){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t);})[0]||'';
- kr=new MediaRecorder(akim,tip?{mimeType:tip}:undefined);
+ kr=new MediaRecorder(akim,tip?{mimeType:tip,audioBitsPerSecond:192000}:{audioBitsPerSecond:192000});
  kr.ondataavailable=function(e){if(e.data&&e.data.size)parca.push(e.data);};
  kr.onstop=function(){var b=new Blob(parca,{type:kr.mimeType||'video/webm'});izle(b);};
  kr.start(); kay=true; sy=0; sayac(); $('sayac').style.display='block'; $('kayit').classList.add('on');

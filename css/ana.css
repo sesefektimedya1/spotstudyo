@@ -85,3 +85,24 @@ body.mdlAcik{overflow:hidden}
 .mdl .btn:not(.ana){background:#fff;color:#0e1116;border:1px solid #c9cfd9}
 .bolum>h2+.bKim{margin-top:1rem}
 .bKim{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.bKim{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.bKim{grid-template-columns:1fr}}
+
+/* V105: AI Pro tarzı kartlar ve Montserrat yazı tipi (menüler ve stüdyolar hariç) */
+body.acikSayfa:has(.aKart){background:#f6f7fb}
+.bolum,.anaSar,.fiyatBolum,.hkSayfa,.aKart,.pkGrid{font-family:'Montserrat','Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+.bolum>h2,.anaSar h1,.anaGrup>h2,.fiyatBolum h2{font-family:'Montserrat','Inter',system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
+.bolum>.bAlt,.anaSar .anaAlt{font-size:15.5px}
+.aKart,.bolum .aKart{position:relative;overflow:hidden;background:#fff;border:1px solid #e3e7f0;border-radius:18px;box-shadow:0 4px 16px rgba(15,31,74,.06);padding:1.5rem 1.5rem 1.3rem 1.8rem;gap:.8rem}
+.aKart::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:0 4px 4px 0;background:var(--ac,#0e1116)}
+.aKart .aIk{width:56px;height:56px;border-radius:16px;background:var(--ac,#0e1116)!important}
+.aKart .aIk svg{width:28px;height:28px}
+.aKart h3{font-family:'Montserrat','Inter',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;color:#0e1116}
+.aKart p{font-size:15.5px;line-height:1.55;color:#5d6572}
+.aKart .aEt span,.bolum .aKart .aEt span{background:#eef1f7;color:#1f2b4d;font-weight:700;font-size:13px;padding:6px 13px}
+.aKart .aAlt{border-top:1px solid #e3e7f0}
+.aKart .aOz{background:#eef1f7;border:0;color:#1f2b4d;font-weight:700;font-size:14px;padding:9px 16px}
+.aKart .aTl{color:#5d6572;font-size:15px;font-weight:500}
+body.acikSayfa .aKart a.aAc,.aKart a.aAc{background:none;color:var(--ac,#0e1116)!important;padding:0;border-radius:0;font-size:15.5px;font-weight:700}
+.aKart a.aAc:hover{background:none;filter:brightness(.85)}
+.aKart .aYak{font-family:inherit}
+.aGor{height:104px;border-radius:12px;background:#f1f3f8;background:color-mix(in srgb,var(--ac,#888) 9%,#fff);overflow:hidden;color:var(--ac,#888);margin-bottom:.2rem}
+.aGor svg{display:block;width:100%;height:100%}

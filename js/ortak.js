@@ -62,7 +62,7 @@
   (function () {
     /* Yeni sürüm kontrolü: sunucudaki surum.json bu sayfanın sürümünden yeniyse "Yenile" şeridi çıkar */
     (function () {
-      var SURUM = 103, gosterildi = false, ilkKontrol = true;
+      var SURUM = 105, gosterildi = false, ilkKontrol = true;
       async function yenile() {
         try { if (window.caches) { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } } catch (e) {}
         try { if (navigator.serviceWorker) { var rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function (r) { return r.update(); })); } } catch (e) {}
@@ -168,7 +168,23 @@
   };
   /* Ödeme şeridi: iyzico ile Öde + Mastercard, Visa, American Express, Troy (iyzico'nun resmî logo bandı). Koyu zeminde okunsun diye beyaz kutu içinde. */
   window.odemeSeridi = function (kucuk) {
-    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=103" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
+    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=105" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
+  };
+
+  /* Kartların üstündeki küçük resim: ses için dalga, video için kare dizisi */
+  window.kartGorsel = function (tur) {
+    var h = '';
+    if (tur === 'ses') {
+      var n = 56, i, x, y, v;
+      h = '<svg viewBox="0 0 560 104" preserveAspectRatio="none" aria-hidden="true"><g fill="currentColor">';
+      for (i = 0; i < n; i++) { v = Math.abs(Math.sin(i * 0.43) * 0.55 + Math.sin(i * 1.17 + 1) * 0.3 + Math.sin(i * 0.11) * 0.15); y = 8 + v * 78; x = 8 + i * 9.9; h += '<rect x="' + x.toFixed(1) + '" y="' + (52 - y / 2).toFixed(1) + '" width="5" height="' + y.toFixed(1) + '" rx="2.5" opacity="' + (i > 30 && i < 40 ? '.95' : '.45') + '"/>'; }
+      h += '</g></svg>';
+    } else {
+      h = '<svg viewBox="0 0 560 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="currentColor">';
+      for (var k = 0; k < 5; k++) h += '<rect x="' + (20 + k * 108) + '" y="14" width="96" height="60" rx="8" opacity="' + (k === 2 ? '.9' : '.3') + '"/>';
+      h += '<path d="M290 31v26l22-13z" fill="#fff"/><rect x="20" y="86" width="520" height="6" rx="3" opacity=".2"/><rect x="20" y="86" width="290" height="6" rx="3" opacity=".85"/></g></svg>';
+    }
+    return '<div class="aGor">' + h + '</div>';
   };
   window.korumali = async function (aktif, yonetici) {
     var o = await Veri.oturum();

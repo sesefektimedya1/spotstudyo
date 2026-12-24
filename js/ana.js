@@ -26,7 +26,7 @@
   var pro = Veri.isPro(o.plan), lim = d.limit > 0 ? d.limit : null;
   var fiyatMetin = '<b>' + (pro ? esc(Veri.planAd(o.plan)) : 'Ücretsiz') + '</b>' + (lim ? '<span class="gr"> · ayda ' + lim + ' indirme</span>' : '<span class="gr"> · sınırsız indirme</span>');
   function kartHtml(k) {
-    return '<div class="aKart" data-k="' + k.id + '"><div class="aUst"><div class="aIk" style="background:' + k.renk + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IK[k.ik] + '</svg></div><div><h3>' + esc(k.ad) + (k.yakinda ? '<span class="aYak">Yakında</span>' : '') + '</h3></div></div>' +
+    return '<div class="aKart" data-k="' + k.id + '" style="--ac:' + k.renk + '">' + kartGorsel(k.grup === 'Video' ? 'video' : 'ses') + '<div class="aUst"><div class="aIk" style="background:' + k.renk + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IK[k.ik] + '</svg></div><div><h3>' + esc(k.ad) + (k.yakinda ? '<span class="aYak">Yakında</span>' : '') + '</h3></div></div>' +
       '<p>' + esc(k.ozet) + '</p><div class="aEt">' + k.et.map(function (e) { return '<span>' + esc(e) + '</span>'; }).join('') + '</div>' +
       '<div class="aAlt"><div class="aS1">' + fiyatMetin + '<button type="button" class="aOz" data-oz="' + k.id + '">Özellikler</button></div>' +
       '<div class="aS2"><button type="button" class="aTl" data-tl="' + k.id + '">Bizden talep et</button><a class="aAc" href="' + k.git + '">Aç ›</a></div></div></div>';

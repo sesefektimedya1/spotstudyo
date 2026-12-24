@@ -1,29 +1,6 @@
-/* Üst ve alt menü: içerikle aynı hizada, sade, hap düğmeli */
-body.acikSayfa{background:#fdfdfd;-webkit-font-smoothing:antialiased}
-@media (min-width:821px){
-  body.acikSayfa .ust{background:#fdfdfd;border-bottom:0;min-height:72px;gap:2.2rem;flex-wrap:nowrap;align-items:center;padding:0 max(16px,calc((100% - 1160px)/2 + 16px))}
-  body.acikSayfa .ust .logo{font-size:1.2rem;margin:0;padding:0}
-  body.acikSayfa .ust .logo .logoIk{width:22px;height:22px;margin-right:.4em}
-  body.acikSayfa .ust .logo span{display:none}
-  body.acikSayfa .ust .logo b{font-weight:700;letter-spacing:-.04em;top:0}
-  body.acikSayfa .ust nav{gap:1.9rem;flex:1;flex-wrap:nowrap;border:0;padding:0;margin:0;order:0}
-  body.acikSayfa .ust nav a{font-size:14.5px;font-weight:450;letter-spacing:-.011em;color:#0e1116;text-decoration:none;padding:.4rem 0;white-space:nowrap}
-  body.acikSayfa .ust nav a:hover{color:#6b7280}
-  body.acikSayfa .ust nav a.acik{color:#0e1116;font-weight:550}
-  body.acikSayfa .ust .sag{gap:.6rem;flex-wrap:nowrap;font-size:14px;color:#0e1116}
-  body.acikSayfa .ust .sag .btn,body.acikSayfa .ust .sag .gbBtn{border-radius:999px;padding:.5rem 1.1rem;font-size:14.5px;font-weight:450;letter-spacing:-.011em;border:1px solid #e4e6eb;background:#fff;color:#0e1116;box-shadow:0 1px 2px rgba(16,24,40,.06);text-decoration:none;cursor:pointer;line-height:1.2}
-  body.acikSayfa .ust .sag .btn:hover,body.acikSayfa .ust .sag .gbBtn:hover{background:#f6f7f9}
-  body.acikSayfa .ust .sag .btn.ana{background:#0e1116;border-color:#0e1116;color:#fff;box-shadow:none}
-  body.acikSayfa .ust .sag .btn.ana:hover{background:#2a2f38}
-  body.acikSayfa .ust .sag .kota,body.acikSayfa .ust .sag .plan{border-radius:999px;padding:.4rem .9rem;font-size:13px;background:#f3f4f6;border:0;color:#0e1116}
-  body.acikSayfa .ust .sag .plan.pr{background:#fff3e6;color:#a65400}
-  body.acikSayfa .ust .dilSec{display:inline-flex;gap:0;border:0;background:#f1f2f4;border-radius:999px;padding:3px;overflow:visible}
-  body.acikSayfa .ust .dilSec button{border:0;outline:0;background:transparent;color:#6b7280;border-radius:999px;padding:.28rem .7rem;font:500 12.5px/1.2 'Inter',system-ui,sans-serif;cursor:pointer;box-shadow:none}
-  body.acikSayfa .ust .dilSec button.acik{background:#fff;color:#0e1116;box-shadow:0 1px 2px rgba(16,24,40,.12)}
-}
-
 /* Alt menü */
-#altBilgi.ftr{background:#fdfdfd;color:#0e1116;padding:0;text-align:left;font:450 14px/1.4 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.011em;margin-top:3rem}
+/* Alt menü */
+#altBilgi.ftr{background:#fff;color:#0e1116;padding:0;text-align:left;font:450 14px/1.4 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.011em;margin-top:3rem}
 body.acikSayfa #altBilgi.ftr a{color:#0e1116;text-decoration:none;font-weight:450}
 body.acikSayfa #altBilgi.ftr a:hover{color:#6b7280}
 .ftrIc{max-width:1240px;margin:0 auto;padding:0 56px;box-sizing:border-box;position:relative}

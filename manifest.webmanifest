@@ -3,7 +3,7 @@
   "short_name": "Spot Stüdyo",
   "description": "Radyo ve TV spotlarını kendin yap, otomatik kurgulat.",
   "lang": "tr",
-  "start_url": "studyo",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

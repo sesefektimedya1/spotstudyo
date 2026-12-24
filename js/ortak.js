@@ -62,7 +62,7 @@
   (function () {
     /* Yeni sürüm kontrolü: sunucudaki surum.json bu sayfanın sürümünden yeniyse "Yenile" şeridi çıkar */
     (function () {
-      var SURUM = 136, gosterildi = false, ilkKontrol = true;
+      var SURUM = 141, gosterildi = false, ilkKontrol = true;
       async function yenile() {
         try { if (window.caches) { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } } catch (e) {}
         try { if (navigator.serviceWorker) { var rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function (r) { return r.update(); })); } } catch (e) {}
@@ -151,7 +151,7 @@
       };
       var tb = function (k, u, ad, i, on) { return '<a href="' + u + '"' + (on ? ' class="on"' : '') + '><svg viewBox="0 0 24 24">' + ik[i] + '</svg>' + ad + '</a>'; };
       var nv = document.createElement('nav'); nv.className = 'altMenu'; nv.setAttribute('aria-label', 'Ana menü');
-      nv.innerHTML = tb('ev', './', 'Düzenle', 'ev', aktif === '') + tb('sb', 'video#otomatik', 'Şablonlar', 'sb', false) + tb('mik', 'studyo#oto', 'Ses kaydı', 'mik', false) + tb('kut', oturum ? 'ana' : './#giris', 'Kütüphane', 'kut', aktif === 'ana') + (oturum ? tb('kul', 'panel', 'Ben', 'kul', aktif === 'panel') : tb('kul', './#giris', 'Ben', 'kul', false));
+      nv.innerHTML = tb('ev', './', 'Düzenle', 'ev', aktif === '') + tb('sb', 'sablon', 'Şablonlar', 'sb', false) + tb('mik', 'studyo#oto', 'Ses kaydı', 'mik', false) + tb('kut', oturum ? 'ana' : './#giris', 'Kütüphane', 'kut', aktif === 'ana') + (oturum ? tb('kul', 'panel', 'Ben', 'kul', aktif === 'panel') : tb('kul', './#giris', 'Ben', 'kul', false));
       document.body.appendChild(nv);
     }
     if (aktif !== 'studyo' && !$('#altBilgi')) {
@@ -184,7 +184,7 @@
   };
   /* Ödeme şeridi: iyzico ile Öde + Mastercard, Visa, American Express, Troy (iyzico'nun resmî logo bandı). Koyu zeminde okunsun diye beyaz kutu içinde. */
   window.odemeSeridi = function (kucuk) {
-    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=136" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
+    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=141" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
   };
 
   /* Kartların üstündeki küçük resim: ses için dalga, video için kare dizisi */

@@ -149,3 +149,51 @@ body.capAna #altBilgi.ftr{margin-bottom:0!important}}
 .capTik{position:absolute;left:0;right:0;top:0;height:440px;z-index:0;display:block}
 @media(max-width:700px){.capTik{height:400px}}
 .capMetin{pointer-events:none}
+.cap{min-height:440px}
+.capArka{position:fixed!important;top:0;left:0;right:0;z-index:0;opacity:calc(.2 + .8*var(--m,1))}
+.capBeyaz{opacity:calc(var(--k,0)*.6)!important}
+.capTik{z-index:1}
+.arac,.bolum,#altBilgi{position:relative;z-index:1}
+.cap .capMetin,.cap .capDug{z-index:2}
+@media(max-width:700px){
+.cap{min-height:300px}
+.capArka{height:300px!important}
+.capMetin{top:168px!important}
+.capTik{height:300px}
+.capDug{margin-top:-62px!important}
+.stSat{margin-bottom:28px!important}
+.arGrid{gap:12px 18px!important}
+.ar{min-height:78px}
+}
+.cap{min-height:0!important;padding-top:440px!important}
+@media(max-width:700px){.cap{padding-top:300px!important}}
+.stSat{margin-top:18px!important}
+.capYz,.capAr,.capPro,.capDil{position:absolute!important}
+.capYz,.capAr,.capPro,.capDil{z-index:1!important}
+body.capAna .altMenu{background:#fff!important}
+@media(max-width:700px){
+.capArka{height:calc(300px + var(--hx,0px))!important}
+.cap{padding-top:calc(300px + var(--hx,0px))!important}
+.capTik{height:calc(300px + var(--hx,0px))}
+.capMetin{top:calc(168px + var(--hx,0px))!important}
+}
+.ar svg{width:26px!important;height:26px!important;flex:0 0 26px}
+@media(min-width:821px){
+body.capAna .ust{flex-wrap:nowrap!important;padding-left:24px!important;padding-right:24px!important;gap:1.1rem!important}
+body.capAna .ust nav{flex-wrap:nowrap!important;white-space:nowrap;gap:1rem}
+body.capAna .ust nav a{white-space:nowrap}
+body.capAna .ust .sag{flex-wrap:nowrap!important;white-space:nowrap;margin-left:auto;gap:.7rem!important}
+body.capAna:not(.capKat) .ust nav a,body.capAna:not(.capKat) .ust .sag>span,body.capAna:not(.capKat) .ust .kota{color:#fff}
+}
+@media(max-width:1180px){body.capAna .ust .kota,body.capAna .ust .gbBtn{display:none!important}}
+.stSat{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:12px!important;width:min(880px,calc(100vw - 40px))!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;padding:0!important}
+.st{width:auto!important;height:96px!important;border-radius:18px!important}
+.capMetin{left:max(20px,calc((100vw - 880px)/2))!important}
+@media(max-width:700px){
+.stSat{width:calc(100vw - 32px)!important;gap:10px!important}
+.st{height:76px!important;border-radius:16px!important}
+.capMetin{left:16px!important;right:16px!important}
+}
+.arac{padding-left:0!important;padding-right:0!important}
+.arGrid{padding:0 16px!important;max-width:920px;margin-left:auto;margin-right:auto}
+body.capAna .ust .sag .dilSec{display:none!important}

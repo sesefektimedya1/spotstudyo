@@ -1,0 +1,58 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.webmanifest"><title>Şablon — Spot Stüdyo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.on{position:fixed;inset:0 0 86px;background:var(--b);overflow:hidden}
+.on::before{content:"";position:absolute;inset:-20%;background:radial-gradient(60% 40% at 30% 30%,rgba(255,255,255,.22),transparent 70%);animation:gez 6s ease-in-out infinite alternate}
+@keyframes gez{to{transform:translate(30%,25%) scale(1.2)}}
+.ad{position:absolute;left:24px;right:24px;top:36%;font:700 34px/1.12 Inter,system-ui,sans-serif;text-shadow:0 2px 16px rgba(0,0,0,.4)}
+.geri{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:10px;z-index:5;width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.geri svg{width:26px;height:26px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+.bilgi{position:absolute;left:20px;bottom:20px;font-size:15px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.bilgi span{display:flex;gap:14px;margin-top:6px;font-weight:500;font-size:14px;align-items:center}
+.bilgi svg{width:16px;height:16px;stroke:#fff;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:4px}
+.alt{position:fixed;left:0;right:0;bottom:0;height:86px;display:flex;align-items:center;gap:14px;padding:0 16px calc(6px + env(safe-area-inset-bottom,0px));background:#000}
+.kul{flex:1;height:52px;border:0;border-radius:14px;background:#cfe0fb;color:#10151f;font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
+.uc{width:44px;text-align:center;font-size:26px;letter-spacing:2px;color:#fff;line-height:1}
+.sh{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+.sh.a{display:flex}
+.pn{width:100%;max-width:560px;margin:0 auto;background:#fff;color:#10151f;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;max-height:88vh;overflow:auto}
+.pn h2{margin:0;font-size:17px}
+.pn p{margin:0;font-size:13.5px;color:#69707c}
+.dz{border:2px dashed #b9c9e6;border-radius:18px;background:#f3f7fe;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;cursor:pointer}
+.dz.s{background:#e3edfd;border-color:#6f9cf0}
+.dz svg{width:34px;height:34px;stroke:#4372d8;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dz b{font-size:15px}.dz small{color:#69707c;font-size:12.5px}
+.mini{display:flex;gap:8px;overflow-x:auto}
+.mini video,.mini img,.mini div{flex:0 0 auto;width:64px;height:84px;border-radius:10px;object-fit:cover;background:#dfe7f5}
+.btn{height:50px;border:0;border-radius:14px;background:#10151f;color:#fff;font:700 15px Inter,system-ui,sans-serif;cursor:pointer}
+.btn[disabled]{opacity:.35}
+.not{font-size:13px;color:#4372d8;font-weight:600;text-align:center;display:none}
+.kp{border:0;background:none;color:#69707c;font-size:14px;padding:4px}
+</style></head><body>
+<a class="geri" href="sablon" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div class="on" id="on"><div class="ad" id="ad"></div><div class="bilgi">@spotstudyo<span><b style="font-weight:500"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><i id="sr" style="font-style:normal"></i></b><b style="font-weight:500"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 6v12M16 6v12"/></svg><i id="kl" style="font-style:normal"></i></b></span></div></div>
+<div class="alt"><button class="kul" id="kul">Şablon kullan</button><div class="uc">···</div></div>
+<div class="sh" id="sh"><div class="pn"><h2>Videonu ekle</h2><p id="ac"></p>
+<label class="dz" id="dz"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></svg><b>Videoyu buraya sürükle</b><small>ya da dokunup galeriden seç</small><input id="dos" type="file" accept="video/*,image/*" multiple hidden></label>
+<div class="mini" id="mini"></div>
+<div class="not" id="not"></div>
+<button class="btn" id="haz" disabled>Hazırla</button><button class="kp" id="kp">Vazgeç</button></div></div>
+<script src="js/sablonlar.js"></script>
+<script>
+(function(){
+var id=+(location.search.match(/t=(\d+)/)||[0,1])[1],t=window.SABLONLAR.filter(function(x){return x.id===id})[0]||window.SABLONLAR[0];
+document.getElementById('on').style.setProperty('--b',t.g);document.getElementById('ad').textContent=t.ad;document.getElementById('sr').textContent=t.sure;document.getElementById('kl').textContent=t.klip;
+document.getElementById('ac').textContent='Bu şablon '+t.klip+' klip istiyor. Videolarını seç, şablona kendisi yerleştirsin.';
+var sh=document.getElementById('sh'),dz=document.getElementById('dz'),dos=document.getElementById('dos'),mini=document.getElementById('mini'),haz=document.getElementById('haz'),nt=document.getElementById('not');
+document.getElementById('kul').onclick=function(){sh.classList.add('a')};document.getElementById('kp').onclick=function(){sh.classList.remove('a')};sh.onclick=function(e){if(e.target===sh)sh.classList.remove('a')};
+function al(fl){mini.innerHTML='';var n=0;[].slice.call(fl).slice(0,t.klip).forEach(function(f){var u=URL.createObjectURL(f),e;if(f.type.indexOf('video')===0){e=document.createElement('video');e.src=u;e.muted=true;e.preload='metadata'}else if(f.type.indexOf('image')===0){e=document.createElement('img');e.src=u}else{e=document.createElement('div')}mini.appendChild(e);n++});
+haz.disabled=!n;dz.classList.toggle('s',n>0);nt.style.display='none'}
+dos.onchange=function(){al(dos.files)};
+['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('s')})});
+dz.addEventListener('dragleave',function(){dz.classList.remove('s')});
+dz.addEventListener('drop',function(e){e.preventDefault();al(e.dataTransfer.files)});
+haz.onclick=function(){nt.style.display='block';nt.textContent='Videoların şablona yerleştirilecek. Otomatik kurgu bu akşam bağlanıyor.'};
+})();
+</script></body></html>

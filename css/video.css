@@ -384,3 +384,8 @@ body.film .fk{position:fixed;inset:0;height:100dvh}body.film #main{display:conte
 .fkLgM{position:fixed;z-index:900;width:180px;background:#1d2029;border:1px solid #2A2D36;border-radius:14px;padding:6px;box-shadow:0 12px 36px rgba(0,0,0,.5);display:flex;flex-direction:column}
 .fkLgM button{border:0;background:none;color:#fff;text-align:left;padding:12px 12px;border-radius:9px;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer}.fkLgM button:hover{background:#2A2D36}.fkLgM .kp{color:#ff8a78}
 .fkLgT{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:900;background:#fff;color:#141519;padding:10px 16px;border-radius:999px;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.fkKb,#fkKolayB{display:none!important}
+/* V188: kolay kurgu — 7 düğme, 3 satır; tarz kartları 2 sütun */
+@media(max-width:860px){.fkWB .btn.pri.fkWInd{grid-column:span 6!important}.fkKolay .fkOrta{padding-bottom:210px!important}}
+.fkWg.fkWst{grid-template-columns:repeat(2,1fr)!important}
+.fkWg.fkWst .fkWo small{display:block;opacity:.75;font-size:12px;margin-top:2px}

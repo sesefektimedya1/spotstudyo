@@ -42,14 +42,14 @@ audio{width:100%}
   <div class="kart"><h2>Dinle</h2><audio id="au" controls></audio>
    <div class="sec"><button data-v="1" class="on">Temizlenmiş</button><button data-v="0">Ham kayıt</button></div></div>
   <div class="bt"><a class="btn y" id="indir" download="ses-kaydi.mp3">Sesi indir</a><button class="btn g" id="tekrar">Yeniden kaydet</button></div>
-  <div class="bt"><a class="btn g" href="studyo#oto">Müzikle spota çevir</a></div>
+  <div class="bt"><button class="btn g" id="spot">Müzikle spota çevir</button></div>
  </div>
 </main>
-<script src="js/vendor/lame.min.js"></script><script src="js/motor.js"></script><script src="js/devir.js"></script>
+<script src="js/dil.js?v=188"></script><script src="js/vendor/lame.min.js"></script><script src="js/motor.js"></script><script src="js/devir.js"></script>
 <script>
 (function(){
 function $(i){return document.getElementById(i);}
-var SR=44100,akim=null,kr=null,parca=[],kay=false,sy=0,tm=null,ac=null,an=null,raf=0,ham=null,temiz=null,urlH=null,urlT=null;
+var rawBlob=null,SR=44100,akim=null,kr=null,parca=[],kay=false,sy=0,tm=null,ac=null,an=null,raf=0,ham=null,temiz=null,urlH=null,urlT=null;
 function git(n){['e1','e2','e3'].forEach(function(k){$(k).classList.toggle('a',k==='e'+n);});}
 function msg(t){$('msg').textContent=t||'';}
 $('kapat').onclick=function(){ dur(true); if(history.length>1) history.back(); else location.href='./'; };
@@ -95,7 +95,7 @@ async function coz(ab){
 function bekle(){ return new Promise(function(r){ setTimeout(r,40); }); }
 function wavBlob(x){ return new Blob([Motor.wav16([x],SR)],{type:'audio/wav'}); }
 async function isle(blob){
- git(2); await bekle();
+ rawBlob=blob; git(2); await bekle();
  try{
   var b=await coz(await blob.arrayBuffer()), x=tek(b);
   var z=Motor.varsayilanZincir(), zem=Motor.istatistik(x,SR).zeminDb;
@@ -111,6 +111,7 @@ async function isle(blob){
  }catch(e){ console.error(e); git(1); msg('Ses işlenemedi. Tekrar kaydetmeyi dene.'); }
 }
 document.querySelectorAll('.sec button').forEach(function(q){ q.onclick=function(){ document.querySelectorAll('.sec button').forEach(function(w){w.classList.remove('on');}); q.classList.add('on'); var a=$('au'),t=a.currentTime; a.src=q.dataset.v==='1'?urlT:urlH; a.currentTime=0; a.play().catch(function(){}); }; });
+$('spot').onclick=function(){ if(!rawBlob) return; var b=rawBlob; $('spot').textContent='Hazırlanıyor…'; var f=new File([b],'ses-kaydi.'+(b.type.indexOf('mp4')>-1?'m4a':'webm'),{type:b.type||'audio/webm'}); var git=function(){ location.href='studyo#oto'; }; try{ Devir.koy([f]).then(git,git); }catch(e){ git(); } };
 $('tekrar').onclick=function(){ $('au').pause(); git(1); cizim(); };
 })();
 </script></body></html>

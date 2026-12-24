@@ -87,3 +87,22 @@ body.acikSayfa .pk.on{background:#fff}
   body.acikSayfa .altMenu a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#8a919c;min-width:62px;font-weight:500;text-decoration:none}
   body.acikSayfa .altMenu a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   body.acikSayfa .altMenu a.on{color:#0e1116;font-weight:700}
+
+/* V176: telefonda alt bilgi ve üst menü ana sayfadaki gibi sade (Fiyatlar, Hakkımızda, KVKK vb.) */
+
+/* alt bilgi telefonda: uygulama gibi sade (ödeme logoları, bağlantı satırı, ©) */
+.ftrM,.ftrCp{display:none}
+@media(max-width:700px){
+  #altBilgi.ftr{background:#fff;margin-top:2rem;text-align:center}
+  #altBilgi.ftr .ftrUstK{display:none}
+  #altBilgi.ftr .ftrAlt{border-top:1px solid #e4e7eb;margin:0 20px}
+  #altBilgi.ftr .ftrAltIc{padding:1.2rem 0 .4rem;justify-content:center}
+  #altBilgi.ftr .ftrAltIc>span{display:none}
+  #altBilgi.ftr .odS{margin:0 auto;padding:.4rem .6rem}
+  #altBilgi.ftr .odS img{width:270px}
+  #altBilgi.ftr .ftrM{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.1rem;padding:.6rem 20px .2rem;font-size:12.5px}
+  #altBilgi.ftr .ftrM a{color:#5b6470;font-size:12.5px}
+  #altBilgi.ftr .ftrM span{flex-basis:100%;text-align:center;color:#5b6470}
+  #altBilgi.ftr .ftrCp{display:block;font-size:11.5px;color:#5b6470;padding:.4rem 20px 2rem}
+}
+@media(max-width:820px){.ust .hamb,.ust nav{display:none!important}.ust{flex-wrap:nowrap}.ust .logo{font-size:1.1rem}}

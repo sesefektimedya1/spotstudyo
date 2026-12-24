@@ -18,6 +18,9 @@
     { id: 'otomatik', grup: 'Video', ad: 'Otomatik kurgu', ik: 'bolt', renk: '#f26b1d', ozet: 'Videolarını yükle, efekt ve müzikle hazır kurgulansın.', et: ['Yükle', 'Müzik', 'Hazır şablonlar'], git: 'video#otomatik', talep: 'Tanıtım videosu',
       ozBaslik: 'Otomatik kurgu', ozAlt: 'Telefonunda ya da bilgisayarında video hazırlamak isteyenler için. Videolar cihazından çıkmaz.',
       oz: ['Telefonundan videolarını seç, gerisini Kolay kurgu yapsın', 'Müzik ve başlık ekler, süreyi ayarlar', 'Dikey (Reels, Shorts), yatay ve kare boyutlar', 'MP4 olarak indirilir'] },
+    { id: 'jenerik', grup: 'Video', ad: 'Otomatik jenerik', ik: 'bolt', renk: '#c9301c', ozet: 'Videolarından hızlı kesmeli, efektli açılış jeneriği hazırla.', et: ['Işık parlaması', 'Duman', 'Kıvılcım'], git: 'video#jenerik', talep: 'Jenerik videosu',
+      ozBaslik: 'Otomatik jenerik', ozAlt: 'Videolarından ya da fotoğraflarından hızlı, efektli bir açılış jeneriği isteyenler için.',
+      oz: ['Videolarını seç, jenerik kendiliğinden kurulur', 'Işık parlaması, duman geçişi, kıvılcım ve savrulma efektleri', 'Her seferinde farklı bir jenerik çıkar, beğenmezsen yeniden yaptır', 'Hazır jeneriği ana kurguya atıp devam edebilir ya da indirebilirsin'] },
     { id: 'elle', grup: 'Video', ad: 'Elle kurgu', ik: 'cut', renk: '#5a2a0a', ozet: 'Efekt, geçiş, yazı ve renkle kendin kurgula.', et: ['Efekt', 'Geçiş', 'Yazı', 'Renk'], git: 'video#elle', talep: 'Tanıtım videosu',
       ozBaslik: 'Elle kurgu', ozAlt: 'Telefonunda ya da bilgisayarında video hazırlamak isteyenler için. Videolar cihazından çıkmaz.',
       oz: ['Videolarını zaman çizelgesinde kesip birleştir, yazı ekle', 'Efekt, geçiş ve renk ayarları', 'Logonu videoya ekle', 'Dikey, yatay ve kare boyutlar, MP4 indirme'] }

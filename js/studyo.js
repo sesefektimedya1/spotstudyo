@@ -2020,6 +2020,8 @@
 
   hedefUygula(); otoListeleri(); guncelle(); bankaYukle();
   sekme((location.hash || '').replace('#', '') === 'manuel' ? 'manuel' : 'oto'); /* ana ekrandaki karta göre açılır */
+  /* Ses kayıt stüdyosundan gelen kayıt: Hızlı spot'a hazır yüklenir */
+  try { if (window.Devir && window.indexedDB && (location.hash || '') === '#oto') Devir.al().then(async function (L) { var f = L && L[0]; if (!f || (f.type || '').indexOf('audio') !== 0) return; var p = await dosyadanAc(f, 'ses'); if (p) { otoListeleri(); $('#otoSes').value = 'p' + p.id; otoOzet(); toast('Kaydın yüklendi. Müziği seçip spotu hazırlayabilirsin.'); } }); } catch (e) {}
   try {
     var projeAd = sessionStorage.getItem('projeAc');
     if (projeAd) { sessionStorage.removeItem('projeAc'); idbIs('readonly', function (st) { return st.get(projeAd); }).then(function (z) { if (z) { var q = pencereAc(z.ad, z.L, z.R || z.L, 'ses'); q.kirli = false; sekme('manuel'); } }).catch(function () {}); }

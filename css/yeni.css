@@ -223,3 +223,5 @@ body.capAna .ust .kota,body.capAna:not(.capKat) .ust .kota{color:#22324f!importa
 .capMetin{text-shadow:0 1px 8px rgba(0,0,0,.55)}
 @media(min-width:701px){.arGrid{margin-top:22px!important}}
 @media(min-width:701px){.arGrid{margin-top:44px!important}}
+@media(min-width:701px){.capArka{height:calc(440px + var(--hx,0px))!important}.cap{padding-top:calc(440px + var(--hx,0px))!important}}
+@media(min-width:701px){.capArka{height:calc(540px + var(--hx,0px))!important}.cap{padding-top:calc(540px + var(--hx,0px))!important}.capV{object-position:50% 34%!important}}

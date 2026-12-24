@@ -62,7 +62,7 @@
   (function () {
     /* Yeni sürüm kontrolü: sunucudaki surum.json bu sayfanın sürümünden yeniyse "Yenile" şeridi çıkar */
     (function () {
-      var SURUM = 132, gosterildi = false, ilkKontrol = true;
+      var SURUM = 133, gosterildi = false, ilkKontrol = true;
       async function yenile() {
         try { if (window.caches) { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } } catch (e) {}
         try { if (navigator.serviceWorker) { var rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function (r) { return r.update(); })); } } catch (e) {}
@@ -143,6 +143,17 @@
     h += '</header>';
     var kab = document.createElement('div'); kab.id = 'ustKab'; kab.innerHTML = h; document.body.insertBefore(kab, document.body.firstChild);
     $$('[data-dil]', kab).forEach(function (b) { b.onclick = function () { if (b.dataset.dil !== window.DIL) dilSec(b.dataset.dil); }; });
+    if (aktif !== 'studyo' && document.body.classList.contains('acikSayfa') && !$('.altMenu')) {
+      var ik = {
+        ev: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', ses: '<path d="M12 3v18M7 8v8M17 7v10M3 11v2M21 11v2"/>',
+        vid: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>', fyt: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+        kul: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'
+      };
+      var tb = function (k, u, ad, i, on) { return '<a href="' + u + '"' + (on ? ' class="on"' : '') + '><svg viewBox="0 0 24 24">' + ik[i] + '</svg>' + ad + '</a>'; };
+      var nv = document.createElement('nav'); nv.className = 'altMenu'; nv.setAttribute('aria-label', 'Ana menü');
+      nv.innerHTML = tb('ev', oturum ? 'ana' : './', oturum ? 'Ana ekran' : 'Ana sayfa', 'ev', aktif === '' || aktif === 'ana') + tb('ses', 'studyo#oto', 'Ses', 'ses', false) + tb('vid', 'video#otomatik', 'Video', 'vid', false) + tb('fyt', 'fiyatlar', 'Fiyatlar', 'fyt', aktif === 'fiyatlar') + (oturum ? tb('kul', 'panel', 'Panelim', 'kul', aktif === 'panel') : tb('kul', './#giris', 'Giriş', 'kul', false));
+      document.body.appendChild(nv);
+    }
     if (aktif !== 'studyo' && !$('#altBilgi')) {
       var ab = document.createElement('footer'); ab.id = 'altBilgi';
       var tam = ['', 'ana', 'fiyatlar', 'hakkimizda', 'kvkk', 'sozlesme', 'iade'].indexOf(aktif) >= 0;
@@ -157,10 +168,13 @@
           '<div><h3>Yasal</h3><a href="kvkk">Gizlilik ve KVKK</a><a href="sozlesme">Mesafeli satış sözleşmesi</a><a href="iade">Teslimat ve iade şartları</a></div>' +
           '</div></div>' +
           '</div>' +
-          '<div class="ftrAlt"><div class="ftrIc ftrAltIc">' + window.odemeSeridi() + '<span>© 2026 sesefekti.com · Tüm hakları saklıdır.</span></div></div>';
+          '<div class="ftrAlt"><div class="ftrIc ftrAltIc">' + window.odemeSeridi() + '<span>© 2026 sesefekti.com · Tüm hakları saklıdır.</span></div></div>' +
+          '<div class="ftrM"><a href="kvkk">Gizlilik ve KVKK</a><a href="sozlesme">Mesafeli satış sözleşmesi</a><a href="iade">Teslimat ve iade</a><a href="hakkimizda">Hakkımızda</a><a href="#iletisim" data-ilt="1">İletişim</a><span class="ftrDilM"><a href="#" data-d2="tr">TR</a> · <a href="#" data-d2="en">EN</a></span></div>' +
+          '<div class="ftrCp">© 2026 sesefekti.com · Tüm hakları saklıdır.</div>';
       } else ab.innerHTML = window.odemeSeridi() + '© 2026 sesefekti.com · Tüm hakları saklıdır.';
       document.body.appendChild(ab);
       $$('[data-ilt]', ab).forEach(function (x) { x.onclick = function (e) { e.preventDefault(); iletisimAc(); }; });
+      $$('[data-d2]', ab).forEach(function (x) { x.onclick = function (e) { e.preventDefault(); if (window.dilSec && x.dataset.d2 !== window.DIL) dilSec(x.dataset.d2); }; });
       var ft = $('#ftrTalep'); if (ft) ft.onclick = function () { if (window.talepAc) talepAc('Diğer', 'altmenu'); else location.href = './'; };
     }
     var hb = $('#hamb'); if (hb) { var us = $('.ust', kab); hb.onclick = function () { var a = us.classList.toggle('ac'); hb.setAttribute('aria-expanded', a ? 'true' : 'false'); }; $$('.ust nav a', kab).forEach(function (a) { a.addEventListener('click', function () { us.classList.remove('ac'); }); }); }
@@ -170,7 +184,7 @@
   };
   /* Ödeme şeridi: iyzico ile Öde + Mastercard, Visa, American Express, Troy (iyzico'nun resmî logo bandı). Koyu zeminde okunsun diye beyaz kutu içinde. */
   window.odemeSeridi = function (kucuk) {
-    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=132" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
+    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=133" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
   };
 
   /* Kartların üstündeki küçük resim: ses için dalga, video için kare dizisi */

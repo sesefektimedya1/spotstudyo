@@ -135,6 +135,7 @@
     'Spotunuzu ya da videonuzu biz hazırlayalım. Bilgilerinizi bırakın, en kısa sürede size döneriz.': 'Let us prepare your spot or video. Leave your details and we will get back to you shortly.',
     'Tanıtım videosu': 'Promo video', 'Diğer': 'Other', 'Aydınlatma metnini': 'the privacy notice', 'okudum, bilgilerimin bu talep için kullanılmasını kabul ediyorum.': 'and agree that my details are used for this request.', 'Talebi gönder': 'Send request',
     'Prodüksiyon senin elinde.': 'Production is in your hands.', 'Radyo spotunu ve videonu otomatik hazırlat ya da kendin yap.': 'Have your radio spot and video made automatically, or do it yourself.',
+    'Spotunu hazırla.': 'Make your spot.', 'Videonu kur.': 'Build your video.', 'Radyo spotu ve video kurgu, tek yerde.': 'Radio spots and video editing, in one place.', 'Ücretsiz başla': 'Start free', 'Araçlara bak': 'See the tools', 'Video kurguyu otomatik ürettir ya da manuel kendin yap.': 'Let video be edited automatically or edit it yourself.',
     'Yükleniyor…': 'Loading…',
   };
   var RE = [

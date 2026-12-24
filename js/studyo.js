@@ -1509,8 +1509,7 @@
   });
 
   /* ---------- Sekmeler ---------- */
-  var KILIT = (location.hash || '').replace('#', '') === 'manuel' ? 'manuel' : 'oto'; /* girilen stüdyo: yalnızca o açılır */
-  document.body.classList.add(KILIT === 'manuel' ? 'kManuel' : 'kOto');
+  var KILIT = (location.hash || '').replace('#', '') === 'manuel' ? 'manuel' : 'oto';
   window.addEventListener('hashchange', function () { location.reload(); });
   function sekme(t) {
     if (t !== KILIT) return;

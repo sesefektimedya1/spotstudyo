@@ -134,9 +134,7 @@
     'Bize ulaşın, en kısa sürede dönelim.': 'Get in touch and we will reply as soon as possible.', 'Aç': 'Open',
     'Spotunuzu ya da videonuzu biz hazırlayalım. Bilgilerinizi bırakın, en kısa sürede size döneriz.': 'Let us prepare your spot or video. Leave your details and we will get back to you shortly.',
     'Tanıtım videosu': 'Promo video', 'Diğer': 'Other', 'Aydınlatma metnini': 'the privacy notice', 'okudum, bilgilerimin bu talep için kullanılmasını kabul ediyorum.': 'and agree that my details are used for this request.', 'Talebi gönder': 'Send request',
-    'Radyo ve video için spotunu kendin hazırla.': 'Make your own spots for radio and video.', 'Ücretsiz üye ol ›': 'Sign up free ›', 'Bizden talep et ›': 'Request from us ›',
-    'Ses stüdyosu': 'Audio studio', 'Video stüdyosu': 'Video studio', 'Daha fazla': 'More', 'Keşfedin': 'Explore',
-    'Spotunu ya da videonu biz hazırlayalım.': 'Let us prepare your spot or video.', 'Giriş': 'Log in', 'Teslimat ve iade': 'Delivery and refunds', 'Ana ekran': 'Home', 'Ücretsiz plan': 'Free plan',
+    'Prodüksiyon senin elinde.': 'Production is in your hands.', 'Radyo spotunu ve videonu otomatik hazırlat ya da kendin yap.': 'Have your radio spot and video made automatically, or do it yourself.',
     'Yükleniyor…': 'Loading…',
   };
   var RE = [

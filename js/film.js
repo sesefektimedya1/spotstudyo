@@ -868,18 +868,19 @@
     async function kwKur(quick){ let w=host.querySelector('.fkW'); if(!w&&!quick) return; if(KW.onizle){ KW.onizle.pause(); KW.onizle=null; }
       const AJ=[['Sahne ajanı','Sahneler inceleniyor'],['Müzik ajanı','Müzik hazırlanıyor'],['Kurgu ajanı','En iyi anlar seçiliyor'],['Renk ajanı','Renk ve efektler ayarlanıyor'],['Çıkış ajanı','Video çıkışa hazırlanıyor']];
       const bekle=ms=>new Promise(r=>setTimeout(r,ms));
-      const ajCiz=(i,ek)=>{ if(!w) return; w.innerHTML='<div class="fkWbek fkAj"><h2>Filmin hazırlanıyor</h2><p class="fkWs">'+(ek||'Her ajan bir işi senin yerine yapıyor.')+'</p><div class="fkAjL">'+AJ.map((a,k)=>'<div class="fkAjS'+(k<i?' ok':k===i?' ca':'')+'"><i></i><span><b>'+a[0]+'</b><small>'+(k<i?'Tamam':a[1])+'</small></span></div>').join('')+'</div></div>'; };
+      KW._pc=0; const pcSet=t=>{ const n=w&&w.querySelector('#kwPc'), b=w&&w.querySelector('#kwPb'); if(!n) return; const from=KW._pc||0, t0=performance.now(); const f=now=>{ const k=Math.min(1,(now-t0)/450), v=Math.round(from+(t-from)*k); n.textContent=v; b.style.width=v+'%'; if(k<1&&w.contains(n)) requestAnimationFrame(f); else KW._pc=t; }; requestAnimationFrame(f); };
+      const ajCiz=(i,ek,fr)=>{ if(!w) return; const from=KW._pc||0; w.innerHTML='<div class="fkWbek fkAj"><h2>Filmin hazırlanıyor</h2><div class="fkPcN"><b id="kwPc">'+from+'</b><span>%</span></div><div class="fkPcB"><i id="kwPb" style="width:'+from+'%"></i></div><p class="fkWs">'+(ek||'Her ajan bir işi senin yerine yapıyor.')+'</p><div class="fkAjL">'+AJ.map((a,k)=>'<div class="fkAjS'+(k<i?' ok':k===i?' ca':'')+'"><i></i><span><b>'+a[0]+'</b><small>'+(k<i?'Tamam':a[1])+'</small></span></div>').join('')+'</div></div>'; pcSet(Math.min(95,Math.round((i+(fr||0))/6*100))); };
       if(quick) toast('Yeni kurgu hazırlanıyor…');
       ajCiz(0);
-      try{ const L=kwMedya().filter(m=>m.kind==='video'); for(let i=0;i<L.length;i++){ ajCiz(0,'Video '+(i+1)+' / '+L.length+' inceleniyor'); await kwAnaliz(L[i]); } }catch(_){}
-      ajCiz(1); await bekle(quick?0:250);
+      try{ const L=kwMedya().filter(m=>m.kind==='video'); for(let i=0;i<L.length;i++){ ajCiz(0,'Video '+(i+1)+' / '+L.length+' inceleniyor',i/L.length); await kwAnaliz(L[i]); } }catch(_){}
+      ajCiz(1); await bekle(quick?0:500);
       let mid=KW._mid||null; if(!mid){ try{ const M0=KW.muzik; if(M0&&M0.t==='lib'){ const x=KW.mlib[M0.i]; const bl=await (await fetch(x.url)).blob(); const m=await ekleDosya(new File([bl],x.ad+'.mp3',{type:bl.type||'audio/mpeg'})); if(m) mid=m.id; } else if(M0&&M0.t==='dos'){ const m=await ekleDosya(M0.f); if(m) mid=m.id; } KW._mid=mid; }catch(_){ toast('Müzik eklenemedi, müziksiz kuruluyor'); } }
-      ajCiz(2); await bekle(quick?0:250);
+      ajCiz(2); await bekle(quick?0:500);
       try{ otoKurgu({fmt:KW.fmt,sure:KW.sure,tempo:KW.tempo,stil:KW.stil,tohum:KW.tohum,baslik:(KW.baslik||'').trim(),muzik:mid}); }catch(err){ if(w) w.innerHTML='<div class="fkWbek"><h2>Kurulamadı</h2><p class="fkWs">Videolarını kontrol edip tekrar dene.</p><button class="btn pri" data-w="degis">Geri dön</button></div>'; return; }
-      ajCiz(3); await bekle(quick?0:300);
+      ajCiz(3); await bekle(quick?0:500);
       try{ S.clips.forEach(c=>{ c.sf='net'; if(mid){ c.vol=Math.min(c.vol==null?1:c.vol,.9); } }); }catch(_){}
-      ajCiz(4); await bekle(quick?0:300);
-      ajCiz(5); await bekle(quick?0:250);
+      ajCiz(4); await bekle(quick?0:500);
+      ajCiz(5); await bekle(quick?0:250); if(!quick){ pcSet(100); await bekle(650); }
       if(quick){ try{ seek(0); render(); tl(); }catch(_){} toast('Yeni kurgu hazır'); return; }
       kwKapat(); host.classList.add('fkKolay'); const bar=document.createElement('div'); bar.className='fkWB'; bar.innerHTML='<button class="btn" data-w="oyna">&#9654; Oynat</button><button class="btn" data-w="baska">Başka kurgu</button><button class="btn" data-w="logo">Logo</button><button class="btn" data-w="degis">Tarzı değiştir</button><button class="btn" data-w="paylas">Paylaş</button><button class="btn" data-w="ileri2">Gelişmiş</button><button class="btn pri fkWInd" data-w="indir">Videoyu indir</button>'; bar.addEventListener('click',kwTik); host.appendChild(bar); setTimeout(()=>{ boyut(); render(); try{ if(sessionStorage.getItem('spot_devir_logo')==='1'){ sessionStorage.removeItem('spot_devir_logo'); if(S.logo&&!logoOv()){ logoYerlestir(); logoBtnDurum(); } } }catch(_){} },60); }
     function kwBaslat(){ if(host.querySelector('.fkW')) return; KW.adim=1; kwCiz(); }

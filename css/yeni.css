@@ -201,3 +201,6 @@ body.capAna .ust .sag .dilSec{display:none!important}
 .st span,.st b,.st em,.st .ad{color:#22324f!important;font-size:12.5px!important;font-weight:600!important;letter-spacing:.01em!important}
 @media(max-width:700px){.st{border-radius:16px!important}.st span,.st b,.st em,.st .ad{font-size:11px!important}}
 @media(min-width:701px){.stSat{grid-template-columns:repeat(4,150px)!important;justify-content:start!important}}
+.st{aspect-ratio:1/1!important;height:auto!important}
+@media(min-width:701px){.stSat{grid-template-columns:repeat(4,120px)!important;justify-content:start!important;gap:12px!important}}
+body.capAna .ust .kota,body.capAna:not(.capKat) .ust .kota{color:#22324f!important}

@@ -63,7 +63,7 @@
   (function () {
     /* Yeni sürüm kontrolü: sunucudaki surum.json bu sayfanın sürümünden yeniyse "Yenile" şeridi çıkar */
     (function () {
-      var SURUM = 146, gosterildi = false, ilkKontrol = true;
+      var SURUM = 149, gosterildi = false, ilkKontrol = true;
       async function yenile() {
         try { if (window.caches) { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } } catch (e) {}
         try { if (navigator.serviceWorker) { var rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function (r) { return r.update(); })); } } catch (e) {}
@@ -126,7 +126,7 @@
       h += '<span class="stBas">' + ((location.hash || '') === '#manuel' ? 'Manuel stüdyo' : 'Hızlı spot') + '</span>';
     } else {
       var yol = function (k, u, ad) { return '<a href="' + u + '"' + (aktif === k ? ' class="acik"' : '') + '>' + ad + '</a>'; };
-      h += yol('', './', 'Ana Sayfa') + (oturum ? yol('ana', 'ana', 'Ana ekran') : '') + yol('ses', './#ses', 'Ses') + yol('video', './#video', 'Video') + yol('fiyatlar', 'fiyatlar', 'Fiyatlar') + (oturum ? yol('panel', 'panel', 'Panelim') : '');
+      h += yol('', './', 'Ana Sayfa') + yol('ses', './#ses', 'Ses') + yol('video', './#video', 'Video') + yol('fiyatlar', 'fiyatlar', 'Fiyatlar') + (oturum ? yol('panel', 'panel', 'Panelim') : '');
     }
     h += '</nav><div class="sag">';
     h += '<div class="dilSec" role="group" aria-label="Dil / Language"><button data-dil="tr" class="' + (window.DIL !== 'en' ? 'acik' : '') + '">TR</button><button data-dil="en" class="' + (window.DIL === 'en' ? 'acik' : '') + '">EN</button></div>';
@@ -185,7 +185,7 @@
   };
   /* Ödeme şeridi: iyzico ile Öde + Mastercard, Visa, American Express, Troy (iyzico'nun resmî logo bandı). Koyu zeminde okunsun diye beyaz kutu içinde. */
   window.odemeSeridi = function (kucuk) {
-    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=146" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
+    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=149" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
   };
 
   /* Kartların üstündeki küçük resim: ses için dalga, video için kare dizisi */

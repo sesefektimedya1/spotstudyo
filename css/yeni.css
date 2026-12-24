@@ -246,3 +246,9 @@ body.capAna .ust .kota,body.capAna:not(.capKat) .ust .kota{color:#22324f!importa
 .pj.bos svg{width:30px;height:30px}.pj.bos span{padding:0;background:none;color:#aab2c3;font-size:11px;width:auto}
 @media(min-width:701px){.pj{width:110px;height:136px}}
 .prjSira{margin-left:0;margin-right:0;padding-left:16px;padding-right:16px}
+/* V198: yükleme dalgası kaldırıldı (video başlamazsa ekranda kalıyordu) */
+.capDalga{display:none!important}
+/* V199: Projelerim sırası "Yeni video / Ses kaydet" ile aynı genişlikte, sığdığı kadar kutu */
+.prjSira{--n:4;max-width:920px;margin:0 auto 22px!important;padding:2px 20px 4px!important;box-sizing:border-box}
+.pj{flex:0 0 calc((100% - var(--n)*0px - (var(--n) - 1)*10px)/var(--n))!important;width:auto!important;height:auto!important;aspect-ratio:4/5;min-width:0}
+@media(max-width:700px){.prjSira{padding:2px 16px 4px!important}}

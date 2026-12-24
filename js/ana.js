@@ -2,6 +2,7 @@
 (async function () {
   'use strict';
   var o = await korumali('ana'); if (!o) return;
+  setTimeout(function () { requestAnimationFrame(function () { document.documentElement.classList.add('hazir'); }); }, 250);
   var IK = {
     bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
     sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',

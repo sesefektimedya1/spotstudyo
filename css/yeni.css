@@ -256,3 +256,5 @@ body.capAna .ust .kota,body.capAna:not(.capKat) .ust .kota{color:#22324f!importa
 .pj .kv{position:absolute;inset:0;display:block}.pj .kv svg{width:100%;height:100%;display:block}
 
 @media(max-width:700px){.prjSira{margin-top:18px!important}}
+.pj.dolu{background:linear-gradient(160deg,#e3eafc,#cfdcf7);flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#7f8fbd}
+.pj.dolu svg{width:30px;height:30px}.pj.dolu span{padding:0;background:none;color:#6c7ca8;font-size:11px;width:auto}

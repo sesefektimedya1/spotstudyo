@@ -424,3 +424,17 @@ label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
 .fkPcN{display:flex;align-items:baseline;justify-content:center;gap:2px;margin:14px 0 8px;color:#fff}.fkPcN b{font-size:64px;font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums;line-height:1}.fkPcN span{font-size:24px;color:#FF8A3C;font-weight:700}
 .fkPcB{height:6px;border-radius:6px;background:#262a36;overflow:hidden;margin:0 0 14px}.fkPcB i{display:block;height:100%;background:linear-gradient(90deg,#FF8A3C,#FFC400);border-radius:6px}
 .fkPcB{width:100%;max-width:360px}
+
+/* Otomatik jenerik: sade ekran (kurgu ve zaman çizelgesi görünmez) */
+.fkJS{position:fixed;inset:0;z-index:45;background:linear-gradient(180deg,#f4f7ff,#fff);display:flex;align-items:center;justify-content:center;padding:70px 18px 24px;overflow-y:auto;color:#0e1116}
+.fkJGeri{position:absolute;left:16px;top:16px;font-weight:600;font-size:15px;color:#22324f;text-decoration:none;padding:8px 4px}
+.fkJK{width:min(420px,100%);text-align:center;display:flex;flex-direction:column;gap:12px}
+.fkJK h2{margin:0;font-size:24px}.fkJK p{margin:0;color:#5a6477}
+.fkJK video{width:100%;max-height:52vh;border-radius:16px;background:#000;object-fit:contain}
+.fkJBig{display:block;width:100%;padding:15px 18px;font-size:17px;font-weight:700;border-radius:14px;box-sizing:border-box;text-align:center;cursor:pointer}
+.fkJLink{background:none;border:0;color:#5a6477;font:600 15px/1 inherit;text-decoration:underline;padding:10px;cursor:pointer}
+
+/* Masaüstü: kolay kurgu sonuç çubuğu (Oynat, Başka dene, Paylaş, İndir) altta yüzer */
+@media(min-width:861px){.fkWB{display:flex!important;width:max-content;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9000;gap:8px;padding:10px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.4);flex-wrap:wrap;justify-content:center;max-width:94vw}.fkWB .btn{padding:10px 16px!important;width:auto!important;grid-column:auto!important}.fkWB [data-w="ileri2"]{display:none!important}}
+
+.fkW .fkWh{flex-direction:row!important;align-items:center}.fkW .fkWh>span{flex:none;font-size:14px}.fkW h2{margin-top:10px}

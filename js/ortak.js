@@ -63,7 +63,7 @@
   (function () {
     /* Yeni sürüm kontrolü: sunucudaki surum.json bu sayfanın sürümünden yeniyse "Yenile" şeridi çıkar */
     (function () {
-      var SURUM = 218, gosterildi = false, ilkKontrol = true;
+      var SURUM = 223, gosterildi = false, ilkKontrol = true;
       async function yenile() {
         try { if (window.caches) { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } } catch (e) {}
         try { if (navigator.serviceWorker) { var rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function (r) { return r.update(); })); } } catch (e) {}
@@ -124,6 +124,8 @@
     h += '<header class="ust"><a class="logo" href="./" title="Spot Stüdyo"><svg class="logoIk" viewBox="0 0 40 40" width="26" height="26" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e03a2c"/><g fill="#fff"><rect x="8" y="16.5" width="2.6" height="7" rx="1.3"/><rect x="12.6" y="12" width="2.6" height="16" rx="1.3"/><rect x="17.2" y="8.5" width="2.6" height="23" rx="1.3"/><rect x="21.8" y="14" width="2.6" height="12" rx="1.3"/><rect x="26.4" y="10.5" width="2.6" height="19" rx="1.3"/><rect x="31" y="16" width="2.6" height="8" rx="1.3"/></g></svg><b>sesefekti.com</b><span>/spot-stüdyo</span></a><nav>';
     if (aktif === 'studyo') {
       h += '<span class="stBas">' + ((location.hash || '') === '#manuel' ? 'Manuel stüdyo' : 'Hızlı spot') + '</span>';
+    } else if (aktif === 'panel') {
+      /* profil sayfası: üstte menü yok */
     } else {
       var yol = function (k, u, ad) { return '<a href="' + u + '"' + (aktif === k ? ' class="acik"' : '') + '>' + ad + '</a>'; };
       h += yol('', './', 'Ana Sayfa') + yol('ses', './#ses', 'Ses') + yol('video', './#video', 'Video') + yol('fiyatlar', 'fiyatlar', 'Fiyatlar') + (oturum ? yol('panel', 'panel', 'Panelim') : '');
@@ -140,7 +142,7 @@
     } else if (aktif === 'studyo') h += '<button type="button" class="btn kucuk" id="uGiris">Giriş yap</button><button type="button" class="btn kucuk ana" id="uKayit">Ücretsiz üye ol</button>';
     else h += '<a class="btn kucuk" href="./#giris">Giriş yap</a><a class="btn kucuk ana" href="./#kayit">Ücretsiz üye ol</a>';
     h += '</div>';
-    if (aktif !== 'studyo') h += '<button type="button" class="hamb" id="hamb" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>';
+    if (aktif !== 'studyo' && aktif !== 'panel') h += '<button type="button" class="hamb" id="hamb" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>';
     h += '</header>';
     var kab = document.createElement('div'); kab.id = 'ustKab'; kab.innerHTML = h; document.body.insertBefore(kab, document.body.firstChild);
     $$('[data-dil]', kab).forEach(function (b) { b.onclick = function () { if (b.dataset.dil !== window.DIL) dilSec(b.dataset.dil); }; });
@@ -152,7 +154,7 @@
       };
       var tb = function (k, u, ad, i, on) { return '<a href="' + u + '"' + (on ? ' class="on"' : '') + '><svg viewBox="0 0 24 24">' + ik[i] + '</svg>' + ad + '</a>'; };
       var nv = document.createElement('nav'); nv.className = 'altMenu'; nv.setAttribute('aria-label', 'Ana menü');
-      nv.innerHTML = tb('ev', './', 'Düzenle', 'ev', aktif === '') + tb('sb', 'sablon', 'Şablonlar', 'sb', false) + tb('mik', 'studyo#oto', 'Ses kaydı', 'mik', false) + tb('kut', oturum ? 'ana' : './#giris', 'Kütüphane', 'kut', aktif === 'ana') + (oturum ? tb('kul', 'panel', 'Ben', 'kul', aktif === 'panel') : tb('kul', './#giris', 'Ben', 'kul', false));
+      nv.innerHTML = tb('ev', './', 'Düzenle', 'ev', aktif === '') + tb('sb', 'sablon', 'Şablonlar', 'sb', false) + tb('mik', 'studyo#oto', 'Ses kaydı', 'mik', false) + tb('kut', 'kutuphane', 'Kütüphane', 'kut', aktif === 'kutuphane') + (oturum ? tb('kul', 'panel', 'Ben', 'kul', aktif === 'panel') : tb('kul', './#giris', 'Ben', 'kul', false));
       document.body.appendChild(nv);
     }
     if (aktif !== 'studyo' && !$('#altBilgi')) {
@@ -185,7 +187,7 @@
   };
   /* Ödeme şeridi: iyzico ile Öde + Mastercard, Visa, American Express, Troy (iyzico'nun resmî logo bandı). Koyu zeminde okunsun diye beyaz kutu içinde. */
   window.odemeSeridi = function (kucuk) {
-    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=218" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
+    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=223" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
   };
 
   /* Kartların üstündeki küçük resim: ses için dalga, video için kare dizisi */

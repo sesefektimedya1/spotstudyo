@@ -2,11 +2,11 @@
   var o = await korumali('panel'); if (!o) return;
   var d = await Veri.hakDurumu(), lim = d.limit > 0 ? d.limit : 'sınırsız';
   var AY = await Veri.ayarlar();
+  var kul = d.kullanilan || 0, yuz = d.limit > 0 ? Math.min(100, Math.round(kul / d.limit * 100)) : 0, harf = ((o.ad || o.email || '?').trim()[0] || '?').toUpperCase();
   $('#ozet').innerHTML =
-    '<div class="kart"><div class="sol">Üyelik</div><div class="sayi" style="font-size:2rem">' + (Veri.isPro(o.plan) ? Veri.planAd(o.plan) : Veri.planAd('ucretsiz') + ' plan') + '</div>' + (o.plan_bitis ? '<div class="sol">Bitiş: ' + esc(o.plan_bitis) + '</div>' : '') + '</div>' +
-    '<div class="kart"><div class="sol">Bu ay indirme</div><div class="sayi">' + d.kullanilan + ' / ' + lim + '</div></div>' +
-    '<div class="kart"><div class="sol">Hesap</div><div style="margin-top:.4rem">' + esc(o.email) + '</div></div>' +
-    '<div class="kart"><a class="btn ana" href="studyo">Yeni spot yap</a></div>';
+    '<div class="kart prfK"><div class="prfAv">' + esc(harf) + '</div><div class="prfBil"><b class="prfAd">' + esc(o.ad || 'Adınızı ekleyin') + '</b><span class="sol">' + esc(o.email) + '</span></div></div>' +
+    '<div class="kart prfK2"><div class="sol">Üyelik paketi</div><div class="sayi" style="font-size:1.8rem">' + (Veri.isPro(o.plan) ? Veri.planAd(o.plan) : Veri.planAd('ucretsiz') + ' plan') + '</div>' + (o.plan_bitis ? '<div class="sol">Bitiş: ' + esc(o.plan_bitis) + '</div>' : '') + '<a class="btn ana kucuk" href="#paketler" style="margin-top:.6rem;display:inline-block">Paketini yükselt</a></div>' +
+    '<div class="kart prfK2"><div class="sol">Bu ay indirme</div><div class="sayi">' + kul + ' / ' + lim + '</div>' + (d.limit > 0 ? '<div class="prfCub"><i style="width:' + yuz + '%"></i></div><div class="sol">' + Math.max(0, d.limit - kul) + ' indirme hakkın kaldı</div>' : '<div class="sol">Sınırsız indirme</div>') + '</div>';
 
   /* Paketler ve başvuru */
   var tl = function (n) { return Number(n).toLocaleString('tr-TR') + ' TL'; };
@@ -83,8 +83,18 @@
   }
   paketCiz();
   var l = await Veri.indirmeler(o.id);
-  $('#liste').innerHTML = l.length ? '<table><tr><th>Proje</th><th>Tür</th><th>Tarih</th></tr>' + l.map(function (x) {
-    return '<tr><td>' + esc(x.proje_adi) + '</td><td><span class="etiket">' + esc(x.tur) + '</span></td><td>' + new Date(x.created_at).toLocaleString('tr-TR') + '</td></tr>';
-  }).join('') + '</table>' : 'Henüz indirme yok. Stüdyoda bir spot hazırlayıp MP3 olarak indirin.';
+  var ayAd = function (iso) { return new Date(iso).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' }); };
+  var ayBasi = new Date(); ayBasi.setDate(1); ayBasi.setHours(0, 0, 0, 0);
+  var buAyN = l.filter(function (x) { return new Date(x.created_at) >= ayBasi; }).length;
+  if (!l.length) { $('#liste').innerHTML = '<div class="bosK">Henüz indirme yok. Bir film ya da spot hazırlayıp indirdiğinde burada görünür.</div>'; }
+  else {
+    var h2 = '<div class="indOz"><div><b>' + l.length + '</b><span>Toplam indirme</span></div><div><b>' + buAyN + '</b><span>Bu ay</span></div></div>', son = '';
+    l.forEach(function (x) {
+      var ay = ayAd(x.created_at); if (ay !== son) { h2 += '<h3 class="indAy">' + esc(ay) + '</h3>'; son = ay; }
+      var t = new Date(x.created_at);
+      h2 += '<div class="indSat"><div class="indIk">' + (/video|film|mp4/i.test(x.tur || '') ? '&#9654;' : '&#9835;') + '</div><div class="indBil"><b>' + esc(x.proje_adi || 'Adsız proje') + '</b><span>' + t.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }) + ' · ' + t.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) + '</span></div><span class="etiket">' + esc(x.tur || '') + '</span></div>';
+    });
+    $('#liste').innerHTML = h2;
+  }
   var od = new URLSearchParams(location.search).get('odeme'); if (od) { toast(od === 'ok' ? 'Ödemeniz alındı, teşekkürler. Paketiniz açıldı.' : 'Ödeme tamamlanamadı. Tekrar deneyebilir ya da havale ile ödeyebilirsiniz.'); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
 })();

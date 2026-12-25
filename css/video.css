@@ -386,7 +386,7 @@ body.film .fk{position:fixed;inset:0;height:100dvh}body.film #main{display:conte
 .fkLgT{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:900;background:#fff;color:#141519;padding:10px 16px;border-radius:999px;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .fkKb,#fkKolayB{display:none!important}
 /* V188: kolay kurgu — 7 düğme, 3 satır; tarz kartları 2 sütun */
-@media(max-width:860px){.fkWB .btn.pri.fkWInd{grid-column:span 6!important}.fkKolay .fkOrta{padding-bottom:210px!important}}
+@media(max-width:860px){.fkWB .btn.pri.fkWInd{grid-column:span 4!important}.fkKolay .fkOrta{padding-bottom:210px!important}}
 .fkWg.fkWst{grid-template-columns:repeat(2,1fr)!important}
 .fkWg.fkWst .fkWo small{display:block;opacity:.75;font-size:12px;margin-top:2px}
 /* V194: telefon sade sonuç ekranı + yumuşak müzik kartı */
@@ -438,3 +438,23 @@ label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
 @media(min-width:861px){.fkWB{display:flex!important;width:max-content;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9000;gap:8px;padding:10px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.4);flex-wrap:wrap;justify-content:center;max-width:94vw}.fkWB .btn{padding:10px 16px!important;width:auto!important;grid-column:auto!important}.fkWB [data-w="ileri2"]{display:none!important}}
 
 .fkW .fkWh{flex-direction:row!important;align-items:center}.fkW .fkWh>span{flex:none;font-size:14px}.fkW h2{margin-top:10px}
+
+/* şablon seçici ve düzenleyici (alttan açılan sayfa) */
+.fkTS{position:fixed;left:0;right:0;bottom:0;z-index:9500;max-height:56vh;overflow:auto;background:#17181d;color:#fff;border-top:1px solid #33363F;border-radius:18px 18px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(0,0,0,.5);max-width:640px;margin:0 auto;-webkit-overflow-scrolling:touch}
+.fkTS[data-a=liste]{max-height:68vh}
+.fkTH{display:flex;align-items:center;justify-content:space-between;font-size:16px;margin-bottom:8px}
+.fkTX{border:0;background:#262830;color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer}
+.fkTK{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font-size:13px;color:#aab}
+.fkTK small{color:#7d8290;font-size:12px}
+.fkTK button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.fkTK button.on{border-color:#FFE23A}
+.fkTG{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+.fkTG.y{grid-template-columns:repeat(2,1fr)}
+.fkTC{border:0;background:none;color:#fff;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;padding:0;text-align:center;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fkTC canvas{width:100%;height:auto;border-radius:10px;display:block;background:#222}
+.fkTF{display:flex;flex-direction:column;gap:8px}
+.fkTF label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#9aa0ae}
+.fkTF input,.fkTF textarea{background:#23252d;border:1px solid #363a45;color:#fff;border-radius:10px;padding:10px 12px;font:500 16px Inter,system-ui,sans-serif;width:100%;box-sizing:border-box}
+.fkTB{display:flex;gap:8px;margin-top:12px;position:sticky;bottom:0}
+.fkTB button{flex:1;height:46px;border-radius:13px;border:1px solid #33363F;background:#23252d;color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.fkTB button.pri{background:linear-gradient(135deg,#FFE23A,#FFC400);color:#1a1400;border:0;font-weight:800}

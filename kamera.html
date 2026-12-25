@@ -51,7 +51,7 @@
 <div id="sayac">0:00</div><div id="tp"><div id="tpMetin"></div></div><div id="msg"></div>
 <div class="alt"><div class="sure"><button data-s="180">3 dk.</button><button data-s="60">60 sn.</button><button data-s="15" class="on">15 sn.</button></div>
 <div class="cek"><span class="bos"></span><button id="kayit" aria-label="Çekimi başlat"><i></i></button><label class="alb"><i></i>Albüm<input type="file" id="dosya" accept="video/*" hidden></label></div>
-<div class="mod"><button data-m="tek">Tek çekim</button><button data-m="coklu" class="on">Çoklu klip</button></div></div>
+<div style="height:14px"></div></div>
 <div class="panel" id="tpP"><div class="pk"><h3>Teleprompter</h3><p>Metni yapıştır. Çekim başlayınca ekranda yavaşça kayar.</p><textarea id="tpYaz" placeholder="Okuyacağın metin…"></textarea><div class="bt"><button class="g" id="tpKapat">Kapat</button><button id="tpTamam">Kullan</button></div></div></div>
 <div class="panel" id="sesP"><div class="pk"><h3>Ses ekle</h3><p>Müzik kütüphanesinden seçim bir sonraki sürümde. Şimdilik kendi müzik dosyanı seçebilirsin.</p><div class="bt"><button class="g" id="sesKapat">Kapat</button><button id="sesSec">Dosya seç</button></div><input type="file" id="sesDosya" accept="audio/*" hidden></div></div>
 <div id="iz"><video id="izV" controls playsinline></video><div class="bt"><button class="g" id="tekrar">Tekrar çek</button><button class="g" id="logoK">Logo: Kapalı</button><button class="g" id="oto">Otomatik kurgu</button><a id="indir" download="spot-studyo-video.webm">Kaydet</a></div></div>
@@ -60,29 +60,54 @@
 var v=document.getElementById('v'),akim=null,yuz='user',kr=null,parca=[],sure=15,kay=false,sy=0,tm=null,zm=0,mod='coklu',tpAcik=false,tpT=null;
 function $(i){return document.getElementById(i);}
 function msg(t){var m=$('msg');m.textContent=t||'';m.style.display=t?'block':'none';}
+function dikeyEkran(){ return window.innerHeight>=window.innerWidth; }
 async function ac(){
  try{ if(akim) akim.getTracks().forEach(function(t){t.stop();});
-  akim=await navigator.mediaDevices.getUserMedia({video:{facingMode:yuz,width:{ideal:1080},height:{ideal:1920}},audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,sampleRate:48000}});
+  var dik=dikeyEkran(), ses={echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,sampleRate:48000};
+  var vw=dik?2160:3840, vh=dik?3840:2160;
+  akim=await navigator.mediaDevices.getUserMedia({video:{facingMode:yuz,width:{ideal:vw},height:{ideal:vh},aspectRatio:{ideal:vw/vh},frameRate:{ideal:30}},audio:ses});
+  window.__kirp=false;
+  try{ var ts=akim.getVideoTracks()[0], st=ts&&ts.getSettings?ts.getSettings():{}; window.__cozunurluk=Math.max(st.width||0,st.height||0); window.__yon=(st.height>=st.width)?'dikey':'yatay';
+   /* telefon dikey tutuluyor ama kamera yatay kare veriyorsa (ya da tersi) kayıt, ekranda gördüğün gibi kırpılarak alınır */
+   if(st.width&&st.height&&((st.height>=st.width)!==dik)) window.__kirp=dik?'d':'y'; }catch(e){}
   v.srcObject=akim; v.className=yuz==='user'?'on':''; msg('');
  }catch(e){ msg('Kameraya izin verilmedi ya da kamera bulunamadı. Tarayıcı ayarlarından izin ver, ya da Albüm\'den video seç.'); }
 }
+/* yön tutmayan kareyi 9:16 (ya da 16:9) ortadan kırpıp tuvale çizer; kayıt tuvalden alınır */
+var kirpC=null,kirpT=null,kirpAkim=null;
+function kirpBasla(){
+ var dik=window.__kirp==='d', sw=v.videoWidth||1280, sh=v.videoHeight||720, cw,ch,sx,sy2,sw2,sh2;
+ if(dik){ sh2=sh; sw2=Math.round(sh*9/16); sx=Math.round((sw-sw2)/2); sy2=0; ch=Math.min(sh2,2160); cw=Math.round(ch*9/16); }
+ else { sw2=sw; sh2=Math.round(sw*9/16); sx=0; sy2=Math.round((sh-sh2)/2); cw=Math.min(sw2,3840); ch=Math.round(cw*9/16); }
+ cw-=cw%2; ch-=ch%2; kirpC=document.createElement('canvas'); kirpC.width=cw; kirpC.height=ch; var g=kirpC.getContext('2d');
+ kirpT=setInterval(function(){ try{ g.drawImage(v,sx,sy2,sw2,sh2,0,0,cw,ch); }catch(e){} },1000/30);
+ var cs=kirpC.captureStream(30); akim.getAudioTracks().forEach(function(t){ cs.addTrack(t); }); kirpAkim=cs; return cs;
+}
+function kirpBitir(){ clearInterval(kirpT); kirpT=null; kirpC=null; kirpAkim=null; }
+var __dik=dikeyEkran(), __rt=null;
+window.addEventListener('resize',function(){ clearTimeout(__rt); __rt=setTimeout(function(){ if(!kay&&dikeyEkran()!==__dik){ __dik=dikeyEkran(); ac(); } },500); });
 $('cevir').onclick=function(){yuz=yuz==='user'?'environment':'user';ac();};
 $('kapat').onclick=function(){ if(history.length>1) history.back(); else location.href='./'; };
 document.querySelectorAll('.sure button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.sure button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');sure=+b.dataset.s;};});
-document.querySelectorAll('.mod button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.mod button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');mod=b.dataset.m;};});
 $('zmBtn').onclick=function(){zm=zm===0?3:zm===3?10:0;$('zmEt').textContent=zm?zm+' sn.':'Kapalı';};
 function sayac(){var m=Math.floor(sy/60),s=sy%60;$('sayac').textContent=m+':'+(s<10?'0':'')+s;}
+var bipAC=null;
+function bip(f,d){ try{ var AC=window.AudioContext||window.webkitAudioContext; if(!bipAC) bipAC=new AC(); if(bipAC.state==='suspended') bipAC.resume(); var o=bipAC.createOscillator(),g=bipAC.createGain(),t=bipAC.currentTime; o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.25,t+.01); g.gain.setValueAtTime(.25,t+d-.03); g.gain.linearRampToValueAtTime(0,t+d); o.connect(g); g.connect(bipAC.destination); o.start(t); o.stop(t+d+.02); }catch(e){} try{ if(navigator.vibrate) navigator.vibrate(40); }catch(e){} }
 function basla(){
  if(!akim||typeof MediaRecorder==='undefined'){msg('Bu tarayıcı kayda izin vermiyor. Albüm\'den video seçebilirsin.');return;}
+ bip(1000,.13); setTimeout(basla2,260);
+}
+function basla2(){
  parca=[]; var tip=['video/webm;codecs=vp9,opus','video/webm','video/mp4'].filter(function(t){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t);})[0]||'';
- kr=new MediaRecorder(akim,tip?{mimeType:tip,audioBitsPerSecond:192000}:{audioBitsPerSecond:192000});
+ var vb=(window.__cozunurluk||0)>=2000?28000000:((window.__cozunurluk||0)>=1500?16000000:9000000);
+ kr=new MediaRecorder(window.__kirp?kirpBasla():akim,tip?{mimeType:tip,videoBitsPerSecond:vb,audioBitsPerSecond:192000}:{videoBitsPerSecond:vb,audioBitsPerSecond:192000});
  kr.ondataavailable=function(e){if(e.data&&e.data.size)parca.push(e.data);};
- kr.onstop=function(){var b=new Blob(parca,{type:kr.mimeType||'video/webm'});izle(b);};
+ kr.onstop=function(){kirpBitir();var b=new Blob(parca,{type:kr.mimeType||'video/webm'});izle(b);};
  kr.start(); kay=true; sy=0; sayac(); $('sayac').style.display='block'; $('kayit').classList.add('on');
  tm=setInterval(function(){sy++;sayac();if(sy>=sure)dur();},1000);
  if(tpAcik) tpBasla();
 }
-function dur(){ if(!kay)return; kay=false; clearInterval(tm); $('sayac').style.display='none'; $('kayit').classList.remove('on'); try{kr.stop();}catch(e){} tpDur(); }
+function dur(){ if(!kay)return; kay=false; clearInterval(tm); $('sayac').style.display='none'; $('kayit').classList.remove('on'); try{kr.stop();}catch(e){} tpDur(); setTimeout(function(){ bip(640,.16); },120); }
 $('kayit').onclick=function(){
  if(kay){dur();return;}
  if(zm){var n=zm;msg(n);var t=setInterval(function(){n--;if(n<=0){clearInterval(t);msg('');basla();}else msg(n);},1000);}else basla();
@@ -103,4 +128,4 @@ $('sesSec').onclick=function(){$('sesDosya').click();};
 $('sesDosya').onchange=function(){var f=this.files[0];if(f){$('sesAd').textContent=f.name.length>14?f.name.slice(0,12)+'…':f.name;}$('sesP').classList.remove('a');};
 ac();
 })();
-</script><script src="js/dil.js?v=210"></script><script src="js/devir.js"></script><script>(function(){var lk=document.getElementById('logoK');if(lk)lk.onclick=function(){var a=sessionStorage.getItem('spot_devir_logo')==='1';try{if(a)sessionStorage.removeItem('spot_devir_logo');else sessionStorage.setItem('spot_devir_logo','1');}catch(e){}lk.textContent='Logo: '+(a?'Kapalı':'Açık');};var o=document.getElementById('oto');if(!o)return;o.onclick=function(){var b=window.__kayit;if(!b)return;o.textContent='Hazırlanıyor…';var f=new File([b],'kamera.'+(b.type.indexOf('mp4')>-1?'mp4':'webm'),{type:b.type});Devir.koy([f]).then(function(){location.href='video#otomatik'},function(){location.href='video#otomatik'})}})();</script></body></html>
+</script><script src="js/dil.js?v=218"></script><script src="js/devir.js"></script><script>(function(){var lk=document.getElementById('logoK');if(lk)lk.onclick=function(){var a=sessionStorage.getItem('spot_devir_logo')==='1';try{if(a)sessionStorage.removeItem('spot_devir_logo');else sessionStorage.setItem('spot_devir_logo','1');}catch(e){}lk.textContent='Logo: '+(a?'Kapalı':'Açık');};var o=document.getElementById('oto');if(!o)return;o.onclick=function(){var b=window.__kayit;if(!b)return;o.textContent='Hazırlanıyor…';var f=new File([b],'kamera.'+(b.type.indexOf('mp4')>-1?'mp4':'webm'),{type:b.type});Devir.koy([f]).then(function(){location.href='video#otomatik'},function(){location.href='video#otomatik'})}})();</script></body></html>

@@ -219,7 +219,7 @@ body.capAna .ust .kota,body.capAna:not(.capKat) .ust .kota{color:#22324f!importa
 .stSat{margin-bottom:0!important}
 .stSat{padding-bottom:14px!important;margin-bottom:-6px!important}
 .stSat .st{box-shadow:0 3px 7px rgba(50,80,150,.12)!important}
-.capKoyu{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.12) 26%,rgba(0,0,0,.22) 44%,rgba(0,0,0,.62) 66%,rgba(255,255,255,0) 74%,#fff 100%)!important}
+.capKoyu{background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,.26) 6%,rgba(0,0,0,.17) 12%,rgba(0,0,0,.09) 18%,rgba(0,0,0,.04) 24%,rgba(0,0,0,.01) 30%,rgba(255,255,255,0) 44%,rgba(255,255,255,.04) 56%,rgba(255,255,255,.16) 68%,rgba(255,255,255,.4) 80%,rgba(255,255,255,.72) 90%,#fff 100%)!important}
 .capMetin{text-shadow:0 1px 8px rgba(0,0,0,.55)}
 @media(min-width:701px){.arGrid{margin-top:22px!important}}
 @media(min-width:701px){.arGrid{margin-top:44px!important}}

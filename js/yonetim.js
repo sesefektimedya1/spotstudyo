@@ -100,7 +100,7 @@
     await kutuphane('muzikler');
   }
 
-  var KATEGORILER = ['Radyo spotu', 'Şiir', 'Fon müziği', 'Dini / Ramazan', 'Kampanya / İndirim', 'Santral müziği', 'Reklam müziği', 'Reklam filmi müziği', 'Duygusal', 'Tanıtım filmi', 'Jingle', 'Anons', 'Haber', 'Özel gün', 'Eğlenceli', 'Kurumsal', 'Modern', 'Klasik', 'Türkü / Halk', 'Pop', 'Elektronik', 'Dramatik', 'Yavaş', 'Hareketli'];
+  var KATEGORILER = ['Radyo spotu', 'Şiir', 'Fon müziği', 'Dini / Ramazan', 'Kampanya / İndirim', 'Santral müziği', 'Reklam müziği', 'Reklam filmi müziği', 'Duygusal', 'Romantik', 'Tanıtım filmi', 'Jingle', 'Anons', 'Haber', 'Özel gün', 'Eğlenceli', 'Kurumsal', 'Modern', 'Klasik', 'Türkü / Halk', 'Pop', 'Elektronik', 'Dramatik', 'Yavaş', 'Hareketli'];
   /* Çoklu kategori: birden çok kutu işaretlenir, "Duygusal, Fon müziği" gibi tek satır olarak saklanır */
   function katCok(id, deger) {
     var cur = String(deger || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean), all = KATEGORILER.slice(); cur.forEach(function (c) { if (all.indexOf(c) < 0) all.push(c); });

@@ -1,0 +1,16 @@
+/* Ses Efekti V233: kredi paketleri, sepet çubuğu, filigran bilgisi */
+.krPk{position:relative}
+.krPk .krKr{font-size:1.05rem;margin:-.1rem 0 .1rem;opacity:.9}.krPk .krKr b{font-size:1.9rem;letter-spacing:-.02em;margin-right:.15rem}
+.krPk.krOn{border-color:#e03a2c;box-shadow:0 0 0 1px #e03a2c;margin-top:.9rem}
+.krRz{position:absolute;left:50%;top:-.8rem;transform:translateX(-50%);background:#e03a2c;color:#fff;font-size:12px;font-weight:700;letter-spacing:.01em;padding:.22rem .7rem;border-radius:999px;white-space:nowrap}
+.krPk.mevcut{border-color:#2fa56b!important;box-shadow:0 0 0 1px #2fa56b!important}
+.sepetK{position:fixed;left:0;right:0;bottom:0;z-index:9000;padding:.7rem max(12px,env(safe-area-inset-left,0px)) calc(.7rem + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px));background:#0e1116;color:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.35);transform:translateY(100%);transition:transform .25s}
+.sepetK.ac{transform:none}
+.sepetIc{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.sepetBil{flex:1 1 180px;min-width:0;display:flex;flex-direction:column}.sepetEt{font-size:12px;opacity:.7}
+.sepetTop{font-size:1.35rem;font-weight:700}
+.sepetK .btn{padding:.6rem 1rem;font-size:15px}.sepetK .btn:not(.ana){background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.krBos{padding:.7rem .9rem;border:1px dashed #e03a2c;border-radius:10px;margin:.6rem 0;font-size:14px}
+.krChip{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none!important;border:1px solid rgba(224,58,44,.5);background:rgba(224,58,44,.1);color:inherit;border-radius:999px;padding:.18rem .7rem;font-weight:700;font-size:13.5px;white-space:nowrap}
+.krChip i{width:.7rem;height:.7rem;border-radius:50%;background:#e8a317;display:inline-block;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+@media(max-width:560px){.sepetIc{gap:.5rem}.sepetTop{font-size:1.15rem}.sepetK .btn{padding:.55rem .8rem}}

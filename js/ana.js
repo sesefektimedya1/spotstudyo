@@ -26,16 +26,15 @@
       ozBaslik: 'Elle kurgu', ozAlt: 'Telefonunda ya da bilgisayarında video hazırlamak isteyenler için. Videolar cihazından çıkmaz.',
       oz: ['Videolarını zaman çizelgesinde kesip birleştir, yazı ekle', 'Efekt, geçiş ve renk ayarları', 'Logonu videoya ekle', 'Dikey, yatay ve kare boyutlar, MP4 indirme'] }
   ];
-  var d = { limit: 5 }; try { d = await Veri.hakDurumu(); } catch (e) {}
-  var pro = Veri.isPro(o.plan), lim = d.limit > 0 ? d.limit : null;
-  var fiyatMetin = '<b>' + (pro ? esc(Veri.planAd(o.plan)) : 'Ücretsiz') + '</b>' + (lim ? '<span class="gr"> · ayda ' + lim + ' indirme</span>' : '<span class="gr"> · sınırsız indirme</span>');
+  var KM = Veri.krediMaliyet(await Veri.ayarlar().catch(function () { return {}; }));
+  function fiyatMetin(k) { return k.grup === 'Video' ? '<b>Video</b><span class="gr"> · 720p ' + KM.video720 + ' · 1080p ' + KM.video1080 + ' kredi</span>' : '<b>Ses</b><span class="gr"> · indirme ' + KM.ses + ' kredi</span>'; }
   function kartHtml(k) {
     return '<div class="aKart" data-k="' + k.id + '" style="--ac:' + k.renk + '">' + kartGorsel(k.grup === 'Video' ? 'video' : 'ses') + '<div class="aUst"><div class="aIk" style="background:' + k.renk + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IK[k.ik] + '</svg></div><div><h3>' + esc(k.ad) + (k.yakinda ? '<span class="aYak">Yakında</span>' : '') + '</h3></div></div>' +
       '<p>' + esc(k.ozet) + '</p><div class="aEt">' + k.et.map(function (e) { return '<span>' + esc(e) + '</span>'; }).join('') + '</div>' +
       '<div class="aAlt"><div class="aS1">' + fiyatMetin + '<button type="button" class="aOz" data-oz="' + k.id + '">Özellikler</button></div>' +
       '<div class="aS2"><button type="button" class="aTl" data-tl="' + k.id + '">Bizden talep et</button><a class="aAc" href="' + k.git + '">Aç ›</a></div></div></div>';
   }
-  var grup = function (ad) { return '<section class="anaGrup"><h2>' + ad + '</h2><div class="anaUc">' + K.filter(function (k) { return k.grup === ad; }).map(kartHtml).join('') + '</div></section>'; };
+  var grup = function (ad) { return '<section class="anaGrup"><h2>' + (ad === 'Ses' ? 'Ses ve Spot Yap' : ad === 'Video' ? 'Video Yap' : ad) + '</h2><div class="anaUc">' + K.filter(function (k) { return k.grup === ad; }).map(kartHtml).join('') + '</div></section>'; };
   $('#kartlar').innerHTML = grup('Ses') + grup('Video');
   $('#kartlar').addEventListener('click', function (e) {
     var b = e.target.closest('[data-oz],[data-tl]'); if (!b) return;

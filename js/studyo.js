@@ -4,6 +4,14 @@
   var oturum = null; try { oturum = await Veri.oturum(); } catch (e) {}
   await ustCubuk('studyo', oturum);
   /* Stüdyo üyeliksiz açılır; yalnız indirirken üyelik istenir. */
+  /* Kredi: ses indirme 1 işlem = Veri.krediDurumu().maliyet.ses kredi */
+  function krediBitti(r) {
+    bilgi('Krediniz yetmiyor', '<p>Bu indirme <b>' + (r.gerekli || 0) + ' kredi</b>. Hesabınızda <b>' + (r.toplam || 0) + ' kredi</b> var.</p><p><a class="btn ana" href="panel#paketler">Kredi yükle</a></p><p class="sol">Hazırlamayı ve dinlemeyi sınırsız sürdürebilirsiniz; kredi yalnızca indirirken düşer.</p>');
+  }
+  async function krediOn(tur) {
+    try { var d = await Veri.krediDurumu(); if (!d.giris) return true; var k = Veri.krediHesap(d.bakiye || 0, d.ucretsiz || 0, tur, d.maliyet, d.admin); if (!k.ok) { krediBitti({ gerekli: k.gerekli, toplam: d.toplam }); return false; } } catch (e) {}
+    return true;
+  }
   async function uyeMi(neden) { if (oturum) return true; var o = await uyeKapi(neden || 'Dosyayı indirmek için ücretsiz üye olun.'); if (o) { oturum = o; return true; } return false; }
   window.uyeOldu = async function (o) { oturum = o; await ustCubuk('studyo', o); try { yzDurum(); } catch (e) {} };
   var SR = Motor.SR, A = Araclar, ctx = null;
@@ -1286,16 +1294,15 @@
     if (tur === 'calisma') { p.ad = ad; $('.bas b', p.el).textContent = ad; await calismayaKaydet(p); guncelle(); return true; }
     if (!(await uyeMi())) return false;
     var mp3 = tur === 'mp3', uzanti = mp3 ? '.mp3' : '.wav', tip = mp3 ? 'audio/mpeg' : 'audio/wav', handle = null;
-    if (mp3) { var h = await Veri.hakDurumu(); if (h.limit > 0 && h.kullanilan >= h.limit) { bilgi('Aylık indirme hakkınız doldu', '<p>Bu ay ' + h.limit + ' MP3 indirme hakkınızı kullandınız. WAV olarak ya da çalışma alanınıza kaydedebilirsiniz.</p>'); return false; } }
+    if (!(await krediOn('ses'))) return false;
     if (window.showSaveFilePicker) {
       try { handle = await window.showSaveFilePicker({ suggestedName: dos + uzanti, startIn: 'desktop', types: [{ description: mp3 ? 'MP3 ses dosyası' : 'WAV ses dosyası', accept: (function () { var o = {}; o[tip] = [uzanti]; return o; })() }] }); }
       catch (e) { if (e && e.name === 'AbortError') return false; handle = null; }
     }
     mesaj('Dosya hazırlanıyor…'); await bekle();
     var blob = mp3 ? new Blob(Motor.mp3Kodla(p.L, p.R, SR, 192), { type: tip }) : new Blob([Motor.wav16([p.L, p.R], SR)], { type: tip });
-    if (mp3) { var r = await Veri.indirmeHakki(dos, 'mp3'); if (!r.ok) { mesaj(''); bilgi('Aylık indirme hakkınız doldu', '<p>MP3 indirme hakkınız bitti.</p>'); return false; } ustYenile(); }
-    if (handle) { var w = await handle.createWritable(); await w.write(blob); await w.close(); }
-    else indirDosya(blob, dos + uzanti);
+    var r = await Veri.krediHarca('ses', dos); if (!r.ok) { mesaj(''); krediBitti(r); return false; } ustYenile();
+    try { if (handle) { var w = await handle.createWritable(); await w.write(blob); await w.close(); } else indirDosya(blob, dos + uzanti); } catch (e) { await Veri.krediIade(r.islem); ustYenile(); throw e; }
     mesaj(''); p.ad = ad; $('.bas b', p.el).textContent = ad; p.kirli = false; guncelle();
     toast(handle ? 'Dosya seçtiğiniz yere kaydedildi' : 'Dosya indirildi (tarayıcının indirilenler klasörü)'); return true;
   }
@@ -1358,15 +1365,18 @@
     if (!L.length) return toast('Boş ses dışa aktarılamaz');
     if (!(await uyeMi())) return;
     try {
-      var r = await Veri.indirmeHakki(ad, tur);
-      if (!r.ok) return bilgi('Aylık indirme hakkınız doldu', '<p>Bu ay ' + r.limit + ' indirme hakkınızı kullandınız. Yeni ay başında hak yenilenir. Hemen devam etmek için Premium üyeliğe geçebilirsiniz; yönetimle iletişime geçin.</p><p class="sol">Hazırlamayı ve dinlemeyi sınırsız sürdürebilirsiniz.</p>');
+      var r = await Veri.krediHarca('ses', ad), islem = null;
+      if (!r.ok) return krediBitti(r);
+      islem = r.islem;
+      try {
       mesaj('Dosya hazırlanıyor…'); await bekle();
       if (d.seviye !== 'asis') { var T = Motor.SEVIYE[d.seviye], s = Motor.seviyeAyarla(L, R === L ? L.slice() : R, SR, T.hedef, T.tavan); L = s.L; R = s.R; }
       var dos = ad.replace(/[^\wÇĞİÖŞÜçğıöşü\- ]+/g, '').replace(/\s+/g, '_') || 'Spot';
       if (d.bicim === 'wav') indirDosya(new Blob([Motor.wav16([L, R], SR)], { type: 'audio/wav' }), dos + '.wav');
       else if (d.bicim === 'santral') indirDosya(new Blob([santralWav(L, R)], { type: 'audio/wav' }), dos + '_santral.wav');
       else indirDosya(new Blob(Motor.mp3Kodla(L, R, SR, d.bicim === 'mp3_128' ? 128 : 192), { type: 'audio/mpeg' }), dos + '.mp3');
-      mesaj(''); toast('İndirildi · Bu ay ' + r.kullanilan + (r.limit > 0 ? ' / ' + r.limit : '') + ' indirme'); ustYenile();
+      mesaj(''); toast('İndirildi · ' + (r.harcanan || 0) + ' kredi düştü'); ustYenile();
+      } catch (e2) { if (islem) { await Veri.krediIade(islem); ustYenile(); } throw e2; }
     } catch (e) { hata(e); }
   }
 
@@ -1375,7 +1385,7 @@
     if (!(await uyeMi('Spotu paylaşmak için ücretsiz üye olun.'))) return;
     var ad = (S.sonucAd || 'Spot').replace(/\.[a-z0-9]+$/i, '').replace(/[^\wÇĞİÖŞÜçğıöşü\- ]+/g, '').replace(/\s+/g, '_') || 'Spot';
     try {
-      var d = await Veri.hakDurumu(); if (d.limit > 0 && d.kullanilan >= d.limit) return bilgi('Aylık indirme hakkınız doldu', '<p>Bu ay ' + d.limit + ' hakkınızı kullandınız. Panelim sayfasından Pro pakete geçebilirsiniz.</p>');
+      if (!(await krediOn('ses'))) return;
       mesaj('Dosya hazırlanıyor…'); await bekle();
       var blob = new Blob(Motor.mp3Kodla(S.sonuc.L, S.sonuc.R, SR, 192), { type: 'audio/mpeg' }), dosya = null;
       try { dosya = new File([blob], ad + '.mp3', { type: 'audio/mpeg' }); } catch (e) {}
@@ -1383,16 +1393,16 @@
       if (dosya && navigator.canShare && navigator.canShare({ files: [dosya] })) {
         try { await navigator.share({ files: [dosya], title: ad, text: 'Spot Stüdyo ile hazırladım: sesefekti.com' }); }
         catch (e) { if (e && e.name === 'AbortError') return; throw e; }
-        await Veri.indirmeHakki(ad, 'paylas'); ustYenile(); toast('Paylaşıldı'); return;
+        var rp = await Veri.krediHarca('ses', ad); if (!rp.ok) return krediBitti(rp); ustYenile(); toast('Paylaşıldı'); return;
       }
       /* Bilgisayar ya da paylaşımı desteklemeyen tarayıcı: indir, WhatsApp'ı aç */
-      var r = await Veri.indirmeHakki(ad, 'mp3'); if (!r.ok) return toast('İndirme hakkınız doldu');
+      var r = await Veri.krediHarca('ses', ad); if (!r.ok) return krediBitti(r);
       indirDosya(blob, ad + '.mp3'); ustYenile();
       toast('MP3 indirildi. WhatsApp’ta dosyayı ekleyip gönderin.');
       window.open('https://wa.me/?text=' + encodeURIComponent('Spotum hazır! Spot Stüdyo: sesefekti.com'), '_blank', 'noopener');
     } catch (e) { mesaj(''); hata(e); }
   }
-  async function ustYenile() { var u = $('.kota'); if (u) { var d = await Veri.hakDurumu(); u.textContent = 'Bu ay ' + d.kullanilan + ' / ' + (d.limit > 0 ? d.limit : '∞') + ' indirme'; } }
+  async function ustYenile() { var u = $('[data-kredi]'); if (u) { try { var d = await Veri.krediDurumu(); u.textContent = d.admin ? 'Sınırsız' : (d.toplam || 0) + ' kredi'; } catch (e) {} } }
   async function mikSec() {
     var l; try { await navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) { s.getTracks().forEach(function (t) { t.stop(); }); }); l = (await navigator.mediaDevices.enumerateDevices()).filter(function (d) { return d.kind === 'audioinput'; }); }
     catch (e) { return toast('Mikrofon izni gerekli'); }
@@ -1968,7 +1978,8 @@
 
   async function yzDurum() {
     var o = null; try { o = await Veri.oturum(); } catch (e) {}
-    var acik = !!o && (o.role === 'admin' || Veri.isPro(o.plan));
+    var kd = { bakiye: 0 }; try { if (o) kd = await Veri.krediDurumu(); } catch (e) {}
+    var acik = !!o && (o.role === 'admin' || kd.admin || (kd.bakiye || 0) > 0 || Veri.isPro(o.plan));
     $('#yzKilit').style.display = acik ? 'none' : 'flex'; $('#yzSohbet').style.display = acik ? 'flex' : 'none';
   }
   function yzCiz() {

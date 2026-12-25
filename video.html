@@ -1,16 +1,16 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preload" href="fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/fontlar.css?v=232"><link rel="stylesheet" href="css/video.css?v=232"><link rel="stylesheet" href="css/uyelik.css?v=232"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2720%27 fill=%27%23e03a2c%27/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#121214"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spot Stüdyo"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><title>Video stüdyosu — Spot Stüdyo</title></head>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preload" href="fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/fontlar.css?v=234"><link rel="stylesheet" href="css/video.css?v=234"><link rel="stylesheet" href="css/uyelik.css?v=234"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%2720%27 fill=%27%23e03a2c%27/%3E%3C/svg%3E"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#121214"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spot Stüdyo"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><title>Video stüdyosu — Spot Stüdyo</title></head>
 <body class="edit film"><div id="main"></div>
-<script src="js/vendor/supabase.js"></script><script src="js/config.js?v=232"></script><script src="js/veri.js?v=232"></script><script src="js/uyelik.js?v=232"></script><script src="js/dil.js?v=232"></script><script src="js/devir.js?v=232"></script><script src="js/tpl.js?v=232"></script><script src="js/film.js?v=232"></script>
+<script src="js/vendor/supabase.js"></script><script src="js/config.js?v=234"></script><script src="js/veri.js?v=234"></script><script src="js/uyelik.js?v=234"></script><script src="js/dil.js?v=234"></script><script src="js/devir.js?v=234"></script><script src="js/tpl.js?v=234"></script><script src="js/film.js?v=234"></script>
 <script>
 (async function () {
   var o = await Veri.oturum();
-  var durum = { kullanilan: 0, limit: 0 };
-  async function yenile() { if (!o) return; try { durum = await Veri.hakDurumu(); } catch (e) {} }
-  await yenile();
-  function pencere(baslik, metin) {
+  var kd = { giris: false, admin: false, bakiye: 0, ucretsiz: 0, toplam: 0, maliyet: Veri.krediMaliyet({}) };
+  async function yenile() { if (!o) return; try { kd = await Veri.krediDurumu(); window.KREDI_MALIYET = kd.maliyet; } catch (e) {} }
+  await yenile(); window.KREDI_MALIYET = kd.maliyet;
+  function pencere(baslik, metin, krediBtn) {
     if (document.querySelector('.uyeD')) return;
     var d = document.createElement('div'); d.className = 'mdl uyeD';
-    d.innerHTML = '<div class="mdlK" style="width:min(440px,100%);text-align:center"><h2>' + baslik + '</h2><p class="muted" style="margin:10px 0 16px">' + metin + '</p><div class="row" style="justify-content:center"><a class="btn pri" href="fiyatlar">Paketleri gör</a><button class="btn" type="button">Kapat</button></div></div>';
+    d.innerHTML = '<div class="mdlK" style="width:min(440px,100%);text-align:center"><h2>' + baslik + '</h2><p class="muted" style="margin:10px 0 16px">' + metin + '</p><div class="row" style="justify-content:center">' + (krediBtn ? '<a class="btn pri" href="panel#paketler" target="_blank" rel="noopener">Kredi yükle</a>' : '') + '<button class="btn" type="button">Kapat</button></div></div>';
     d.querySelector('button').onclick = function () { d.remove(); }; document.body.appendChild(d);
   }
   /* Video stüdyosu üyeliksiz açılır; indirirken üyelik istenir. Projeyi tarayıcıya kaydetmek serbest. */
@@ -21,14 +21,30 @@
     return false;
   };
   window.uyeOldu = async function (yeni) { o = yeni; P.id = yeni.id; await yenile(); try { if (window.toast) toast('Üye oldun. Şimdi İndir’e bas.'); } catch (e) {} };
-  /* Ses ve video indirmeleri aynı aylık hakkı kullanır. 1 video = 1 indirme. */
+  /* İndirmeden önce en ucuz video indirmeye (720p) yetecek kredi var mı? */
   window.KOTA_KAPI = function () {
-    if (!o) return true;
-    if (o.role === 'admin') return true;
-    if (durum.limit > 0 && durum.kullanilan >= durum.limit) { pencere('Aylık indirme hakkın doldu', 'Bu ay ' + durum.limit + ' indirme hakkını kullandın. Pro pakete geçersen devam edebilirsin.'); return false; }
+    if (!o || kd.admin) return true;
+    if ((kd.toplam || 0) < kd.maliyet.video720) { pencere('Krediniz yetmiyor', 'Video indirmek için ' + kd.maliyet.video720 + ' kredi gerekir. Hesabında ' + (kd.toplam || 0) + ' kredi var. Çalışman silinmez; kredi yükleyince devam edebilirsin.', true); return false; }
     return true;
   };
-  window.indirKayit = function (k) { if (!o) return; Veri.indirmeHakki((k && k.ad) || 'Video', 'video').then(yenile, function () {}); };
+  /* Kredi yetiyorsa 1080p, yetmiyorsa 720p öner */
+  window.KREDI_Q = function () { return (kd.admin || (kd.bakiye || 0) >= kd.maliyet.video1080) ? '1080' : '720'; };
+  window.KREDI_AL = async function (q, ad) {
+    if (!o) return { ok: true };
+    await yenile();
+    var tur = q === '720' ? 'video720' : 'video1080', r;
+    try { r = await Veri.krediHarca(tur, ad); } catch (e) { pencere('İndirilemedi', (e && e.message) || 'Bir sorun oldu, tekrar dene.'); return { ok: false }; }
+    if (!r.ok) {
+      if (r.neden === 'yetersiz_1080') pencere('1080p için kredi gerekir', '1080p videolar yalnızca satın alınan krediyle indirilir (' + r.gerekli + ' kredi). Hediye kredinle 720p indirebilirsin; küçük bir logo yazısı olur.', true);
+      else pencere('Krediniz yetmiyor', 'Bu indirme ' + r.gerekli + ' kredi. Hesabında ' + (r.toplam || 0) + ' kredi var.', true);
+      return r;
+    }
+    kd.bakiye = r.bakiye; kd.ucretsiz = r.ucretsiz; kd.toplam = (r.bakiye || 0) + (r.ucretsiz || 0);
+    return r;
+  };
+  window.KREDI_IADE = function (id) { if (id) Veri.krediIade(id).then(yenile, function () {}); };
+  window.KREDI_BILDIR = function (r) { try { if (r && r.harcanan && window.toast) toast(r.harcanan + ' kredi düştü · kalan ' + kd.toplam + ' kredi' + (r.filigran ? ' · hediye krediyle indirdiğin için videoda küçük logo yazısı var' : '')); } catch (e) {} };
+  window.indirKayit = function () {};
   var P = { id: o ? o.id : '', firma_adi: '' };
   async function kutuphane(tur) {
     if (tur !== 'muzik') return [];

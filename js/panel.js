@@ -1,12 +1,11 @@
 (async function () {
   var o = await korumali('panel'); if (!o) return;
-  var d = await Veri.hakDurumu(), lim = d.limit > 0 ? d.limit : 'sınırsız';
-  var AY = await Veri.ayarlar();
-  var kul = d.kullanilan || 0, yuz = d.limit > 0 ? Math.min(100, Math.round(kul / d.limit * 100)) : 0, harf = ((o.ad || o.email || '?').trim()[0] || '?').toUpperCase();
+  var AY = await Veri.ayarlar(), K = await Veri.krediDurumu();
+  var harf = ((o.ad || o.email || '?').trim()[0] || '?').toUpperCase(), hk = K.haftalik || +AY.ucretsiz_haftalik_kredi || 0, hy = hk > 0 ? Math.min(100, Math.round((K.ucretsiz || 0) / hk * 100)) : 0, M = K.maliyet || Veri.krediMaliyet(AY);
   $('#ozet').innerHTML =
     '<div class="kart prfK"><div class="prfAv">' + esc(harf) + '</div><div class="prfBil"><b class="prfAd">' + esc(o.ad || 'Adınızı ekleyin') + '</b><span class="sol">' + esc(o.email) + '</span></div></div>' +
-    '<div class="kart prfK2"><div class="sol">Üyelik paketi</div><div class="sayi" style="font-size:1.8rem">' + (Veri.isPro(o.plan) ? Veri.planAd(o.plan) : Veri.planAd('ucretsiz') + ' plan') + '</div>' + (o.plan_bitis ? '<div class="sol">Bitiş: ' + esc(o.plan_bitis) + '</div>' : '') + '<a class="btn ana kucuk" href="#paketler" style="margin-top:.6rem;display:inline-block">Paketini yükselt</a></div>' +
-    '<div class="kart prfK2"><div class="sol">Bu ay indirme</div><div class="sayi">' + kul + ' / ' + lim + '</div>' + (d.limit > 0 ? '<div class="prfCub"><i style="width:' + yuz + '%"></i></div><div class="sol">' + Math.max(0, d.limit - kul) + ' indirme hakkın kaldı</div>' : '<div class="sol">Sınırsız indirme</div>') + '</div>';
+    '<div class="kart prfK2"><div class="sol">Kredin</div><div class="sayi" style="font-size:1.8rem">' + (K.admin ? 'Sınırsız' : (K.toplam || 0) + ' kredi') + '</div>' + (K.admin ? '<div class="sol">Yönetici hesabı</div>' : '<div class="sol">' + (K.bakiye || 0) + ' satın alınan + ' + (K.ucretsiz || 0) + ' hediye</div>') + '<a class="btn ana kucuk" href="#paketler" style="margin-top:.6rem;display:inline-block">Kredi yükle</a></div>' +
+    '<div class="kart prfK2"><div class="sol">Bu haftaki hediye kredi</div><div class="sayi">' + (K.ucretsiz || 0) + ' / ' + hk + '</div><div class="prfCub"><i style="width:' + hy + '%"></i></div><div class="sol">Her hafta yenilenir. Ses ' + M.ses + ', video 720p ' + M.video720 + ', video 1080p ' + M.video1080 + ' kredi.</div></div>';
 
   /* Paketler ve başvuru */
   var tl = function (n) { return Number(n).toLocaleString('tr-TR') + ' TL'; };
@@ -17,7 +16,7 @@
     var kod = Veri.basvuruKod(b), banka = AY.banka_adi, iban = AY.iban, sahip = AY.hesap_sahibi;
     var wa = 'https://wa.me/' + (AY.whatsapp || '905331509890') + '?text=' + encodeURIComponent('Merhaba, ' + Veri.planAd(b.paket) + ' için ödeme yaptım. Başvuru kodum: ' + kod + ' (' + o.email + ')');
     var bilgi = (banka || iban) ? '<table class="odT"><tr><td class="sol">Tutar</td><td><b>' + tl(b.fiyat_tl) + '</b></td></tr><tr><td class="sol">Banka</td><td>' + esc(banka || '—') + '</td></tr><tr><td class="sol">Hesap sahibi</td><td>' + esc(sahip || '—') + '</td></tr><tr><td class="sol">IBAN</td><td><b id="ibanMetin">' + esc(iban || '—') + '</b> <button class="btn kucuk" id="ibanKopya">Kopyala</button></td></tr><tr><td class="sol">Havale açıklaması</td><td><b>' + kod + '</b> <span class="sol">(bu kodu açıklamaya yazın)</span></td></tr></table>' : '<div class="sol" style="margin:.5rem 0">Ödeme bilgileri için WhatsApp’tan bize yazın. Başvuru kodunuz: <b>' + kod + '</b></div>';
-    return '<div class="pkNot"><b>Başvurunuz alındı: ' + esc(Veri.planAd(b.paket)) + '</b>' + bilgi + window.odemeSeridi(true) + (AY.odeme_notu ? '<div class="sol" style="margin:.4rem 0">' + esc(AY.odeme_notu) + '</div>' : '') + (AY.kart_odeme === '1' ? '<div style="margin:.6rem 0"><button class="btn ana kartOde" data-id="' + esc(b.id) + '">Kartla öde</button> <span class="sol">ya da havale/EFT ile ödeyin</span></div>' : '') + '<div class="sol" style="margin:.4rem 0">Ödemeyi yaptıktan sonra aşağıdaki düğmeyle bize haber verin. Ödemeyi gördüğümüzde paketiniz açılır.</div><a class="btn ana kucuk" target="_blank" rel="noopener" href="' + wa + '">Ödemeyi yaptım, WhatsApp’tan haber ver</a></div>';
+    return '<div class="pkNot"><b>Siparişiniz alındı: ' + esc(Veri.planAd(b.paket)) + '</b>' + bilgi + window.odemeSeridi(true) + (AY.odeme_notu ? '<div class="sol" style="margin:.4rem 0">' + esc(AY.odeme_notu) + '</div>' : '') + (AY.kart_odeme === '1' ? '<div style="margin:.6rem 0"><button class="btn ana kartOde" data-id="' + esc(b.id) + '">Kartla öde</button> <span class="sol">ya da havale/EFT ile ödeyin</span></div>' : '') + '<div class="sol" style="margin:.4rem 0">Ödemeyi yaptıktan sonra aşağıdaki düğmeyle bize haber verin. Ödemeyi gördüğümüzde kredin hesabına eklenir.</div><a class="btn ana kucuk" target="_blank" rel="noopener" href="' + wa + '">Ödemeyi yaptım, WhatsApp’tan haber ver</a></div>';
   }
   function tcGecerli(t) {
     if (!/^[1-9][0-9]{10}$/.test(t)) return false; var d = t.split('').map(Number);
@@ -30,7 +29,7 @@
     var yeniId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('d' + Math.random().toString(36).slice(2, 10)), fiyat = Veri.planFiyat(pk, AY), kod = Veri.basvuruKod({ id: yeniId });
     var wa = 'https://wa.me/' + (AY.whatsapp || '905331509890') + '?text=' + encodeURIComponent('Merhaba, ' + Veri.planAd(pk) + ' için ödeme yaptım. Başvuru kodum: ' + kod + ' (' + o.email + ')');
     var odeme = ((AY.banka_adi || AY.iban) ? '<table class="odT"><tr><td class="sol">Tutar</td><td><b style="font-size:1.3rem">' + tl(fiyat) + '</b></td></tr><tr><td class="sol">Banka</td><td>' + esc(AY.banka_adi || '—') + '</td></tr><tr><td class="sol">Hesap sahibi</td><td>' + esc(AY.hesap_sahibi || '—') + '</td></tr><tr><td class="sol">IBAN</td><td><b id="ibanMetin3">' + esc(AY.iban || '—') + '</b> <button class="btn kucuk" id="ibanKopya3">Kopyala</button></td></tr><tr><td class="sol">Havale açıklaması</td><td><b>' + kod + '</b> <span class="sol">(bu kodu açıklamaya yazın)</span></td></tr></table>' : '<div style="margin:.3rem 0"><div class="sol">Tutar</div><b style="font-size:1.3rem">' + tl(fiyat) + '</b><div class="sol" style="margin-top:.5rem">Ödeme bilgileri için WhatsApp’tan bize yazın. Başvuru kodunuz: <b>' + kod + '</b></div></div>') + (AY.odeme_notu ? '<div class="sol" style="margin:.4rem 0">' + esc(AY.odeme_notu) + '</div>' : '');
-    $('#pkMesaj').innerHTML = '<div class="pkNot"><div class="sol" style="margin-bottom:.5rem"><b style="color:var(--pirinc,#c9a24a)">1. Ödeme</b> &nbsp;›&nbsp; 2. Fatura/firma bilgisi &nbsp;›&nbsp; 3. Başvuruyu tamamla</div><h2 style="font-size:1.5rem;margin-bottom:.3rem">' + esc(Veri.planAd(pk)) + ' için ödeme</h2><div style="background:rgba(224,58,44,.12);border:1px solid #e03a2c;border-radius:8px;padding:.6rem .8rem;margin:.5rem 0 .9rem"><b>Başvurunuzun tamamlanması için önce ödemeyi yapmanız gerekir.</b><div class="sol">Aşağıdaki hesaba havale/EFT yapın ya da kartla ödeyin. Bilgilerinizi doldurup ilgili düğmeye basın.</div></div>' + odeme + window.odemeSeridi(true) + '<h3 style="font-size:1.2rem;margin:1.1rem 0 .3rem">Fatura / firma bilgileri</h3><div class="sol" style="margin:0 0 .8rem">Faturanız bu bilgilere göre kesilir. Bilgileri sadece biz görürüz.</div>' +
+    $('#pkMesaj').innerHTML = '<div class="pkNot"><div class="sol" style="margin-bottom:.5rem"><b style="color:var(--pirinc,#c9a24a)">1. Ödeme</b> &nbsp;›&nbsp; 2. Fatura/firma bilgisi &nbsp;›&nbsp; 3. Başvuruyu tamamla</div><h2 style="font-size:1.5rem;margin-bottom:.3rem">' + esc(Veri.planAd(pk)) + ' için ödeme</h2><div style="background:rgba(224,58,44,.12);border:1px solid #e03a2c;border-radius:8px;padding:.6rem .8rem;margin:.5rem 0 .9rem"><b>Krediniz, ödeme onaylanınca hesabınıza eklenir.</b><div class="sol">Aşağıdaki hesaba havale/EFT yapın ya da kartla ödeyin. Bilgilerinizi doldurup ilgili düğmeye basın.</div></div>' + odeme + window.odemeSeridi(true) + '<h3 style="font-size:1.2rem;margin:1.1rem 0 .3rem">Fatura / firma bilgileri</h3><div class="sol" style="margin:0 0 .8rem">Faturanız bu bilgilere göre kesilir. Bilgileri sadece biz görürüz.</div>' +
       '<div style="display:flex;gap:1.2rem;margin-bottom:.8rem"><label style="display:flex;gap:.4rem;align-items:center;margin:0"><input type="radio" name="ftur" value="bireysel" style="width:auto"' + (tur === 'bireysel' ? ' checked' : '') + '> Bireysel</label><label style="display:flex;gap:.4rem;align-items:center;margin:0"><input type="radio" name="ftur" value="ticari" style="width:auto"' + (tur === 'ticari' ? ' checked' : '') + '> Şirket (ticari)</label></div>' +
       '<div id="fBir">' + f('f_ad', 'Ad Soyad', son.ad || o.ad) + f('f_tc', 'TC kimlik no', son.tc, 'inputmode="numeric" maxlength="11"') + '</div>' +
       '<div id="fTic">' + f('f_unvan', 'Ticari unvan', son.unvan) + f('f_vd', 'Vergi dairesi', son.vd) + f('f_vkn', 'Vergi numarası', son.vkn, 'inputmode="numeric" maxlength="10"') + '</div>' +
@@ -50,7 +49,7 @@
       if (fa.adres.length < 10) return toast('Fatura adresini tam yazın.');
       if (!$('#f_kvkk').checked) return toast('KVKK onayını işaretleyin.');
       btn.disabled = true;
-      try { var bs = await Veri.basvuruYap(pk, fa, yeniId); if (kart) { try { location.href = await Veri.odemeBaslat(bs.id); return; } catch (e2) { ov.remove(); await paketCiz(); return toast(e2.message || 'Kartla ödeme başlatılamadı; havale ile ödeyebilirsiniz.'); } } kutu.innerHTML = '<h2 style="font-size:1.5rem;margin-bottom:.4rem">Başvurunuz alındı ✓</h2><div class="sol" style="margin-bottom:.8rem">Kodunuz: <b>' + kod + '</b>. Havaleyi henüz yapmadıysanız yukarıdaki hesaba yapın. Ödemeyi gördüğümüzde paketiniz açılır.</div><a class="btn ana" target="_blank" rel="noopener" href="' + wa + '">Ödemeyi yaptım, WhatsApp’tan haber ver</a> <button class="btn" id="odemeKapat">Kapat</button>'; $('#odemeKapat').onclick = function () { ov.remove(); }; await paketCiz(); } catch (e) { toast(e.message); btn.disabled = false; }
+      try { var bs = await Veri.basvuruYap(pk, fa, yeniId); if (kart) { try { location.href = await Veri.odemeBaslat(bs.id); return; } catch (e2) { ov.remove(); await paketCiz(); return toast(e2.message || 'Kartla ödeme başlatılamadı; havale ile ödeyebilirsiniz.'); } } kutu.innerHTML = '<h2 style="font-size:1.5rem;margin-bottom:.4rem">Siparişiniz alındı ✓</h2><div class="sol" style="margin-bottom:.8rem">Kodunuz: <b>' + kod + '</b>. Havaleyi henüz yapmadıysanız yukarıdaki hesaba yapın. Ödemeyi gördüğümüzde kredin hesabına eklenir.</div><a class="btn ana" target="_blank" rel="noopener" href="' + wa + '">Ödemeyi yaptım, WhatsApp’tan haber ver</a> <button class="btn" id="odemeKapat">Kapat</button>'; $('#odemeKapat').onclick = function () { ov.remove(); }; await paketCiz(); } catch (e) { toast(e.message); btn.disabled = false; }
     }
     var gb = $('#fGonder'); if (gb) gb.onclick = function () { gonderIs(gb, false); };
     var kb2 = $('#fKart'); if (kb2) kb2.onclick = function () { gonderIs(kb2, true); };
@@ -59,27 +58,34 @@
   function odemeEkrani(b) {
     var e = document.createElement('div'); e.id = 'odemeEkr'; e.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:4vh 12px';
     var h = odemeKutusu(b).replace(/ibanMetin/g, 'ibanMetin2').replace(/ibanKopya/g, 'ibanKopya2');
-    e.innerHTML = '<div style="background:var(--y2,#1c2026);border:1px solid var(--cizgi,#333);border-radius:14px;max-width:640px;width:100%;padding:1.4rem 1.4rem 1.2rem"><div class="sol" style="margin-bottom:.6rem">1. Fatura bilgisi ✓ &nbsp;›&nbsp; <b style="color:var(--pirinc,#c9a24a)">2. Ödeme</b> &nbsp;›&nbsp; 3. Paketiniz açılır</div><h2 style="font-size:1.6rem;margin-bottom:.3rem">Şimdi ödemeyi yapın</h2><div class="sol" style="margin-bottom:.8rem">Aşağıdaki hesaba, açıklamaya kodunuzu yazarak havale/EFT yapın. Sonra “Ödemeyi yaptım” düğmesiyle bize haber verin. Ödemeyi gördüğümüzde paketiniz açılır.</div>' + h + '<div style="margin-top:1rem;text-align:right"><button class="btn" id="odemeKapat">Kapat</button></div></div>';
+    e.innerHTML = '<div style="background:var(--y2,#1c2026);border:1px solid var(--cizgi,#333);border-radius:14px;max-width:640px;width:100%;padding:1.4rem 1.4rem 1.2rem"><div class="sol" style="margin-bottom:.6rem">1. Fatura bilgisi ✓ &nbsp;›&nbsp; <b style="color:var(--pirinc,#c9a24a)">2. Ödeme</b> &nbsp;›&nbsp; 3. Krediniz yüklenir</div><h2 style="font-size:1.6rem;margin-bottom:.3rem">Şimdi ödemeyi yapın</h2><div class="sol" style="margin-bottom:.8rem">Aşağıdaki hesaba, açıklamaya kodunuzu yazarak havale/EFT yapın. Sonra “Ödemeyi yaptım” düğmesiyle bize haber verin. Ödemeyi gördüğümüzde kredin hesabına eklenir.</div>' + h + '<div style="margin-top:1rem;text-align:right"><button class="btn" id="odemeKapat">Kapat</button></div></div>';
     document.body.appendChild(e); kartBagla();
     $('#odemeKapat').onclick = function () { e.remove(); };
     var k2 = $('#ibanKopya2'); if (k2) k2.onclick = function () { try { navigator.clipboard.writeText($('#ibanMetin2').textContent.replace(/\s/g, '')); toast('IBAN kopyalandı'); } catch (x) { toast('Kopyalanamadı'); } };
   }
+  var SEPET = null;
+  function sepetCiz(B, bekleyen) {
+    var kap = $('#sepetKap'); if (kap) kap.remove();
+    if (!SEPET || bekleyen) return;
+    var x = PK.filter(function (z) { return z.k === SEPET; })[0]; if (!x) { SEPET = null; return; }
+    kap = document.createElement('div'); kap.id = 'sepetKap'; kap.className = 'sepetK';
+    kap.innerHTML = '<div class="sepetIc"><div class="sepetBil"><span class="sepetEt">Sepetin</span><b>' + esc(x.ad) + ' · ' + x.kredi + ' kredi</b></div><div class="sepetTop">' + tl(x.fiyat) + '</div><button class="btn ana" id="spOde">Ödemeye geç</button><button class="btn" id="spKal" aria-label="Sepeti boşalt">Kaldır</button></div>';
+    document.body.appendChild(kap);
+    $('#spOde').onclick = function () { faturaFormu(SEPET, B); };
+    $('#spKal').onclick = function () { SEPET = null; paketCiz(); };
+  }
   async function paketCiz(goster) {
     var B = await Veri.basvurularim().catch(function () { return []; }), bekleyen = B.filter(function (x) { return x.durum === 'beklemede'; })[0];
-    var mevcut = Veri.isPro(o.plan) ? o.plan : 'ucretsiz';
-    $('#paketler').innerHTML = PK.map(function (x) {
-      var btn = x.k === 'ucretsiz' ? '' : (x.k === mevcut ? '<button class="btn" disabled>Mevcut paketiniz</button>' : (Veri.planFiyat(x.k, AY) <= Veri.planFiyat(mevcut, AY) && mevcut !== 'ucretsiz' ? '' : '<button class="btn ana" data-pk="' + x.k + '"' + (bekleyen ? ' disabled' : '') + '>' + (Veri.isPro(o.plan) ? 'Bu pakete geç' : 'Paketi al') + '</button>'));
-      return '<div class="pk' + (x.k === mevcut ? ' mevcut' : '') + '"><h3>' + esc(x.ad) + '</h3><div class="fy">' + x.fy + '</div><ul>' + x.md.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' + (x.k === 'ucretsiz' && mevcut === 'ucretsiz' ? '<button class="btn" disabled>Mevcut paketiniz</button>' : btn) + '</div>';
+    $('#paketler').innerHTML = PK.filter(function (x) { return x.k !== 'ucretsiz'; }).map(function (x) {
+      var sec = SEPET === x.k;
+      return '<div class="pk krPk' + (x.rozet ? ' krOn' : '') + (sec ? ' mevcut' : '') + '">' + (x.rozet ? '<span class="krRz">' + esc(x.rozet) + '</span>' : '') + '<h3>' + esc(x.ad) + '</h3><div class="fy">' + x.fy + '</div><div class="krKr"><b>' + x.kredi + '</b> kredi</div><ul>' + x.md.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul><button class="btn ana" data-sp="' + x.k + '"' + (bekleyen ? ' disabled' : '') + '>' + (sec ? 'Sepette ✓' : 'Sepete ekle') + '</button></div>';
     }).join('');
-    $('#pkMesaj').innerHTML = bekleyen ? '<div class="sol" style="margin:.4rem 0">Ödeme bekleyen başvurunuz var: ödeme bilgileri aşağıda.</div>' + odemeKutusu(bekleyen) : '';
+    $('#pkMesaj').innerHTML = bekleyen ? '<div class="sol" style="margin:.4rem 0">Ödeme bekleyen siparişiniz var: ödeme bilgileri aşağıda.</div>' + odemeKutusu(bekleyen) : '';
     kartBagla();
     var kb = $('#ibanKopya'); if (kb) kb.onclick = function () { try { navigator.clipboard.writeText($('#ibanMetin').textContent.replace(/\s/g, '')); toast('IBAN kopyalandı'); } catch (e) { toast('Kopyalanamadı'); } };
-    $('#basvurular').innerHTML = B.length ? '<table><tr><th>Başvuru tarihi</th><th>Kod</th><th>Paket</th><th>Tutar</th><th>Durum</th></tr>' + B.map(function (x) { return '<tr><td>' + new Date(x.created_at).toLocaleString('tr-TR') + '</td><td>' + Veri.basvuruKod(x) + '</td><td>' + esc(Veri.planAd(x.paket)) + '</td><td>' + tl(x.fiyat_tl) + '</td><td><span class="etiket' + (x.durum === 'onaylandi' ? ' p' : '') + '">' + DB[x.durum] + '</span></td></tr>'; }).join('') + '</table>' : '';
-    $$('[data-pk]').forEach(function (b) {
-      b.onclick = async function () {
-        faturaFormu(b.dataset.pk, B);
-      };
-    });
+    $('#basvurular').innerHTML = B.length ? '<h3 style="font-size:1.15rem;margin:1rem 0 .4rem">Siparişlerim</h3><div style="overflow-x:auto"><table><tr><th>Sipariş tarihi</th><th>Kod</th><th>Paket</th><th>Tutar</th><th>Durum</th></tr>' + B.map(function (x) { return '<tr><td>' + new Date(x.created_at).toLocaleString('tr-TR') + '</td><td>' + Veri.basvuruKod(x) + '</td><td>' + esc(Veri.planAd(x.paket)) + '</td><td>' + tl(x.fiyat_tl) + '</td><td><span class="etiket' + (x.durum === 'onaylandi' ? ' p' : '') + '">' + (DB[x.durum] || '') + '</span></td></tr>'; }).join('') + '</table></div>' : '';
+    $$('[data-sp]').forEach(function (b) { b.onclick = function () { SEPET = b.dataset.sp; paketCiz(); setTimeout(function () { var k = $('#sepetKap'); if (k) k.classList.add('ac'); }, 20); }; });
+    sepetCiz(B, bekleyen);
   }
   paketCiz();
   var l = await Veri.indirmeler(o.id);
@@ -96,5 +102,5 @@
     });
     $('#liste').innerHTML = h2;
   }
-  var od = new URLSearchParams(location.search).get('odeme'); if (od) { toast(od === 'ok' ? 'Ödemeniz alındı, teşekkürler. Paketiniz açıldı.' : 'Ödeme tamamlanamadı. Tekrar deneyebilir ya da havale ile ödeyebilirsiniz.'); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  var od = new URLSearchParams(location.search).get('odeme'); if (od) { toast(od === 'ok' ? 'Ödemeniz alındı, teşekkürler. Krediniz hesabınıza eklendi.' : 'Ödeme tamamlanamadı. Tekrar deneyebilir ya da havale ile ödeyebilirsiniz.'); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
 })();

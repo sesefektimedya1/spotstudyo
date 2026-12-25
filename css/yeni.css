@@ -258,3 +258,7 @@ body.capAna .ust .kota,body.capAna:not(.capKat) .ust .kota{color:#22324f!importa
 @media(max-width:700px){.prjSira{margin-top:18px!important}}
 .pj.dolu{background:linear-gradient(160deg,#e3eafc,#cfdcf7);flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#7f8fbd}
 .pj.dolu svg{width:30px;height:30px}.pj.dolu span{padding:0;background:none;color:#6c7ca8;font-size:11px;width:auto}
+
+/* V234: proje şeridi kaydırılınca ilk kutu ekran kenarına yapışmasın */
+.prjSira{scroll-padding-left:16px;scroll-padding-right:16px}
+@media(min-width:701px){.prjSira{scroll-padding-left:20px;scroll-padding-right:20px}}

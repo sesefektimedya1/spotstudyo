@@ -49,7 +49,7 @@
 <div class="ust"><button class="ib" id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button class="ses" id="sesBtn"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12M9 18a3 3 0 11-6 0 3 3 0 016 0zM19 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span id="sesAd">Ses ekle</span></button><button class="ib" id="cevir" aria-label="Kamerayı çevir"><svg viewBox="0 0 24 24"><path d="M20 8a8 8 0 00-14-2M4 4v4h4M4 16a8 8 0 0014 2M20 20v-4h-4"/></svg></button></div>
 <div class="sag"><button class="ib" id="tpBtn" aria-label="Teleprompter"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H4zM8 19h8M12 15v4M8 9h8M8 12h5"/></svg></button><button class="ib" id="zmBtn" aria-label="Zamanlayıcı"><svg viewBox="0 0 24 24"><path d="M12 8v5l3 2M10 3h4M12 21a8 8 0 100-16 8 8 0 000 16z"/></svg><span id="zmEt">Kapalı</span></button></div>
 <div id="sayac">0:00</div><div id="tp"><div id="tpMetin"></div></div><div id="msg"></div>
-<div class="alt"><div class="sure"><button data-s="180">3 dk.</button><button data-s="60">60 sn.</button><button data-s="15" class="on">15 sn.</button></div>
+<div class="alt"><div class="sure"><button data-s="0">Süresiz</button><button data-s="180">3 dk.</button><button data-s="60">60 sn.</button><button data-s="15" class="on">15 sn.</button></div>
 <div class="cek"><span class="bos"></span><button id="kayit" aria-label="Çekimi başlat"><i></i></button><label class="alb"><i></i>Albüm<input type="file" id="dosya" accept="video/*" hidden></label></div>
 <div style="height:14px"></div></div>
 <div class="panel" id="tpP"><div class="pk"><h3>Teleprompter</h3><p>Metni yapıştır. Çekim başlayınca ekranda yavaşça kayar.</p><textarea id="tpYaz" placeholder="Okuyacağın metin…"></textarea><div class="bt"><button class="g" id="tpKapat">Kapat</button><button id="tpTamam">Kullan</button></div></div></div>
@@ -98,13 +98,13 @@ function basla(){
  bip(1000,.13); setTimeout(basla2,260);
 }
 function basla2(){
- parca=[]; var tip=['video/webm;codecs=vp9,opus','video/webm','video/mp4'].filter(function(t){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t);})[0]||'';
- var vb=(window.__cozunurluk||0)>=2000?28000000:((window.__cozunurluk||0)>=1500?16000000:9000000);
+ parca=[]; var tip=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t);})[0]||'';
+ var vb=(window.__cozunurluk||0)>=2000?28000000:((window.__cozunurluk||0)>=1500?16000000:9000000); if(sure===0||sure>180) vb=Math.min(vb,12000000);
  kr=new MediaRecorder(window.__kirp?kirpBasla():akim,tip?{mimeType:tip,videoBitsPerSecond:vb,audioBitsPerSecond:192000}:{videoBitsPerSecond:vb,audioBitsPerSecond:192000});
  kr.ondataavailable=function(e){if(e.data&&e.data.size)parca.push(e.data);};
  kr.onstop=function(){kirpBitir();var b=new Blob(parca,{type:kr.mimeType||'video/webm'});izle(b);};
- kr.start(); kay=true; sy=0; sayac(); $('sayac').style.display='block'; $('kayit').classList.add('on');
- tm=setInterval(function(){sy++;sayac();if(sy>=sure)dur();},1000);
+ kr.start(2000); kay=true; sy=0; sayac(); $('sayac').style.display='block'; $('kayit').classList.add('on');
+ tm=setInterval(function(){sy++;sayac();if(sure>0&&sy>=sure)dur();},1000);
  if(tpAcik) tpBasla();
 }
 function dur(){ if(!kay)return; kay=false; clearInterval(tm); $('sayac').style.display='none'; $('kayit').classList.remove('on'); try{kr.stop();}catch(e){} tpDur(); setTimeout(function(){ bip(640,.16); },120); }
@@ -112,7 +112,12 @@ $('kayit').onclick=function(){
  if(kay){dur();return;}
  if(zm){var n=zm;msg(n);var t=setInterval(function(){n--;if(n<=0){clearInterval(t);msg('');basla();}else msg(n);},1000);}else basla();
 };
-function izle(b){ window.__kayit=b; var u=URL.createObjectURL(b); $('izV').src=u; $('indir').href=u; $('indir').download='spot-studyo-video.'+(b.type.indexOf('mp4')>-1?'mp4':'webm'); $('iz').classList.add('a'); }
+function izle(b){ window.__kayit=b; var u=URL.createObjectURL(b); $('izV').src=u; $('indir').href='#'; $('indir').removeAttribute('download'); $('iz').classList.add('a'); }
+$('indir').onclick=async function(e){ e.preventDefault(); var b=window.__kayit; if(!b){ msg('Önce bir video çek.'); return; }
+ var uz=(b.type||'').indexOf('mp4')>-1?'mp4':'webm', ad='spot-studyo-video.'+uz;
+ try{ var f=new File([b],ad,{type:b.type||('video/'+uz)}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:'Spot Stüdyo videosu'}); return; } }catch(x){ if(x&&x.name==='AbortError') return; }
+ try{ var u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download=ad; a.style.display='none'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); URL.revokeObjectURL(u); },120000); msg('Video indiriliyor. Telefonda İndirilenler klasörüne düşer.'); setTimeout(function(){ msg(''); },3500); }catch(y){ msg('Kaydedilemedi, tekrar dene.'); }
+};
 $('tekrar').onclick=function(){ $('iz').classList.remove('a'); $('izV').pause(); };
 $('dosya').onchange=function(){ var f=this.files[0]; if(f) izle(f); };
 /* teleprompter */
@@ -128,4 +133,4 @@ $('sesSec').onclick=function(){$('sesDosya').click();};
 $('sesDosya').onchange=function(){var f=this.files[0];if(f){$('sesAd').textContent=f.name.length>14?f.name.slice(0,12)+'…':f.name;}$('sesP').classList.remove('a');};
 ac();
 })();
-</script><script src="js/dil.js?v=232"></script><script src="js/devir.js"></script><script>(function(){var lk=document.getElementById('logoK');if(lk)lk.onclick=function(){var a=sessionStorage.getItem('spot_devir_logo')==='1';try{if(a)sessionStorage.removeItem('spot_devir_logo');else sessionStorage.setItem('spot_devir_logo','1');}catch(e){}lk.textContent='Logo: '+(a?'Kapalı':'Açık');};var o=document.getElementById('oto');if(!o)return;o.onclick=function(){var b=window.__kayit;if(!b)return;o.textContent='Hazırlanıyor…';var f=new File([b],'kamera.'+(b.type.indexOf('mp4')>-1?'mp4':'webm'),{type:b.type});Devir.koy([f]).then(function(){location.href='video#otomatik'},function(){location.href='video#otomatik'})}})();</script></body></html>
+</script><script src="js/dil.js?v=234"></script><script src="js/devir.js"></script><script>(function(){var lk=document.getElementById('logoK');if(lk)lk.onclick=function(){var a=sessionStorage.getItem('spot_devir_logo')==='1';try{if(a)sessionStorage.removeItem('spot_devir_logo');else sessionStorage.setItem('spot_devir_logo','1');}catch(e){}lk.textContent='Logo: '+(a?'Kapalı':'Açık');};var o=document.getElementById('oto');if(!o)return;o.onclick=function(){var b=window.__kayit;if(!b)return;o.textContent='Hazırlanıyor…';var f=new File([b],'kamera.'+(b.type.indexOf('mp4')>-1?'mp4':'webm'),{type:b.type});Devir.koy([f]).then(function(){location.href='video#otomatik'},function(){location.href='video#otomatik'})}})();</script></body></html>

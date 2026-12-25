@@ -210,6 +210,239 @@ L.push({id:'beyaz',kat:'emlak',ad:'Beyaz Bilgi Kartı',
    o.push(I('telefon',1170,830,50,{rl:'ac',d:.8})); o.push(TL('tel',F.tel,1230,830,560,46,{rl:'ba',d:.8}));
   } return o; }});
 
+/* ---------- EMLAK (devam): özgün düzenler ---------- */
+var PE={
+ lac:['Lacivert ve altın',{ba:'#10214A',ac:'#D8B36A',tx:'#F6F0E2'}], zum:['Zümrüt',{ba:'#0F3B33',ac:'#E2C27A',tx:'#F3F1E7'}], bor:['Bordo',{ba:'#4B1020',ac:'#E9C9A0',tx:'#FBF3EA'}],
+ sia:['Siyah ve altın',{ba:'#14151A',ac:'#D4A650',tx:'#F5F1E8'}], tur:['Turkuaz',{ba:'#0B2F3A',ac:'#5CCBD0',tx:'#FFFFFF'}], mer:['Mercan',{ba:'#2B0B0F',ac:'#FF6A55',tx:'#FFFFFF'}],
+ sar:['Sarı',{ba:'#F2C230',ac:'#1B1B1B',tx:'#1B1B1B'}], mav:['Mavi',{ba:'#1B3A8C',ac:'#FFFFFF',tx:'#FFFFFF'}]
+};
+function P3(a,b,c){ return [PE[a],PE[b],PE[c]]; }
+
+/* E1 — Yeni İlan: alt bölümde başlık, bilgi hapı, fiyat */
+L.push({id:'yeniilan',kat:'emlak',ad:'Yeni İlan',pal:P3('lac','zum','sia'),
+ alan:[['etiket','Etiket','YENİ İLAN'],['baslik','Başlık','Şehrin Kalbinde'],['alt','Alt yazı','Işıklı, ferah ve yatırıma uygun daire'],['c0','Bilgi 1','4+1 Oda'],['c1','Bilgi 2','Geniş Balkon'],['c2','Bilgi 3','185 m²'],['fiyat','Fiyat','9.750.000 ₺'],['tel','Telefon','0 212 000 00 00'],['firma','Firma adı','Firma Adı Emlak']],
+ build:function(F,D){ var h=H(D),T=h.T,TL=h.TL,R=h.R,I=h.I,G=h.G,o=[],ik=['yatak','balkon','bina'];
+  if(D){ o.push(G('v',.28,0,.5)); o.push(G('v',.5,1,.92));
+   o.push(R(215,235,310,80,{rl:'ac',r:40,anim:'pop'})); o.push(T('etiket',F.etiket,215,235,290,34,{rl:'ba',d:.1}));
+   o.push(TL('baslik',F.baslik,80,1180,920,118,{rl:'wh',fam:'Playfair Display',d:.2})); o.push(TL('alt',F.alt,80,1295,920,34,{rl:'tx',weight:500,op:.9,d:.3}));
+   o.push(R(540,1430,920,108,{rl:'wh',op:.16,r:54,anim:'belir',d:.5}));
+   [215,540,865].forEach(function(cx,j){ o.push(I(ik[j],cx-105,1430,42,{rl:'ac',d:.6+j*.1})); o.push(T('c'+j,F['c'+j],cx+28,1430,230,27,{rl:'wh',weight:600,d:.6+j*.1})); });
+   o.push(TL('fiyat',F.fiyat,80,1580,920,96,{rl:'ac',d:.9})); o.push(TL('tel',F.tel,80,1690,920,48,{rl:'wh',d:1})); o.push(TL('firma',F.firma,80,1752,920,30,{rl:'tx',weight:600,op:.85,d:1}));
+  } else { o.push(G('h',.62,0,.86));
+   o.push(R(250,150,310,76,{rl:'ac',r:38,anim:'pop'})); o.push(T('etiket',F.etiket,250,150,290,32,{rl:'ba',d:.1}));
+   o.push(TL('baslik',F.baslik,100,430,1000,120,{rl:'wh',fam:'Playfair Display',d:.2})); o.push(TL('alt',F.alt,100,545,1000,34,{rl:'tx',weight:500,op:.9,d:.3}));
+   o.push(R(460,690,720,92,{rl:'wh',op:.16,r:46,anim:'belir',d:.5}));
+   [190,460,730].forEach(function(cx,j){ o.push(I(ik[j],cx-98,690,38,{rl:'ac',d:.6+j*.1})); o.push(T('c'+j,F['c'+j],cx+28,690,190,25,{rl:'wh',weight:600,d:.6+j*.1})); });
+   o.push(TL('fiyat',F.fiyat,100,845,1000,92,{rl:'ac',d:.9})); o.push(TL('tel',F.tel,100,950,700,46,{rl:'wh',d:1})); o.push(TL('firma',F.firma,100,1010,700,28,{rl:'tx',weight:600,op:.85,d:1}));
+  } return o; }});
+
+/* E2 — Piyasa Notu: dev rakam */
+L.push({id:'rakam',kat:'emlak',ad:'Piyasa Notu (Dev Rakam)',pal:P3('sia','lac','tur'),
+ alan:[['ust','Üst yazı','Bu Ay Konut Fiyatları'],['sayi','Rakam','%12,4'],['alt','Alt yazı','geçen aya göre değişim'],['not','Not','Detaylı piyasa analizi için bize ulaşın.'],['tel','Telefon','0 212 000 00 00'],['firma','Firma adı','Firma Adı Emlak']],
+ build:function(F,D){ var h=H(D),T=h.T,R=h.R,I=h.I,G=h.G,o=[];
+  if(D){ o.push(R(540,960,1080,1920,{rl:'ba',op:.74})); o.push(G('v',.3,0,.5));
+   o.push(I('bina',540,420,96,{rl:'ac'})); o.push(T('ust',F.ust,540,560,940,52,{rl:'tx',weight:600,d:.1}));
+   o.push(T('sayi',F.sayi,540,830,1000,330,{rl:'ac',fam:'Bebas Neue',weight:400,d:.25})); o.push(R(540,1020,560,4,{rl:'wh',anim:'belir',d:.5}));
+   o.push(T('alt',F.alt,540,1100,900,40,{rl:'wh',weight:500,d:.6}));
+   o.push(T('not',F.not,540,1400,860,34,{rl:'tx',weight:500,op:.9,d:.9})); o.push(T('tel',F.tel,540,1560,900,66,{rl:'wh',d:1})); o.push(T('firma',F.firma,540,1640,900,32,{rl:'ac',weight:600,d:1.1}));
+  } else { o.push(R(960,540,1920,1080,{rl:'ba',op:.74})); o.push(G('v',.3,0,.5));
+   o.push(I('bina',960,175,70,{rl:'ac'})); o.push(T('ust',F.ust,960,270,1400,46,{rl:'tx',weight:600,d:.1}));
+   o.push(T('sayi',F.sayi,960,500,1400,300,{rl:'ac',fam:'Bebas Neue',weight:400,d:.25})); o.push(R(960,660,520,4,{rl:'wh',anim:'belir',d:.5}));
+   o.push(T('alt',F.alt,960,725,1200,38,{rl:'wh',weight:500,d:.6}));
+   o.push(T('not',F.not,960,850,1300,30,{rl:'tx',weight:500,op:.9,d:.9})); o.push(T('tel',F.tel,960,925,900,56,{rl:'wh',d:1})); o.push(T('firma',F.firma,960,990,900,28,{rl:'ac',weight:600,d:1.1}));
+  } return o; }});
+
+/* E3 — Danışman Tanıtımı */
+L.push({id:'danisman',kat:'emlak',ad:'Danışman Tanıtımı',pal:P3('mav','zum','bor'),
+ alan:[['ust','Üst yazı','Gayrimenkul Danışmanınız'],['ad','Ad soyad','Ad Soyad'],['unvan','Ünvan','Lisanslı Gayrimenkul Danışmanı'],['soz','Söz','Hayalinizdeki evi birlikte bulalım.'],['btn','Düğme yazısı','Ücretsiz görüşme için arayın'],['tel','Telefon','0 212 000 00 00'],['firma','Firma adı','Firma Adı Emlak']],
+ build:function(F,D){ var h=H(D),T=h.T,TL=h.TL,R=h.R,I=h.I,G=h.G,o=[];
+  if(D){ o.push(G('v',.45,1,.9));
+   o.push(R(540,1530,940,580,{rl:'ba',op:.93,r:40,anim:'kay'})); o.push(R(90,1500,14,380,{rl:'ac',anim:'belir',d:.3}));
+   o.push(TL('ust',F.ust,140,1330,820,30,{rl:'ac',weight:600,d:.2})); o.push(TL('ad',F.ad,140,1410,820,78,{rl:'tx',d:.3})); o.push(TL('unvan',F.unvan,140,1485,820,28,{rl:'tx',weight:500,op:.85,d:.4}));
+   o.push(TL('soz',F.soz,140,1575,820,38,{rl:'wh',fam:'Playfair Display',it:true,d:.6}));
+   o.push(R(540,1648,820,80,{rl:'ac',r:40,anim:'pop',d:.9})); o.push(T('btn',F.btn,540,1648,780,28,{rl:'ba',d:1})); o.push(T('tel',F.tel,540,1740,820,44,{rl:'tx',d:1.1}));
+   o.push(TL('firma',F.firma,80,160,920,38,{rl:'wh',weight:600}));
+  } else { o.push(G('h',.62,0,.8));
+   o.push(TL('firma',F.firma,100,100,900,34,{rl:'wh',weight:600}));
+   o.push(R(100,560,10,330,{rl:'ac',anim:'belir',d:.3})); o.push(TL('ust',F.ust,140,420,900,30,{rl:'ac',weight:600,d:.2})); o.push(TL('ad',F.ad,140,505,950,90,{rl:'wh',d:.3})); o.push(TL('unvan',F.unvan,140,585,950,30,{rl:'tx',weight:500,op:.85,d:.4}));
+   o.push(TL('soz',F.soz,140,680,950,42,{rl:'wh',fam:'Playfair Display',it:true,d:.6}));
+   o.push(R(420,810,660,76,{rl:'ac',r:38,anim:'pop',d:.9})); o.push(T('btn',F.btn,420,810,620,26,{rl:'ba',d:1})); o.push(TL('tel',F.tel,780,810,320,34,{rl:'tx',d:1}));
+  } return o; }});
+
+/* E4 — Açık Ev Günü */
+L.push({id:'acikev',kat:'emlak',ad:'Açık Ev Günü',pal:P3('zum','mer','lac'),
+ alan:[['ust','Üst yazı','Kapılarımız Açık'],['gun','Gün','CUMARTESİ'],['tarih','Tarih','14 Şubat'],['saat','Saat','14.00 – 18.00'],['adres','Adres','Örnek Mah. Örnek Sok. No: 12'],['not','Not','Randevusuz gelebilirsiniz.'],['tel','Telefon','0 212 000 00 00']],
+ build:function(F,D){ var h=H(D),T=h.T,TL=h.TL,R=h.R,C=h.C,I=h.I,G=h.G,o=[];
+  if(D){ o.push(G('v',.4,0,.6)); o.push(G('v',.55,1,.85));
+   o.push(I('anahtar',540,230,86,{rl:'ac'})); o.push(T('ust',F.ust,540,350,940,76,{rl:'wh',fam:'Playfair Display',d:.1}));
+   o.push(C(540,880,520,{rl:'ac',anim:'pop',d:.2})); o.push(C(540,880,490,{rl:'ba',op:.95,anim:'belir',d:.3}));
+   o.push(T('gun',F.gun,540,745,440,40,{rl:'ac',weight:600,d:.4})); o.push(T('tarih',F.tarih,540,860,440,84,{rl:'tx',d:.45})); o.push(T('saat',F.saat,540,985,440,38,{rl:'wh',weight:600,d:.5}));
+   o.push(I('konum',140,1330,52,{rl:'ac',d:.7})); o.push(TL('adres',F.adres,205,1330,800,36,{rl:'wh',weight:600,d:.7}));
+   o.push(T('not',F.not,540,1450,900,32,{rl:'tx',weight:500,op:.9,d:.9})); o.push(R(540,1600,780,100,{rl:'ac',r:50,anim:'pop',d:1})); o.push(T('tel',F.tel,540,1600,740,48,{rl:'ba',d:1.1}));
+  } else { o.push(G('h',.6,0,.8));
+   o.push(I('anahtar',130,210,64,{rl:'ac'})); o.push(TL('ust',F.ust,190,210,760,70,{rl:'wh',fam:'Playfair Display',d:.1}));
+   o.push(C(1480,540,640,{rl:'ac',anim:'pop',d:.2})); o.push(C(1480,540,606,{rl:'ba',op:.95,anim:'belir',d:.3}));
+   o.push(T('gun',F.gun,1480,375,540,44,{rl:'ac',weight:600,d:.4})); o.push(T('tarih',F.tarih,1480,510,540,100,{rl:'tx',d:.45})); o.push(T('saat',F.saat,1480,640,540,42,{rl:'wh',weight:600,d:.5}));
+   o.push(I('konum',150,590,46,{rl:'ac',d:.7})); o.push(TL('adres',F.adres,200,590,860,32,{rl:'wh',weight:600,d:.7}));
+   o.push(TL('not',F.not,100,690,900,28,{rl:'tx',weight:500,op:.9,d:.9})); o.push(R(410,830,640,88,{rl:'ac',r:44,anim:'pop',d:1})); o.push(T('tel',F.tel,410,830,600,42,{rl:'ba',d:1.1}));
+  } return o; }});
+
+/* E5 — Satıldı / Kiralandı */
+L.push({id:'satildi',kat:'emlak',ad:'Satıldı – Teşekkürler',pal:P3('sia','zum','lac'),
+ alan:[['baslik','Başlık','SATILDI'],['alt','Alt yazı','Hayırlı olsun!'],['not','Not','Güveniniz için teşekkür ederiz. Sıradaki ev sizin olabilir.'],['tel','Telefon','0 212 000 00 00'],['firma','Firma adı','Firma Adı Emlak']],
+ build:function(F,D){ var h=H(D),T=h.T,R=h.R,I=h.I,G=h.G,o=[];
+  if(D){ o.push(R(540,960,1080,1920,{rl:'ba',op:.55})); o.push(G('v',.3,1,.6));
+   o.push(R(540,760,820,260,{rl:'ac',r:20,anim:'pop',d:.1})); o.push(R(540,760,790,230,{rl:'ba',st:true,lw:4,r:14,op:.8,anim:'belir',d:.2})); o.push(T('baslik',F.baslik,540,760,760,170,{rl:'ba',fam:'Bebas Neue',weight:400,d:.25}));
+   o.push(I('anahtar',540,1010,80,{rl:'ac',d:.5})); o.push(T('alt',F.alt,540,1130,900,84,{rl:'wh',fam:'Playfair Display',it:true,d:.6}));
+   o.push(T('not',F.not,540,1300,820,34,{rl:'tx',weight:500,op:.92,d:.8})); o.push(T('tel',F.tel,540,1540,900,60,{rl:'ac',d:1})); o.push(T('firma',F.firma,540,1610,900,30,{rl:'tx',weight:600,op:.9,d:1.1}));
+  } else { o.push(R(960,540,1920,1080,{rl:'ba',op:.55})); o.push(G('v',.3,1,.6));
+   o.push(R(960,330,860,210,{rl:'ac',r:20,anim:'pop',d:.1})); o.push(R(960,330,830,182,{rl:'ba',st:true,lw:4,r:14,op:.8,anim:'belir',d:.2})); o.push(T('baslik',F.baslik,960,330,800,140,{rl:'ba',fam:'Bebas Neue',weight:400,d:.25}));
+   o.push(I('anahtar',960,540,60,{rl:'ac',d:.5})); o.push(T('alt',F.alt,960,630,1100,76,{rl:'wh',fam:'Playfair Display',it:true,d:.6}));
+   o.push(T('not',F.not,960,745,1300,30,{rl:'tx',weight:500,op:.92,d:.8})); o.push(T('tel',F.tel,960,880,900,54,{rl:'ac',d:1})); o.push(T('firma',F.firma,960,945,900,28,{rl:'tx',weight:600,op:.9,d:1.1}));
+  } return o; }});
+
+/* E6 — Yatırımlık Arsa */
+L.push({id:'arsa',kat:'emlak',ad:'Yatırımlık Arsa',pal:P3('zum','sia','lac'),
+ alan:[['etiket','Etiket','SATILIK ARSA'],['baslik','Başlık','İmarlı Yatırım\nFırsatı'],['c0','Bilgi 1','1.250 m²'],['c1','Bilgi 2','Tek Tapu'],['c2','Bilgi 3','Yola Cephe'],['c3','Bilgi 4','Konut İmarlı'],['fiyat','Fiyat','3.400.000 ₺'],['yer','Konum','Örnek İlçe / Örnek Şehir'],['tel','Telefon','0 212 000 00 00']],
+ build:function(F,D){ var h=H(D),T=h.T,TL=h.TL,R=h.R,I=h.I,G=h.G,o=[],ik=['bina','kalkan','araba','ev'];
+  if(D){ o.push(G('v',.35,0,.55)); o.push(G('v',.5,1,.9));
+   o.push(R(230,250,380,80,{rl:'ac',r:40,anim:'pop'})); o.push(T('etiket',F.etiket,230,250,350,32,{rl:'ba',d:.1}));
+   o.push(TL('baslik',F.baslik,80,540,920,112,{rl:'wh',fam:'Playfair Display',d:.2}));
+   [0,1,2,3].forEach(function(j){ var x=80+(j%2)*460, y=1200+Math.floor(j/2)*112; o.push(R(x+210,y,420,90,{rl:'wh',op:.15,r:45,anim:'belir',d:.5+j*.1})); o.push(I(ik[j],x+50,y,40,{rl:'ac',d:.6+j*.1})); o.push(TL('c'+j,F['c'+j],x+95,y,310,27,{rl:'wh',weight:600,d:.6+j*.1})); });
+   o.push(TL('fiyat',F.fiyat,80,1500,920,104,{rl:'ac',d:.9})); o.push(I('konum',108,1625,46,{rl:'ac',d:1})); o.push(TL('yer',F.yer,150,1625,850,36,{rl:'wh',weight:600,d:1}));
+   o.push(TL('tel',F.tel,80,1730,920,60,{rl:'tx',d:1.1}));
+  } else { o.push(G('h',.62,0,.84));
+   o.push(R(260,150,380,76,{rl:'ac',r:38,anim:'pop'})); o.push(T('etiket',F.etiket,260,150,350,30,{rl:'ba',d:.1}));
+   o.push(TL('baslik',F.baslik,100,350,1100,96,{rl:'wh',fam:'Playfair Display',d:.2}));
+   [0,1,2,3].forEach(function(j){ var x=100+(j%2)*400, y=545+Math.floor(j/2)*98; o.push(R(x+190,y,370,80,{rl:'wh',op:.15,r:40,anim:'belir',d:.5+j*.1})); o.push(I(ik[j],x+45,y,36,{rl:'ac',d:.6+j*.1})); o.push(TL('c'+j,F['c'+j],x+85,y,270,24,{rl:'wh',weight:600,d:.6+j*.1})); });
+   o.push(TL('fiyat',F.fiyat,100,800,1050,92,{rl:'ac',d:.9})); o.push(I('konum',125,905,42,{rl:'ac',d:1})); o.push(TL('yer',F.yer,170,905,800,32,{rl:'wh',weight:600,d:1}));
+   o.push(TL('tel',F.tel,100,985,800,50,{rl:'tx',d:1.1}));
+  } return o; }});
+
+/* E7 — Konum Avantajları */
+L.push({id:'konum',kat:'emlak',ad:'Konum Avantajları',pal:P3('lac','tur','zum'),
+ alan:[['ust','Üst yazı','Her Şey Yakın'],['baslik','Başlık','Ayrıcalıklı Konum'],['m0','Satır 1','Metro  ·  5 dk'],['m1','Satır 2','Hastane  ·  8 dk'],['m2','Satır 3','Alışveriş Merkezi  ·  10 dk'],['m3','Satır 4','Okul  ·  3 dk'],['tel','Telefon','0 212 000 00 00'],['yer','Konum','Örnek Şehir']],
+ build:function(F,D){ var h=H(D),T=h.T,TL=h.TL,R=h.R,I=h.I,G=h.G,o=[],ik=['tren','bina','araba','ev'];
+  if(D){ o.push(G('v',.4,0,.6)); o.push(G('v',.6,1,.55));
+   o.push(TL('ust',F.ust,80,250,920,44,{rl:'ac',weight:600})); o.push(TL('baslik',F.baslik,80,345,920,96,{rl:'wh',fam:'Playfair Display',d:.15}));
+   o.push(R(540,1250,920,560,{rl:'ba',op:.92,r:36,anim:'kay',d:.3}));
+   [1080,1200,1320,1440].forEach(function(y,j){ o.push(I(ik[j],170,y,54,{rl:'ac',d:.5+j*.12})); o.push(TL('m'+j,F['m'+j],245,y,720,34,{rl:'tx',weight:600,d:.5+j*.12})); if(j<3) o.push(R(540,y+60,780,2,{rl:'wh',op:.22,anim:'belir',d:.6+j*.12})); });
+   o.push(I('telefon',130,1650,50,{rl:'ac',d:1})); o.push(TL('tel',F.tel,190,1650,500,46,{rl:'wh',d:1})); o.push(I('konum',700,1650,44,{rl:'ac',d:1.1})); o.push(TL('yer',F.yer,750,1650,300,30,{rl:'tx',weight:600,d:1.1}));
+  } else { o.push(G('h',.62,0,.84));
+   o.push(TL('ust',F.ust,100,200,900,40,{rl:'ac',weight:600})); o.push(TL('baslik',F.baslik,100,290,1000,92,{rl:'wh',fam:'Playfair Display',d:.15}));
+   o.push(R(500,660,820,420,{rl:'ba',op:.92,r:32,anim:'kay',d:.3}));
+   [525,610,695,780].forEach(function(y,j){ o.push(I(ik[j],165,y,46,{rl:'ac',d:.5+j*.12})); o.push(TL('m'+j,F['m'+j],225,y,640,29,{rl:'tx',weight:600,d:.5+j*.12})); });
+   o.push(I('telefon',130,935,44,{rl:'ac',d:1})); o.push(TL('tel',F.tel,185,935,480,42,{rl:'wh',d:1})); o.push(I('konum',650,935,40,{rl:'ac',d:1.1})); o.push(TL('yer',F.yer,700,935,380,28,{rl:'tx',weight:600,d:1.1}));
+  } return o; }});
+
+/* E8 — Taksit Fırsatı: köşe rozeti + fiyat bandı */
+L.push({id:'taksit',kat:'emlak',ad:'Taksit Fırsatı',pal:P3('bor','lac','sia'),
+ alan:[['rozet','Rozet','SINIRLI SÜRE'],['ust','Üst yazı','Düşük Peşinatla'],['baslik','Başlık','Ev Sahibi Olun'],['p','Peşinat','%10 Peşinat'],['t','Taksit','36 Ay Taksit İmkânı'],['fiyat','Fiyat','2.750.000 ₺’den başlayan fiyatlar'],['tel','Telefon','0 212 000 00 00'],['firma','Firma adı','Firma Adı Emlak']],
+ build:function(F,D){ var h=H(D),T=h.T,TL=h.TL,R=h.R,C=h.C,I=h.I,G=h.G,o=[];
+  if(D){ o.push(G('v',.36,0,.62)); o.push(G('v',.5,1,.9));
+   o.push(C(870,300,230,{rl:'ac',anim:'pop',d:.15})); o.push(I('yildiz',870,240,44,{rl:'ba',d:.3})); o.push(T('rozet',F.rozet,870,318,200,24,{rl:'ba',weight:700,d:.3}));
+   o.push(TL('ust',F.ust,80,380,700,48,{rl:'tx',weight:600})); o.push(TL('baslik',F.baslik,80,490,720,104,{rl:'wh',fam:'Playfair Display',d:.2}));
+   o.push(R(300,1300,440,150,{rl:'ac',r:28,anim:'pop',d:.5})); o.push(T('p',F.p,300,1300,400,50,{rl:'ba',d:.6}));
+   o.push(R(760,1300,440,150,{rl:'wh',op:.16,r:28,anim:'pop',d:.65})); o.push(T('t',F.t,760,1300,400,40,{rl:'wh',d:.7}));
+   o.push(T('fiyat',F.fiyat,540,1470,920,36,{rl:'tx',weight:500,op:.95,d:.9})); o.push(T('tel',F.tel,540,1610,900,72,{rl:'ac',d:1})); o.push(T('firma',F.firma,540,1700,900,32,{rl:'tx',weight:600,op:.9,d:1.1}));
+  } else { o.push(G('h',.6,0,.84));
+   o.push(C(1000,170,200,{rl:'ac',anim:'pop',d:.15})); o.push(I('yildiz',1000,118,38,{rl:'ba',d:.3})); o.push(T('rozet',F.rozet,1000,188,180,22,{rl:'ba',weight:700,d:.3}));
+   o.push(TL('ust',F.ust,100,290,900,44,{rl:'tx',weight:600})); o.push(TL('baslik',F.baslik,100,395,1100,104,{rl:'wh',fam:'Playfair Display',d:.2}));
+   o.push(R(320,600,440,130,{rl:'ac',r:26,anim:'pop',d:.5})); o.push(T('p',F.p,320,600,400,46,{rl:'ba',d:.6}));
+   o.push(R(790,600,440,130,{rl:'wh',op:.16,r:26,anim:'pop',d:.65})); o.push(T('t',F.t,790,600,400,36,{rl:'wh',d:.7}));
+   o.push(TL('fiyat',F.fiyat,100,725,1100,30,{rl:'tx',weight:500,op:.95,d:.9})); o.push(TL('tel',F.tel,100,850,800,64,{rl:'ac',d:1})); o.push(TL('firma',F.firma,100,925,800,30,{rl:'tx',weight:600,op:.9,d:1.1}));
+  } return o; }});
+
+/* E9 — Ücretsiz Değerleme */
+L.push({id:'degerleme',kat:'emlak',ad:'Ücretsiz Ev Değerleme',pal:P3('mav','sia','zum'),
+ alan:[['ust','Üst yazı','Evinizi Satmayı mı Düşünüyorsunuz?'],['baslik','Başlık','Evinizin Değerini Öğrenin'],['m0','Madde 1','Ücretsiz değerleme'],['m1','Madde 2','Bölgeye özel fiyat analizi'],['m2','Madde 3','Hızlı ve güvenli satış'],['btn','Düğme','Hemen Randevu Alın'],['tel','Telefon','0 212 000 00 00'],['firma','Firma adı','Firma Adı Emlak']],
+ build:function(F,D){ var h=H(D),T=h.T,TL=h.TL,R=h.R,I=h.I,G=h.G,o=[];
+  if(D){ o.push(R(540,960,1080,1920,{rl:'ba',op:.7})); o.push(G('v',.3,1,.5));
+   o.push(I('ev',540,300,100,{rl:'ac'})); o.push(T('ust',F.ust,540,430,900,38,{rl:'tx',weight:600,d:.1})); o.push(T('baslik',F.baslik,540,640,900,100,{rl:'wh',fam:'Playfair Display',d:.2}));
+   [910,1030,1150].forEach(function(y,j){ o.push(R(540,y,880,92,{rl:'wh',op:.14,r:46,anim:'belir',d:.5+j*.13})); o.push(I('tamam',170,y,42,{rl:'ac',d:.6+j*.13})); o.push(TL('m'+j,F['m'+j],225,y,740,32,{rl:'wh',weight:600,d:.6+j*.13})); });
+   o.push(R(540,1360,780,104,{rl:'ac',r:52,anim:'pop',d:1})); o.push(T('btn',F.btn,540,1360,740,40,{rl:'ba',d:1.05})); o.push(T('tel',F.tel,540,1500,900,70,{rl:'wh',d:1.15})); o.push(T('firma',F.firma,540,1585,900,32,{rl:'tx',weight:600,op:.9,d:1.2}));
+  } else { o.push(R(960,540,1920,1080,{rl:'ba',op:.7})); o.push(G('v',.3,1,.5));
+   o.push(I('ev',960,130,70,{rl:'ac'})); o.push(T('ust',F.ust,960,225,1300,34,{rl:'tx',weight:600,d:.1}));
+   o.push(T('baslik',F.baslik,960,340,1500,88,{rl:'wh',fam:'Playfair Display',d:.2}));
+   [510,610,710].forEach(function(y,j){ o.push(R(960,y,980,76,{rl:'wh',op:.14,r:38,anim:'belir',d:.5+j*.13})); o.push(I('tamam',540,y,36,{rl:'ac',d:.6+j*.13})); o.push(TL('m'+j,F['m'+j],590,y,720,28,{rl:'wh',weight:600,d:.6+j*.13})); });
+   o.push(R(960,850,620,92,{rl:'ac',r:46,anim:'pop',d:1})); o.push(T('btn',F.btn,960,850,580,36,{rl:'ba',d:1.05})); o.push(T('tel',F.tel,960,950,900,52,{rl:'wh',d:1.15})); o.push(T('firma',F.firma,960,1012,900,28,{rl:'tx',weight:600,op:.9,d:1.2}));
+  } return o; }});
+
+/* E10 — Anahtar Teslim / Hayırlı Olsun */
+L.push({id:'anahtar',kat:'emlak',ad:'Anahtar Teslim',pal:P3('bor','sia','zum'),
+ alan:[['ust','Üst yazı','Yeni Evinize'],['baslik','Başlık','Hayırlı Olsun'],['musteri','Müşteri adı','Ayşe ve Mehmet Yılmaz'],['not','Not','Güvenle teslim ettik, mutlulukla yaşayın.'],['tel','Telefon','0 212 000 00 00'],['firma','Firma adı','Firma Adı Emlak']],
+ build:function(F,D){ var h=H(D),T=h.T,TL=h.TL,R=h.R,C=h.C,I=h.I,G=h.G,o=[];
+  if(D){ o.push(G('v',.35,0,.5)); o.push(G('v',.5,1,.88));
+   o.push(C(540,430,240,{rl:'ac',anim:'pop',d:.1})); o.push(I('anahtar',540,430,120,{rl:'ba',d:.25}));
+   o.push(T('ust',F.ust,540,1220,900,52,{rl:'tx',weight:600,d:.3})); o.push(T('baslik',F.baslik,540,1330,950,128,{rl:'wh',fam:'Playfair Display',it:true,d:.4}));
+   o.push(R(540,1430,460,4,{rl:'ac',anim:'belir',d:.7})); o.push(T('musteri',F.musteri,540,1500,900,48,{rl:'ac',d:.8})); o.push(T('not',F.not,540,1580,860,32,{rl:'tx',weight:500,op:.9,d:.9}));
+   o.push(T('tel',F.tel,540,1710,900,56,{rl:'wh',d:1.1})); o.push(T('firma',F.firma,540,1775,900,28,{rl:'tx',weight:600,op:.85,d:1.15}));
+  } else { o.push(G('h',.62,0,.84));
+   o.push(C(260,380,220,{rl:'ac',anim:'pop',d:.1})); o.push(I('anahtar',260,380,110,{rl:'ba',d:.25}));
+   o.push(TL('ust',F.ust,100,630,900,46,{rl:'tx',weight:600,d:.3})); o.push(TL('baslik',F.baslik,100,745,1100,118,{rl:'wh',fam:'Playfair Display',it:true,d:.4}));
+   o.push(R(335,830,470,4,{rl:'ac',anim:'belir',d:.7})); o.push(TL('musteri',F.musteri,100,890,1100,44,{rl:'ac',d:.8})); o.push(TL('not',F.not,100,950,1100,28,{rl:'tx',weight:500,op:.9,d:.9}));
+   o.push(TL('tel',F.tel,100,1012,700,40,{rl:'wh',d:1.1})); o.push(TL('firma',F.firma,700,1012,600,26,{rl:'tx',weight:600,op:.85,d:1.15}));
+  } return o; }});
+
+/* E11 — Proje Fiyat Listesi */
+L.push({id:'fiyatlist',kat:'emlak',ad:'Proje Fiyat Listesi',pal:P3('zum','lac','sia'),
+ alan:[['baslik','Başlık','Proje Fiyatları'],['alt','Alt yazı','Teslim: 2027 Aralık'],['t0','Tip 1','1+1'],['a0','Alan 1','65 m²'],['f0','Fiyat 1','1.850.000 ₺'],['t1','Tip 2','2+1'],['a1','Alan 2','95 m²'],['f1','Fiyat 2','2.750.000 ₺'],['t2','Tip 3','3+1'],['a2','Alan 3','135 m²'],['f2','Fiyat 3','3.900.000 ₺'],['tel','Telefon','0 212 000 00 00']],
+ build:function(F,D){ var h=H(D),T=h.T,TL=h.TL,R=h.R,I=h.I,G=h.G,o=[];
+  if(D){ o.push(G('v',.45,0,.62)); o.push(G('v',.6,1,.7));
+   o.push(I('bina',540,230,70,{rl:'ac'})); o.push(T('baslik',F.baslik,540,350,940,92,{rl:'wh',fam:'Playfair Display',d:.1})); o.push(T('alt',F.alt,540,445,900,34,{rl:'ac',weight:600,d:.2}));
+   [660,870,1080].forEach(function(y,j){ o.push(R(540,y,920,170,{rl:'ba',op:.92,r:30,anim:'kay',d:.3+j*.15})); o.push(TL('t'+j,F['t'+j],120,y-30,260,84,{rl:'ac',d:.4+j*.15})); o.push(TL('a'+j,F['a'+j],120,y+45,260,30,{rl:'tx',weight:500,op:.85,d:.4+j*.15})); o.push(T('f'+j,F['f'+j],690,y,540,48,{rl:'tx',d:.5+j*.15})); });
+   o.push(I('telefon',280,1320,54,{rl:'ac',d:1})); o.push(TL('tel',F.tel,345,1320,600,56,{rl:'wh',d:1}));
+  } else { o.push(G('h',.6,0,.84));
+   o.push(TL('baslik',F.baslik,100,260,1100,100,{rl:'wh',fam:'Playfair Display',d:.1})); o.push(TL('alt',F.alt,100,360,1100,34,{rl:'ac',weight:600,d:.2}));
+   [520,650,780].forEach(function(y,j){ o.push(R(560,y,980,112,{rl:'ba',op:.92,r:26,anim:'kay',d:.3+j*.15})); o.push(TL('t'+j,F['t'+j],110,y,200,64,{rl:'ac',d:.4+j*.15})); o.push(TL('a'+j,F['a'+j],330,y,200,30,{rl:'tx',weight:500,op:.85,d:.4+j*.15})); o.push(T('f'+j,F['f'+j],800,y,480,40,{rl:'tx',d:.5+j*.15})); });
+   o.push(I('telefon',140,925,46,{rl:'ac',d:1})); o.push(TL('tel',F.tel,195,925,600,48,{rl:'wh',d:1}));
+  } return o; }});
+
+/* E12 — Rakamlarla Proje: üç büyük sayı */
+L.push({id:'rakamlar',kat:'emlak',ad:'Rakamlarla Proje',pal:P3('lac','sia','tur'),
+ alan:[['baslik','Başlık','Rakamlarla Projemiz'],['n0','Sayı 1','240'],['l0','Etiket 1','Konut'],['n1','Sayı 2','12.000'],['l1','Etiket 2','m² Yeşil Alan'],['n2','Sayı 3','24 Ay'],['l2','Etiket 3','Teslim Süresi'],['tel','Telefon','0 212 000 00 00'],['firma','Firma adı','Firma Adı']],
+ build:function(F,D){ var h=H(D),T=h.T,R=h.R,G=h.G,o=[];
+  if(D){ o.push(R(540,960,1080,1920,{rl:'ba',op:.72})); o.push(G('v',.3,0,.4));
+   o.push(T('baslik',F.baslik,540,320,940,88,{rl:'wh',fam:'Playfair Display',d:.1})); o.push(R(540,395,300,4,{rl:'ac',anim:'belir',d:.3}));
+   [640,930,1220].forEach(function(y,j){ o.push(T('n'+j,F['n'+j],540,y,940,190,{rl:'ac',fam:'Bebas Neue',weight:400,d:.4+j*.2})); o.push(T('l'+j,F['l'+j],540,y+120,900,40,{rl:'tx',weight:600,d:.5+j*.2})); });
+   o.push(T('tel',F.tel,540,1620,900,64,{rl:'wh',d:1.2})); o.push(T('firma',F.firma,540,1700,900,32,{rl:'ac',weight:600,d:1.3}));
+  } else { o.push(R(960,540,1920,1080,{rl:'ba',op:.72})); o.push(G('v',.3,0,.4));
+   o.push(T('baslik',F.baslik,960,150,1400,84,{rl:'wh',fam:'Playfair Display',d:.1})); o.push(R(960,222,300,4,{rl:'ac',anim:'belir',d:.3}));
+   [380,960,1540].forEach(function(cx,j){ o.push(T('n'+j,F['n'+j],cx,480,520,200,{rl:'ac',fam:'Bebas Neue',weight:400,d:.4+j*.2})); o.push(T('l'+j,F['l'+j],cx,610,520,38,{rl:'tx',weight:600,d:.5+j*.2})); });
+   o.push(T('tel',F.tel,960,850,900,56,{rl:'wh',d:1.2})); o.push(T('firma',F.firma,960,925,900,30,{rl:'ac',weight:600,d:1.3}));
+  } return o; }});
+
+/* E13 — Alt Bant: tur videolarının altına ilan künyesi */
+L.push({id:'altbant',kat:'emlak',ad:'İlan Alt Bandı (Tur Videosu)',pal:P3('lac','sia','zum'),
+ alan:[['baslik','İlan başlığı','3+1 Bahçe Katı Daire'],['yer','Konum','Örnek Mah. / Örnek İlçe'],['m0','Bilgi 1','120 m²'],['m1','Bilgi 2','3+1'],['m2','Bilgi 3','Kat: 1'],['fiyat','Fiyat','4.200.000 ₺'],['tel','Telefon','0 212 000 00 00']],
+ build:function(F,D){ var h=H(D),T=h.T,TL=h.TL,R=h.R,I=h.I,G=h.G,o=[];
+  if(D){ o.push(G('v',.78,1,.35)); o.push(R(540,1640,980,330,{rl:'ba',op:.93,r:34,anim:'kay'})); o.push(R(120,1640,12,250,{rl:'ac',anim:'belir',d:.3}));
+   o.push(TL('baslik',F.baslik,160,1535,860,48,{rl:'tx',d:.3})); o.push(I('konum',185,1595,34,{rl:'ac',d:.4})); o.push(TL('yer',F.yer,225,1595,790,28,{rl:'tx',weight:500,op:.85,d:.4}));
+   [250,475,700].forEach(function(cx,j){ o.push(R(cx+10,1680,200,60,{rl:'wh',op:.16,r:30,anim:'belir',d:.5+j*.1})); o.push(T('m'+j,F['m'+j],cx+10,1680,190,24,{rl:'wh',weight:600,d:.5+j*.1})); });
+   o.push(TL('fiyat',F.fiyat,160,1765,560,52,{rl:'ac',d:.9})); o.push(I('telefon',770,1765,36,{rl:'ac',d:1})); o.push(TL('tel',F.tel,815,1765,260,26,{rl:'wh',d:1}));
+  } else { o.push(G('v',.74,1,.35)); o.push(R(960,930,1760,200,{rl:'ba',op:.93,r:30,anim:'kay'})); o.push(R(130,930,12,150,{rl:'ac',anim:'belir',d:.3}));
+   o.push(TL('baslik',F.baslik,170,885,820,44,{rl:'tx',d:.3})); o.push(I('konum',190,945,32,{rl:'ac',d:.4})); o.push(TL('yer',F.yer,230,945,760,26,{rl:'tx',weight:500,op:.85,d:.4}));
+   [1060,1260,1460].forEach(function(cx,j){ o.push(R(cx,915,170,56,{rl:'wh',op:.16,r:28,anim:'belir',d:.5+j*.1})); o.push(T('m'+j,F['m'+j],cx,915,160,23,{rl:'wh',weight:600,d:.5+j*.1})); });
+   o.push(TL('fiyat',F.fiyat,1050,985,420,40,{rl:'ac',d:.9})); o.push(I('telefon',1530,985,32,{rl:'ac',d:1})); o.push(TL('tel',F.tel,1570,985,300,24,{rl:'wh',d:1}));
+  } return o; }});
+
+/* E14 — Sanal Tur Başlığı */
+L.push({id:'tur',kat:'emlak',ad:'Daire Turu Girişi',pal:P3('sia','zum','mer'),
+ alan:[['ust','Üst yazı','Birlikte Gezelim'],['baslik','Başlık','Daire Turu'],['alt','Alt yazı','4+1 Dubleks · Örnek Mahalle'],['btn','Alt not','Sonuna kadar izleyin, fiyatı öğrenin'],['firma','Firma adı','Firma Adı Emlak']],
+ build:function(F,D){ var h=H(D),T=h.T,TL=h.TL,R=h.R,C=h.C,I=h.I,G=h.G,o=[];
+  if(D){ o.push(G('v',.4,0,.5)); o.push(G('v',.5,1,.8));
+   o.push(T('firma',F.firma,540,200,900,38,{rl:'wh',weight:600})); o.push(T('ust',F.ust,540,700,900,52,{rl:'ac',weight:600,d:.1}));
+   o.push(T('baslik',F.baslik,540,830,980,140,{rl:'wh',fam:'Playfair Display',d:.2})); o.push(R(540,925,400,4,{rl:'ac',anim:'belir',d:.5}));
+   o.push(T('alt',F.alt,540,1000,900,38,{rl:'tx',weight:500,d:.6}));
+   o.push(C(540,1230,170,{rl:'ac',anim:'pop',d:.8})); o.push(I('ok',548,1230,76,{rl:'ba',d:.95,sw:2.4}));
+   o.push(T('btn',F.btn,540,1420,860,32,{rl:'tx',weight:500,op:.9,d:1.1}));
+  } else { o.push(G('h',.5,0,.78));
+   o.push(TL('firma',F.firma,100,110,900,34,{rl:'wh',weight:600})); o.push(TL('ust',F.ust,100,380,900,46,{rl:'ac',weight:600,d:.1}));
+   o.push(TL('baslik',F.baslik,100,500,1100,130,{rl:'wh',fam:'Playfair Display',d:.2})); o.push(R(320,590,440,4,{rl:'ac',anim:'belir',d:.5}));
+   o.push(TL('alt',F.alt,100,655,1100,36,{rl:'tx',weight:500,d:.6}));
+   o.push(C(200,810,130,{rl:'ac',anim:'pop',d:.8})); o.push(I('ok',207,810,58,{rl:'ba',d:.95,sw:2.4})); o.push(TL('btn',F.btn,300,810,900,30,{rl:'tx',weight:500,op:.9,d:1.1}));
+  } return o; }});
+
 /* ---------- GELİNLİK ---------- */
 /* 9 — Yeni Koleksiyon */
 L.push({id:'gelin1',kat:'gelinlik',ad:'Yeni Koleksiyon',

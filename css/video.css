@@ -630,3 +630,19 @@ label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
 .fkIyC button,.fkIyC button.on{background:none!important;color:#fff!important;border:0!important;box-shadow:none!important}
 .fkIyC button.on i{color:#02262B}
 .fkIyC button.on span{color:#19D3C5}
+
+/* V234: Otomatik kurgu sonucu — oynat düğmesi her zaman ekranın tam ortasında, düğmeler videonun dışına taşmaz */
+@media(max-width:860px){
+ .fkKolay .fkKum{flex-wrap:wrap!important;row-gap:2px;padding-left:8px!important;padding-right:8px!important;box-sizing:border-box}
+ .fkKolay .fkKum .fkZ{order:0;flex:0 0 100%;text-align:center;font-size:12px}
+ .fkKolay .fkKum .fkOrt{order:1;flex:0 0 100%;justify-content:center;gap:4px}
+ .fkKolay .fkOrt #fkTmB{order:1}.fkKolay .fkOrt #fkG5{order:2}.fkKolay .fkOrt #fkUn{order:3}.fkKolay .fkOrt #fkPlay{order:4}.fkKolay .fkOrt #fkI5{order:5}.fkKolay .fkOrt #fkRe{order:6}
+ .fkKolay .fkOrt::after{content:'';order:7;flex:0 0 40px;width:40px}
+ .fkKolay .fkOrt>*{flex:0 0 auto}
+}
+.dzRw button.on{background:#19D3C5;border-color:#19D3C5;color:#06231f}
+.dzAr{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.dzAr .dzRw button{height:40px;font-size:13px;padding:0 6px}
+.dzMi{flex-wrap:wrap;right:76px}
+.dzMi button{height:40px;font-size:13px;padding:0 10px}
+.dzMi button.on{background:#19D3C5;color:#06231f}

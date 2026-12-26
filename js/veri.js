@@ -6,12 +6,12 @@
   var sb = canli ? window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
   var VARSAYILAN_AYAR = { baslangic_fiyat: '1200', baslangic_limit: '15', standart_fiyat: '2500', standart_limit: '45', sinirsiz_fiyat: '4500', sinirsiz_limit: '0', paket_baslangic_ad: 'Başlangıç', paket_standart_ad: 'Standart', paket_sinirsiz_ad: 'Premium', pay_yuzde: '80', ucretsiz_indirme_limiti: '5', pro_aylik_limit: '25', pro_yillik_limit: '0', pro_aylik_fiyat: '240', pro_yillik_fiyat: '2400', yz_mesaj_limiti: '100', whatsapp: '905331509890', paket_ucretsiz_ad: 'Ücretsiz', paket_aylik_ad: 'Pro Aylık', paket_yillik_ad: 'Pro Yıllık', paket_ucretsiz_md: '', paket_aylik_md: '', paket_yillik_md: '', banka_adi: '', hesap_sahibi: '', iban: '', odeme_notu: '', hizmet_ucreti: '0', kart_odeme: '0', jingle_oto: '0', sirket_adres: '', sirket_vd: '', sirket_vkn: '', kdv_notu: 'Fiyatlara KDV dahildir.', marka: C.marka || 'Spot Stüdyo' };
   /* ---------- KREDİ SİSTEMİ ---------- */
-  var KREDI_VARSAYILAN = { ucretsiz_haftalik_kredi: '50', ucretsiz_yenileme_gun: '14', maliyet_ses: '20', maliyet_video720: '20', maliyet_video1080: '30', maliyet_efekt: '2',
+  var KREDI_VARSAYILAN = { ucretsiz_haftalik_kredi: '50', ucretsiz_yenileme_gun: '14', maliyet_ses: '20', maliyet_video720: '20', maliyet_video1080: '30', maliyet_efekt: '2', maliyet_metin: '5',
     kredi_p1_ad: 'Başlangıç', kredi_p1_fiyat: '240', kredi_p1_kredi: '240', kredi_p1_rozet: '',
     kredi_p2_ad: 'Popüler', kredi_p2_fiyat: '720', kredi_p2_kredi: '1000', kredi_p2_rozet: 'En çok tercih edilen',
     kredi_p3_ad: 'Pro', kredi_p3_fiyat: '2400', kredi_p3_kredi: '4000', kredi_p3_rozet: '' };
   Object.assign(VARSAYILAN_AYAR, KREDI_VARSAYILAN);
-  function krediMaliyet(a) { return { ses: +a.maliyet_ses || 20, video720: +a.maliyet_video720 || 20, video1080: +a.maliyet_video1080 || 30, efekt: +a.maliyet_efekt || 2 }; }
+  function krediMaliyet(a) { return { ses: +a.maliyet_ses || 20, video720: +a.maliyet_video720 || 20, video1080: +a.maliyet_video1080 || 30, efekt: +a.maliyet_efekt || 2, metin: +a.maliyet_metin || 5 }; }
   /* Hediye kredi her N günde bir yenilenir (N panelden ayarlanır, varsayılan 14). Vitrinde "ayda" olarak gösterilir. */
   function yenilemeGun(a) { var n = Math.round(+a.ucretsiz_yenileme_gun || 14); return n < 1 ? 1 : n; }
   function aylikHediye(a) { return Math.round((+a.ucretsiz_haftalik_kredi || 0) * 28 / yenilemeGun(a)); }
@@ -21,16 +21,16 @@
     var m = krediMaliyet(a), L = [];
     for (var n = 1; n <= 3; n++) {
       var f = +a['kredi_p' + n + '_fiyat'] || 0, kr = +a['kredi_p' + n + '_kredi'] || 0; if (!f || !kr) continue;
-      var video = Math.floor(kr / m.video1080), ses = Math.floor(kr / m.ses), tlVid = m.video1080 * f / kr;
-      L.push({ k: 'kredi' + n, ad: a['kredi_p' + n + '_ad'] || ('Paket ' + n), fy: tlYaz(f), fiyat: f, kredi: kr, rozet: a['kredi_p' + n + '_rozet'] || '', video: video, ses: ses, tlVideo: tlVid,
-        md: ['≈ ' + video + ' tane 1080p video', '≈ ' + ses + ' ses / spot indirme', '1080p video ≈ ' + tlYaz(tlVid), 'Kredin bitmedikçe hakkın silinmez'] });
+      var video = Math.floor(kr / m.video1080), ses = Math.floor(kr / m.ses), metin = Math.floor(kr / (m.metin || 5)), tlVid = m.video1080 * f / kr;
+      L.push({ k: 'kredi' + n, ad: a['kredi_p' + n + '_ad'] || ('Paket ' + n), fy: tlYaz(f), fiyat: f, kredi: kr, rozet: a['kredi_p' + n + '_rozet'] || '', video: video, ses: ses, metin: metin, tlVideo: tlVid,
+        md: ['≈ ' + video + ' tane 1080p video', '≈ ' + ses + ' ses / spot indirme', '≈ ' + metin + ' yapay zeka metin yazdırma', '1080p video ≈ ' + tlYaz(tlVid), 'Kredin bitmedikçe hakkın silinmez'] });
     }
     return L;
   }
   /* Kredi harcama kuralı (sunucudaki SQL ile aynı): 720p video ve ses/spot hediye krediden de düşer, 720p videoda yazı çıkmaz.
      1080p: satın alınan kredi yetiyorsa o düşer ve yazı çıkmaz; yetmiyorsa kredi düşmeden, sınırsız, köşede "Spot Stüdyo" yazısıyla iner. */
   function krediHesap(bak, ucr, tur, m, admin) {
-    var c = m[tur === 'video720' ? 'video720' : tur === 'video1080' ? 'video1080' : tur === 'efekt' ? 'efekt' : 'ses'];
+    var c = m[tur === 'video720' ? 'video720' : tur === 'video1080' ? 'video1080' : tur === 'efekt' ? 'efekt' : tur === 'metin' ? 'metin' : 'ses'] || (tur === 'metin' ? 5 : 0);
     if (admin) return { ok: true, maliyet: 0, f: 0, p: 0, filigran: false };
     if (tur === 'video1080') {
       if (bak >= c) return { ok: true, maliyet: c, f: 0, p: c, filigran: false };
@@ -53,7 +53,7 @@
   function planListesi(a) {
     function md(m, v) { var L = (m || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); return L.length ? L : v; }
     var h = +a.ucretsiz_haftalik_kredi || 0;
-    var L = [{ k: 'ucretsiz', ad: a.paket_ucretsiz_ad || 'Ücretsiz', fy: '0 TL', fiyat: 0, kredi: 0, md: md(a.paket_ucretsiz_md, ['Ayda ' + aylikHediye(a) + ' kredi hediye', '720p video ve ses / spot indirme', '1080p video sınırsız, köşede küçük “Spot Stüdyo” yazısıyla', 'Ses ve video programlarının hepsi']) }];
+    var L = [{ k: 'ucretsiz', ad: a.paket_ucretsiz_ad || 'Ücretsiz', fy: '0 TL', fiyat: 0, kredi: 0, md: md(a.paket_ucretsiz_md, ['Ayda ' + aylikHediye(a) + ' kredi hediye', '720p video ve ses / spot indirme', 'Yapay zeka ile spot metni yazdırma', '1080p video sınırsız, köşede küçük “Spot Stüdyo” yazısıyla', 'Ses ve video programlarının hepsi']) }];
     return L.concat(krediPaketleri(a));
   }
   function tarihYaz(d) { var z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }

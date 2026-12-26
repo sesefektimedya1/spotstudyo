@@ -63,7 +63,7 @@
   (function () {
     /* Yeni sürüm kontrolü: sunucudaki surum.json bu sayfanın sürümünden yeniyse "Yenile" şeridi çıkar */
     (function () {
-      var SURUM = 237, gosterildi = false, ilkKontrol = true; window.SPOT_SURUM = SURUM;
+      var SURUM = 242, gosterildi = false, ilkKontrol = true; window.SPOT_SURUM = SURUM;
       try { var ym = sessionStorage.getItem('spotYenilendi'); if (ym) { sessionStorage.removeItem('spotYenilendi'); setTimeout(function () { var t = document.createElement('div'); t.textContent = 'Güncellendi · Sürüm ' + SURUM; t.style.cssText = 'position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:#12a594;color:#fff;font:600 14px/1.2 system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35)'; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3500); }, 600); } } catch (e) {}
       async function yenile() {
         try { if (window.caches) { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } } catch (e) {}
@@ -143,13 +143,13 @@
     $$('[data-dil]', kab).forEach(function (b) { b.onclick = function () { if (b.dataset.dil !== window.DIL) dilSec(b.dataset.dil); }; });
     if (aktif !== 'studyo' && document.body.classList.contains('acikSayfa') && !$('.altMenu')) {
       var ik = {
-        ev: '<path d="M8 8.5L20 18M8 15.5L20 6M6 4.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM6 14.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/>', sb: '<path d="M5 4h14v16H5zM9 4v16M5 9h4M5 15h4"/>',
+        ev: '<path d="M4 20l1-4L16.500 4.500a2 2 0 013 3L8 19zM14 7l3 3"/>', sb: '<path d="M5 4h14v16H5zM9 4v16M5 9h4M5 15h4"/>',
         mik: '<path d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM6 11a6 6 0 0012 0M12 17v4"/>', kut: '<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
         kul: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'
       };
       var tb = function (k, u, ad, i, on) { return '<a href="' + u + '"' + (on ? ' class="on"' : '') + '><svg viewBox="0 0 24 24">' + ik[i] + '</svg>' + ad + '</a>'; };
       var nv = document.createElement('nav'); nv.className = 'altMenu'; nv.setAttribute('aria-label', 'Ana menü');
-      nv.innerHTML = tb('ev', './', 'Düzenle', 'ev', aktif === '') + tb('sb', 'sablon', 'Şablonlar', 'sb', false) + tb('mik', 'studyo#oto', 'Ses ve Spot', 'mik', false) + tb('kut', 'kutuphane', 'Ses efektleri', 'kut', aktif === 'kutuphane') + (oturum ? tb('kul', 'panel', 'Ben', 'kul', aktif === 'panel') : tb('kul', './#giris', 'Ben', 'kul', false));
+      nv.innerHTML = tb('ev', 'tasarla', 'Şablon tasarla', 'ev', aktif === 'tasarla') + tb('sb', 'sablon', 'Şablonlar', 'sb', false) + tb('mik', 'studyo#oto', 'Ses ve Spot', 'mik', false) + tb('kut', 'kutuphane', 'Ses efektleri', 'kut', aktif === 'kutuphane') + (oturum ? tb('kul', 'panel', 'Ben', 'kul', aktif === 'panel') : tb('kul', './#giris', 'Ben', 'kul', false));
       document.body.appendChild(nv);
     }
     if (aktif !== 'studyo' && !$('#altBilgi')) {
@@ -182,7 +182,7 @@
   };
   /* Ödeme şeridi: iyzico ile Öde + Mastercard, Visa, American Express, Troy (iyzico'nun resmî logo bandı). Koyu zeminde okunsun diye beyaz kutu içinde. */
   window.odemeSeridi = function (kucuk) {
-    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=237" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
+    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=242" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
   };
 
   /* Kartların üstündeki küçük resim: ses için dalga, video için kare dizisi */

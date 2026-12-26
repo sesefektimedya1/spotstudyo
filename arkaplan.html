@@ -1,0 +1,69 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Arka planı kaldır — Spot Stüdyo</title><meta name="theme-color" content="#14171f"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/fontlar.css?v=242">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#14171f;color:#e8ebf2;font:15px Inter,system-ui,sans-serif}
+.ub{display:flex;align-items:center;gap:6px;height:52px;padding:0 10px;background:#1b1f2a;border-bottom:1px solid #2a3040;padding-top:env(safe-area-inset-top,0)}
+.ub a{color:#e8ebf2;text-decoration:none;font-size:22px;width:40px;text-align:center}.ub b{font-size:16px}
+main{max-width:560px;margin:0 auto;padding:16px}
+p{color:#aeb7c9;line-height:1.45;margin:0 0 14px}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;background:#5B8CFF;color:#fff;font:700 16px Inter,system-ui,sans-serif;padding:15px;margin-bottom:10px;text-decoration:none;cursor:pointer}
+.bt.g{background:#2a3350}.bt[disabled]{opacity:.4}
+.sah{border-radius:12px;overflow:hidden;background:#fff;background-image:linear-gradient(45deg,#d9dce3 25%,transparent 25%,transparent 75%,#d9dce3 75%),linear-gradient(45deg,#d9dce3 25%,transparent 25%,transparent 75%,#d9dce3 75%);background-size:20px 20px;background-position:0 0,10px 10px;margin-bottom:12px;min-height:80px}
+.sah img{display:block;width:100%;max-height:60vh;object-fit:contain}
+#dur{min-height:22px;color:#cdd3e0;margin-bottom:10px;font-size:14px}
+.cb{height:8px;border-radius:6px;background:#2a3040;overflow:hidden;margin-bottom:10px;display:none}.cb i{display:block;height:100%;width:0;background:#5B8CFF;transition:width .3s}
+.zr{display:flex;gap:6px;margin-bottom:12px;align-items:center;font-size:13px;color:#8892a6}
+.zr button{border:1px solid #2b3244;background:none;border-radius:8px;padding:5px 11px;color:#aeb7c9;font:inherit}.zr button.on{background:#2a3350;color:#fff;border-color:#5B8CFF}
+</style></head><body>
+<div class="ub"><a href="./" aria-label="Geri">‹</a><b>Arka planı kaldır</b></div>
+<main>
+<p>Bir fotoğraf seç. Ana nesne (kişi, ürün, araba) kalır, arkası şeffaf olur. Fotoğrafın telefonundan çıkmaz, cihazında işlenir.</p>
+<button class="bt" id="sec">Fotoğraf seç</button>
+<input type="file" id="dosya" accept="image/*" style="display:none">
+<div class="cb" id="cb"><i id="cbi"></i></div>
+<div id="dur"></div>
+<div class="sah" id="sah" style="display:none"><img id="onz" alt="Sonuç"></div>
+<div class="zr" id="zr" style="display:none">Zemin <button data-z="ekose" class="on">Şeffaf</button><button data-z="#ffffff">Beyaz</button><button data-z="#111111">Siyah</button><button data-z="#5B8CFF">Mavi</button></div>
+<button class="bt" id="indir" style="display:none">PNG indir</button>
+<button class="bt g" id="tas" style="display:none">Tasarım aracında kullan</button>
+</main>
+<script src="js/ozel.js?v=242"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},VER='1.5.5',MOD=null,SON=null,ADI='nesne';
+function dur(t){$('#dur').textContent=t}
+function yukle(){
+  if(MOD) return MOD;
+  MOD=import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@'+VER+'/+esm').catch(function(e){MOD=null;throw e});
+  return MOD;
+}
+$('#sec').onclick=function(){$('#dosya').click()};
+$('#dosya').onchange=function(){
+  var f=this.files&&this.files[0]; this.value=''; if(!f) return;
+  ADI=(f.name||'nesne').replace(/\.[^.]+$/,'')||'nesne';
+  ['#sah','#zr','#indir','#tas'].forEach(function(s){$(s).style.display='none'});
+  $('#sec').disabled=true; $('#cb').style.display='block'; $('#cbi').style.width='4%';
+  dur('Hazırlanıyor… İlk kullanımda model iner, biraz bekle.');
+  yukle().then(function(m){
+    var fn=m.removeBackground||m.default;
+    return fn(f,{publicPath:'https://staticimgly.com/@imgly/background-removal-data/'+VER+'/dist/',output:{format:'image/png'},
+      progress:function(k,a,t){ if(t) $('#cbi').style.width=Math.max(4,Math.round(a/t*100))+'%'; if(/fetch/.test(k)) dur('Model indiriliyor… (sadece ilk seferde)'); else dur('Arka plan kaldırılıyor…'); }});
+  }).then(function(bl){
+    SON=bl; var u=URL.createObjectURL(bl); $('#onz').src=u;
+    ['#sah','#zr','#indir','#tas'].forEach(function(s){$(s).style.display=''});
+    $('#sah').style.display='block'; $('#zr').style.display='flex'; $('#cbi').style.width='100%'; dur('Hazır.');
+  }).catch(function(e){ dur('Olmadı. İnternet bağlantını kontrol et ve tekrar dene.'); try{console.error(e)}catch(_){} })
+  .then(function(){ $('#sec').disabled=false; $('#sec').textContent='Başka fotoğraf seç'; setTimeout(function(){$('#cb').style.display='none'},800); });
+};
+$('#zr').onclick=function(e){ var z=e.target.getAttribute&&e.target.getAttribute('data-z'); if(!z) return;
+  [].forEach.call($('#zr').querySelectorAll('button'),function(b){b.classList.toggle('on',b===e.target)});
+  var s=$('#sah'); if(z==='ekose'){ s.style.background=''; s.style.backgroundImage=''; } else { s.style.backgroundImage='none'; s.style.background=z; } };
+$('#indir').onclick=function(){ if(!SON) return; var a=document.createElement('a'); a.href=URL.createObjectURL(SON); a.download=ADI+'-seffaf.png'; document.body.appendChild(a); a.click(); a.remove(); };
+$('#tas').onclick=function(){ if(!SON) return;
+  var fr=new FileReader(); fr.onload=function(){ var im=new Image(); im.onload=function(){
+    var mx=1600,sc=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas'); c.width=Math.round(im.width*sc); c.height=Math.round(im.height*sc); c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    var src=c.toDataURL('image/png'),id='u'+Date.now().toString(36);
+    OZEL.yuklemeEkle({id:id,t:Date.now(),src:src,w:c.width,h:c.height}).then(function(){ location.href='tasarla'; });
+  }; im.src=fr.result; }; fr.readAsDataURL(SON); };
+})();
+</script></body></html>

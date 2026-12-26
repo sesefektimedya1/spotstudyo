@@ -50,3 +50,19 @@ html.asAcikSayfa,html.asAcikSayfa body{overflow:hidden}
 .asForm label.onay a{color:#168089}
 .asGovde.metinEkran{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 @media (min-width:701px){.asUst b{font-size:18px}.asSel{font-size:17px}.asKart{padding:18px 20px}.asKart b{font-size:18px}.asKart span{font-size:14.5px}.asBal{font-size:16px;max-width:75%}.asCip{font-size:15px}.asGovde textarea{min-height:180px}.asMetin{font-size:16.5px}}
+/* V294: Metin yazdır ekranı sayfaya yayılır (yalnız bu ekran) */
+.asGovde textarea{font-family:inherit}
+.asKutu:has(.metinEkran) .asUst{padding-left:max(16px,calc((100% - 1280px)/2),env(safe-area-inset-left,0px));padding-right:max(14px,calc((100% - 1280px)/2),env(safe-area-inset-right,0px))}
+.asGovde.metinEkran{padding-left:max(16px,calc((100% - 1280px)/2),env(safe-area-inset-left,0px));padding-right:max(16px,calc((100% - 1280px)/2),env(safe-area-inset-right,0px));padding-top:20px;gap:14px}
+.asGovde.metinEkran #asKonu{flex:1 1 auto;min-height:200px}
+.asGovde.metinEkran:has(#asSonuc:not(:empty)) #asKonu{flex:0 0 auto;min-height:150px}
+.asGovde.metinEkran #asYaz{flex:0 0 auto}
+@media (min-width:701px){
+.asGovde.metinEkran{gap:18px;padding-top:28px;padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+.asGovde.metinEkran .asEt{font-size:16px}
+.asGovde.metinEkran .asCip{font-size:17px;padding:12px 22px}
+.asGovde.metinEkran #asKonu{min-height:320px;font-size:19px;padding:18px 20px;border-radius:16px}
+.asGovde.metinEkran #asYaz{font-size:18px;padding:18px 20px;border-radius:14px}
+.asGovde.metinEkran .asBil{font-size:15px}
+.asGovde.metinEkran .asMetin{font-size:18px}
+}

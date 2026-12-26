@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.webmanifest"><title>Şablon — Spot Stüdyo</title>
-<link rel="preload" href="fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/fontlar.css?v=270">
+<link rel="preload" href="fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/fontlar.css?v=279">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
@@ -40,7 +40,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Inter,syst
 <div class="mini" id="mini"></div>
 <div class="not" id="not"></div>
 <button class="btn" id="haz" disabled>Hazırla</button><button class="kp" id="kp">Vazgeç</button></div></div>
-<script src="js/dil.js?v=270"></script><script src="js/sablonlar.js"></script>
+<script src="js/dil.js?v=279"></script><script src="js/sablonlar.js"></script>
 <script>
 (function(){
 var id=+(location.search.match(/t=(\d+)/)||[0,1])[1],t=window.SABLONLAR.filter(function(x){return x.id===id})[0]||window.SABLONLAR[0];
@@ -56,4 +56,4 @@ dz.addEventListener('dragleave',function(){dz.classList.remove('s')});
 dz.addEventListener('drop',function(e){e.preventDefault();al(e.dataTransfer.files)});
 haz.onclick=function(){nt.style.display='block';nt.textContent='Otomatik kurguya geçiliyor…';setTimeout(function(){location.href='video#otomatik'},700)};
 })();
-</script></body></html>
+</script><script src="js/surum.js?v=279"></script></body></html>

@@ -298,3 +298,7 @@ body.acikSayfa .bolum{padding-top:.8rem}
 @media(max-width:700px){
   body.acikSayfa .bolum .aKart,body.acikSayfa .aKart{grid-template-columns:34px minmax(0,1fr) auto;column-gap:12px}
 }
+
+/* V254: fiyat paketleri her zaman tek satırda yan yana */
+body.acikSayfa .pkGrid{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none!important;gap:.6rem}
+@media(min-width:900px){body.acikSayfa .fiyatBolum .fbIc,body.acikSayfa .fiyatBolum>div{max-width:1200px}body.acikSayfa .pkGrid{gap:1rem}}

@@ -669,3 +669,67 @@ label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
 .dzMi .dzSil{color:#FF3B3B!important}
 .dzMi .dzMh{width:38px!important}
 .dzMi .dzRp{left:46px!important}
+
+/* ===== V254: tasarım modu sabit yazılı sol menü ===== */
+.dzTam .dzUg,.dzTam .dzTg,.fkDz .dzFs{display:none!important}
+.dzS{padding-left:62px!important}
+.dzMi{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;left:4px!important;right:auto!important;top:6px!important;bottom:6px!important;max-height:none!important;width:54px;gap:3px!important;overflow-y:auto;overflow-x:hidden;padding:4px 2px;background:rgba(18,19,24,.82);border-radius:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.dzMi::-webkit-scrollbar{display:none}
+.dzMi button{width:50px!important;height:46px!important;min-width:0!important;flex:0 0 auto;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0!important;font-size:10px!important;font-weight:700!important;line-height:1.05;border-radius:9px!important;background:none!important;border:0!important;color:#fff!important;text-shadow:none!important}
+.dzMi button svg{width:22px;height:22px;margin:0!important;filter:none!important;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dzMi button span{display:block;max-width:50px;overflow:hidden;text-overflow:clip;white-space:nowrap}
+.dzMi button.dz0{opacity:.38}
+.dzMi button.on{color:#22C55E!important;background:rgba(34,197,94,.16)!important}
+.dzMi .dzSil{color:#FF5A5A!important}
+.dzMi .dzMh{display:block;width:50px!important;font-size:9px;font-style:normal;font-weight:700;color:#8b90a0;text-align:center;margin:4px 0 0;border-top:1px solid #3a3e49;padding-top:4px}
+.dzRp,.dzSp{display:none;position:absolute;left:62px;top:6px;z-index:6;background:rgba(20,21,25,.97);padding:10px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.55);max-width:calc(100% - 70px)}
+.dzRa .dzRp{display:flex;flex-wrap:wrap;gap:8px;width:210px}
+.dzSa .dzSp{display:flex;flex-direction:column;gap:6px;width:210px}
+.dzSp b{font-size:12px;color:#aab;font-weight:700;margin-top:2px}
+.dzSp button{height:42px;border-radius:10px;border:1px solid #3A3E49;background:#1E2027;color:#fff;font-size:14px;font-weight:600}
+.dzSp button.on{background:#22C55E;border-color:#22C55E;color:#04260f}
+.dzRp button{width:34px;height:34px;min-width:34px;padding:0;border-radius:50%;border:2px solid #fff}
+.dzIn{background:transparent!important;border:0!important;outline:2px dashed #19D3C5!important;outline-offset:3px;border-radius:2px!important;padding:0!important;margin:0;caret-color:#19D3C5;resize:none;overflow:hidden;z-index:5;box-sizing:border-box;white-space:pre-wrap;word-break:break-word}
+
+/* ===== V254: otomatik kurgu sonucu: butonlar sağda dikey, play sabit ===== */
+@media(max-width:860px){
+.fkKolay .fkWB{position:fixed!important;left:auto!important;right:4px!important;top:calc(62px + env(safe-area-inset-top,0px))!important;bottom:auto!important;width:64px!important;max-height:calc(100dvh - 62px - 120px - env(safe-area-inset-top,0px))!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;overflow-y:auto!important;overflow-x:hidden!important;gap:4px!important;padding:6px 2px!important;border-radius:16px!important;background:rgba(10,11,15,.6)!important;opacity:1!important;pointer-events:auto!important;transform:none!important;grid-template-columns:none!important;border:0!important}
+.fkKolay.fkOyn .fkWB{opacity:1!important;pointer-events:auto!important;transform:none!important}
+.fkKolay .fkWB .btn,.fkKolay .fkWB .btn.pri{flex:0 0 auto!important;width:60px!important;font-size:10px!important;gap:3px!important;padding:0!important;min-height:0!important;line-height:1.1;text-align:center}
+.fkKolay .fkWB .btn span{white-space:normal;display:block}
+.fkKolay .fkWB .btn i{width:38px!important;height:38px!important;border-radius:12px!important}
+.fkKolay .fkWB .btn i svg{width:20px!important;height:20px!important}
+.fkKolay .fkTuval{margin-right:72px!important}
+.fkKolay .fkKum,.fkKolay.fkOyn .fkKum{bottom:calc(40px + env(safe-area-inset-bottom,0px))!important}
+.fkKolay .fkSkB,.fkKolay.fkOyn .fkSkB{bottom:calc(6px + env(safe-area-inset-bottom,0px))!important}
+}
+.dzMi button{background:rgba(255,255,255,.10)!important;border-radius:12px!important;margin:0 0 1px}
+.dzMi button.on{background:rgba(34,197,94,.22)!important;box-shadow:inset 0 0 0 2px #22C55E}
+.dzMi .dzSil{background:rgba(229,35,47,.22)!important}
+.dzMi{gap:5px!important}
+.fkWB .btn.bSh i,.fkWB .btn.bSm i,.fkWB .btn.bSt i{background:#2A2D36}
+.fkWB .btn.on{background:none!important;color:#22C55E!important}
+.fkWB .btn.on i{box-shadow:0 0 0 3px #22C55E}
+
+/* V255: masaüstünde mobil butonlar ve ikinci Dışa Aktar görünmesin (üst araç çubuğu ve alt çizelge kullanılır) */
+@media(min-width:861px){
+.fkWB,.fkSkB,.fkKolay .fkDx{display:none!important}
+}
+@media(min-width:861px){
+.fkTL{min-width:0}.fkTR{flex-wrap:nowrap;white-space:nowrap}
+.fkEx,#fkDisa{white-space:nowrap;flex:none}
+.fkAd{min-width:120px;max-width:220px;margin-right:14px}
+.fkKay{margin-left:8px}
+.fkRail{scrollbar-width:thin}
+}
+@media(min-width:861px) and (max-width:1700px){.fkKay{font-size:0!important;margin-left:4px}.fkKay::after{content:'✓ kaydedildi';font-size:12px;color:#8fe0b0;display:none}.fkKay:not(:empty)::before{content:'✓';font-size:14px;color:#8fe0b0}}
+/* V256: masaüstü Hızlı işlemler sekmesi */
+.fkHz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fkHz b{grid-column:1/-1;font-size:12px;color:#8b90a0;font-weight:700;margin-top:8px}
+.fkHzB{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:8px 4px;border-radius:14px;border:1px solid #33363F;background:#1E2027;color:#fff;font:600 12px Inter,system-ui,sans-serif;text-align:center;cursor:pointer}
+.fkHzB i{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:#2A2D36;font-style:normal}
+.fkHzB i svg{width:20px;height:20px}
+.fkHzB.on{border-color:#22C55E;color:#22C55E;background:rgba(34,197,94,.12)}
+.fkHzB.on i{box-shadow:0 0 0 2px #22C55E}
+@media(min-width:861px){.fkRail button{min-width:44px;padding:6px 5px 8px;font-size:10.5px}.fkRail{gap:0}}
+@media(max-width:860px){.fkRail [data-k="hizli"]{display:none!important}}

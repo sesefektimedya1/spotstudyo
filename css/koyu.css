@@ -9,3 +9,10 @@ body .altMenu a.on,body.acikSayfa .altMenu a.on{color:#e03a2c!important}
 /* proje kutulari: videodan alinan gorsel canli ve tam kaplayan */
 .pj .pjT{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:1!important;filter:none!important}
 .pj.dolu span{position:relative;z-index:2;color:#fff!important}
+/* fiyat kutulari: bir tik daha gri ve okunakli */
+body.acikSayfa .pk{background:#e9ecf2!important;border-color:#cfd5e1!important;opacity:1!important}
+body.acikSayfa .pk.on{background:#eef0f5!important}
+body.acikSayfa .pk h3{color:#1f2530!important}
+body.acikSayfa .pk .fy{color:#1b212b!important}
+body.acikSayfa .pk .fy small{color:#3f4756!important}
+body.acikSayfa .pk ul,body.acikSayfa .pk li{color:#363e4c!important;font-weight:500!important}

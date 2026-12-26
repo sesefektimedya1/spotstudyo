@@ -45,7 +45,7 @@ audio{width:100%}
   <div class="bt"><button class="btn g" id="spot">Müzikle spota çevir</button></div>
  </div>
 </main>
-<script src="js/dil.js?v=288"></script><script src="js/vendor/lame.min.js"></script><script src="js/motor.js"></script><script src="js/devir.js"></script>
+<script src="js/dil.js?v=289"></script><script src="js/vendor/lame.min.js"></script><script src="js/motor.js"></script><script src="js/devir.js"></script>
 <script>
 (function(){
 function $(i){return document.getElementById(i);}
@@ -114,4 +114,4 @@ document.querySelectorAll('.sec button').forEach(function(q){ q.onclick=function
 $('spot').onclick=function(){ if(!rawBlob) return; var b=rawBlob; $('spot').textContent='Hazırlanıyor…'; var f=new File([b],'ses-kaydi.'+(b.type.indexOf('mp4')>-1?'m4a':'webm'),{type:b.type||'audio/webm'}); var git=function(){ location.href='studyo#oto'; }; try{ Devir.koy([f]).then(git,git); }catch(e){ git(); } };
 $('tekrar').onclick=function(){ $('au').pause(); git(1); cizim(); };
 })();
-</script><script src="js/surum.js?v=288"></script></body></html>
+</script><script src="js/surum.js?v=289"></script></body></html>

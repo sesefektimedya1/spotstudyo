@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f6fc"><link rel="manifest" href="manifest.webmanifest"><title>Şablonlar — Spot Stüdyo</title>
-<link rel="preload" href="fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/fontlar.css?v=235">
+<link rel="preload" href="fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/fontlar.css?v=237">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#f3f6fc;color:#10151f;font-family:Inter,system-ui,sans-serif}
@@ -73,7 +73,7 @@ html,body{margin:0;background:#f3f6fc;color:#10151f;font-family:Inter,system-ui,
 .mn{font-size:12.5px;color:#69707c;margin:0}
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spot Stüdyo"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"></head><body>
 <div class="ust"><div class="ara"><a class="ac" href="./" id="evB" aria-label="Ana sayfa"><svg viewBox="0 0 24 24" fill="none" stroke="#10151f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6 10v10h4v-6h4v6h4V10"/></svg>Ana sayfa</a><label><input id="ara" type="search" placeholder="Şablon ara" autocomplete="off"><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span></label><a class="ac" href="video#otomatik"><svg viewBox="0 0 24 24" fill="none" stroke="#10151f"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg>Otomatik</a></div>
-<div class="chip" id="chip"><button class="on" data-c="">Hepsi</button><button data-c="emlak">Emlak</button><button data-c="gelinlik">Gelinlik</button><button data-c="dugun">Düğün mekanı</button><button data-c="benim">Şablonlarım</button></div></div>
+<div class="chip" id="chip"><button class="on" data-c="">Hepsi</button><button data-c="emlak">Emlak</button><button data-c="gelinlik">Gelinlik</button><button data-c="dugun">Düğün mekanı</button><button data-c="guzellik">Güzellik merkezi</button><button data-c="egitim">Eğitim / Kurs</button><button data-c="surucu">Sürücü kursu</button><button data-c="benim">Şablonlarım</button></div></div>
 <div class="izgara" id="iz"></div>
 <div class="bos" id="bos"></div>
 <div class="bar"><input id="fikir" type="text" placeholder="Fikrinizden bahsedin" autocomplete="off"><div class="ik"><a class="o d" href="video#otomatik" aria-label="Video ekle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a><span class="o"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg>Video</span><button class="son" id="uret" aria-label="Üret"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div>
@@ -85,7 +85,7 @@ html,body{margin:0;background:#f3f6fc;color:#10151f;font-family:Inter,system-ui,
 <p class="mn">Önizlemeye dokununca şablon baştan oynar. Aşağıdaki yazıları kendi bilgilerinle değiştir.</p>
 <div class="ml" id="mAlan"></div>
 <div class="mb"><button class="pri" id="mKul">Bu şablonu kullan</button><button id="mKay">Şablonlarım'a kaydet</button><button class="sil" id="mSil" style="display:none">Sil</button></div></div></div>
-<script src="js/dil.js?v=235"></script><script src="js/tpl.js?v=235"></script><script src="js/sablonlar.js?v=235"></script><script src="js/tplciz.js?v=235"></script>
+<script src="js/dil.js?v=237"></script><script src="js/tpl.js?v=237"></script><script src="js/sablonlar.js?v=237"></script><script src="js/tplciz.js?v=237"></script>
 <script>
 (function(){
 var T=window.SABLONLAR,iz=document.getElementById('iz'),bos=document.getElementById('bos'),kat=(location.search.match(/k=(\w+)/)||[0,''])[1],q='';
@@ -95,7 +95,7 @@ var L=kat==='benim'?benim().map(function(k){var b=TPL.liste.filter(function(x){r
 if(!L.length){iz.style.display='none';bos.style.display='block';bos.textContent=kat==='benim'?'Henüz kendi şablonun yok. Bir şablonu aç, yazılarını değiştir ve "Şablonlarım\'a kaydet"e bas.':'Bu kategoride şablon yok.';return}
 iz.style.display='grid';bos.style.display='none';
 L.forEach(function(t){var a=document.createElement('a');a.className='k';a.href='video#otomatik';a.onclick=function(e){e.preventDefault();ac(t)};
-var ad=t.kay?t.kay.ad:t.ad,cn=document.createElement('canvas');cn.width=216;cn.height=384;var g=document.createElement('div');g.className='g';g.appendChild(cn);g.insertAdjacentHTML('beforeend','<i>'+mk+'Dikey ve yatay</i>');a.appendChild(g);a.insertAdjacentHTML('beforeend','<h3>'+esc(ad)+'</h3><small>'+({emlak:'Emlak',gelinlik:'Gelinlik',dugun:'Düğün mekanı'}[t.kat]||'Spot Stüdyo')+(t.kay?' · Benim':'')+'</small>');iz.appendChild(a);
+var ad=t.kay?t.kay.ad:t.ad,cn=document.createElement('canvas');cn.width=216;cn.height=384;var g=document.createElement('div');g.className='g';g.appendChild(cn);g.insertAdjacentHTML('beforeend','<i>'+mk+'Dikey ve yatay</i>');a.appendChild(g);a.insertAdjacentHTML('beforeend','<h3>'+esc(ad)+'</h3><small>'+({emlak:'Emlak',gelinlik:'Gelinlik',dugun:'Düğün mekanı',guzellik:'Güzellik merkezi',egitim:'Eğitim / Kurs',surucu:'Sürücü kursu'}[t.kat]||'Spot Stüdyo')+(t.kay?' · Benim':'')+'</small>');iz.appendChild(a);
 var T0=TPL.liste.filter(function(x){return x.id===t.id})[0];if(T0){var F=t.kay?t.kay.F:vars(T0);TPLCIZ.ciz(cn,TPLCIZ.yap(T0,F,t.kay?t.kay.pi:0,'d'),4);TPLCIZ.fontlar().then(function(){TPLCIZ.ciz(cn,TPLCIZ.yap(T0,F,t.kay?t.kay.pi:0,'d'),4)})}})}
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
 function vars(T0){var F={};T0.alan.forEach(function(a){F[a[0]]=a[2]});return F}

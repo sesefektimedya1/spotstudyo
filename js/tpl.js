@@ -583,6 +583,317 @@ L.push({id:'dugun3',kat:'dugun',ad:'Düğün Paketi',
    o.push(T('tel',F.tel,1460,905,700,40,{rl:'wh',d:1.2})); o.push(T('firma',F.firma,1460,960,700,26,{rl:'tx',weight:600,op:.85,d:1.25}));
   } return o; }});
 
+/* ======== SÜRÜCÜ KURSU ŞABLONLARI (hepsi özgün tasarım) ======== */
+IK.direksiyon='M12 21a9 9 0 100-18 9 9 0 000 18zM12 14a2 2 0 100-4 2 2 0 000 4zM12 14v7M10.200 11L3.500 9.500M13.800 11l6.700-1.500';
+IK.yagmur='M7 15a4 4 0 01-.5-7.900A5.500 5.500 0 0117 8a3.500 3.500 0 010 7H7zM8 18l-1 2.500M12 18l-1 2.500M16 18l-1 2.500';
+IK.motor='M5 18a3 3 0 100-6 3 3 0 000 6zM19 18a3 3 0 100-6 3 3 0 000 6zM8 15h4l3-6h3M12 15l-2.500-6H7M15 9l1.500 6';
+IK.saat='M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l2.500 2M9 3h6';
+IK.kitap='M4 5a2 2 0 012-2h13v15H6a2 2 0 00-2 2V5zM4 20a2 2 0 012-2h13M9 7h6';
+IK.belge='M3 6h18v12H3zM7 10h4M7 14h6M15 10h3v4h-3z';
+IK.para='M12 21a9 9 0 100-18 9 9 0 000 18zM14.500 9.500c-.5-1-1.500-1.500-2.500-1.500-1.400 0-2.500.800-2.500 1.800s1 1.500 2.500 1.800 2.500.800 2.500 1.800-1.100 1.800-2.500 1.800c-1 0-2-.5-2.500-1.500M12 6.500V8M12 16v1.500';
+IK.isik='M9 2h6v20H9zM12 6h.01M12 12h.01M12 18h.01';
+var SP=[['Lacivert ve sarı',{ba:'#0F1F4B',ac:'#FFC93C',tx:'#E6ECFA'}],['Kırmızı ve beyaz',{ba:'#8E1620',ac:'#FFFFFF',tx:'#FBE6E8'}],['Siyah ve limon',{ba:'#101317',ac:'#D5F03B',tx:'#ECEFF3'}],['Mavi ve turuncu',{ba:'#0A3768',ac:'#FF8A3D',tx:'#E8F2FF'}],['Yeşil ve altın',{ba:'#0D3A2C',ac:'#F2C14E',tx:'#E8F4EE'}]];
+var CUR={kat:'surucu',firma:'Kurs Adı Sürücü Kursu',sp:SP};
+function SPal(i){ var a=CUR.sp,k=i%a.length; return a.slice(k).concat(a.slice(0,k)).slice(0,4); }
+function fit(t,w,sz,f){ var m=1; String(t).split('\n').forEach(function(l){ m=Math.max(m,l.length); }); return Math.min(sz,Math.floor(w/(m*(f||.62)))); }
+
+function ftC(h,F,o,cx,yT,yF,w,sT){ o.push(h.T('tel',F.tel,cx,yT,w,sT,{rl:'ac',d:1.2})); o.push(h.T('firma',F.firma,cx,yF,w,Math.round(sT*.55),{rl:'tx',weight:600,op:.9,d:1.3})); }
+function ftL(h,F,o,x,yT,yF,w,sT){ o.push(h.TL('tel',F.tel,x,yT,w,sT,{rl:'ac',d:1.2})); o.push(h.TL('firma',F.firma,x,yF,w,Math.round(sT*.55),{rl:'tx',weight:600,op:.9,d:1.3})); }
+function S(id,ad,pi,alan,fn,op){ L.push({id:id,kat:CUR.kat,ad:ad,pal:SPal(pi),alan:alan.concat([['tel','Telefon','0 (5xx) xxx xx xx'],['firma','Firma adı',CUR.firma]]),build:function(F,D){ return fn(H(D),F,D,op||{}); }}); }
+
+/* ana başlıklı duyuru */
+function aHero(h,F,D,op){ var T=h.T,TL=h.TL,R=h.R,G=h.G,o=[],ln=String(F.baslik).split('\n').length,nch=op.ch==null?4:op.ch,cen=!!op.cen,X=cen?T:TL,i,rows=Math.ceil(nch/2);
+ if(D){ var sz=fit(F.baslik,920,ln>=3?122:ln==2?146:164,.6),bh=ln*sz*1.18,top=620,yc=top+bh/2,ya=top+bh+60,y0=ya+115;
+  o.push(h.G('v',.3,0,.5)); o.push(G('v',.36,1,.95));
+  o.push(R(cen?540:340,top-95,520,86,{rl:'ac',r:43,anim:'pop'})); o.push(T('etiket',F.etiket,cen?540:340,top-95,480,36,{rl:'ba',d:.1}));
+  o.push(X('baslik',F.baslik,cen?540:80,yc,940,sz,{rl:'wh',fam:op.fam||'Poppins',weight:op.wt||700,d:.2}));
+  o.push(X('alt',F.alt,cen?540:80,ya,920,38,{rl:'tx',weight:500,gol:true,d:.35}));
+  for(i=0;i<nch;i++){ var cx=i%2?790:290,cy=y0+(i>>1)*100; o.push(R(cx,cy,470,80,{rl:'wh',op:.16,r:40,anim:'belir',d:.5+i*.1})); o.push(T('c'+i,F['c'+i],cx,cy,430,29,{rl:'wh',weight:600,d:.5+i*.1})); }
+  var yb=(nch?y0+(rows-1)*100+105:ya+110)+20; o.push(R(540,yb,860,110,{rl:'ac',r:55,anim:'pop',d:.9})); o.push(T('cta',F.cta,540,yb,800,46,{rl:'ba',d:.95}));
+  ftC(h,F,o,540,yb+135,yb+205,900,56);
+ } else { var sz2=fit(F.baslik,1000,ln>=3?94:ln==2?112:128,.6),bh2=ln*sz2*1.18,top2=250,ya2=top2+bh2+45,y02=ya2+95;
+  o.push(G('h',.72,0,.88)); o.push(R(cen?960:330,130,520,78,{rl:'ac',r:39,anim:'pop'})); o.push(T('etiket',F.etiket,cen?960:330,130,480,32,{rl:'ba',d:.1}));
+  o.push(X('baslik',F.baslik,cen?960:100,top2+bh2/2,1000,sz2,{rl:'wh',fam:op.fam||'Poppins',weight:op.wt||700,d:.2}));
+  o.push(X('alt',F.alt,cen?960:100,ya2,1000,32,{rl:'tx',weight:500,gol:true,d:.35}));
+  for(i=0;i<nch;i++){ var cx2=i%2?(cen?1200:810):(cen?720:330),cy2=y02+(i>>1)*88; o.push(R(cx2,cy2,460,70,{rl:'wh',op:.16,r:35,anim:'belir',d:.5+i*.1})); o.push(T('c'+i,F['c'+i],cx2,cy2,420,26,{rl:'wh',weight:600,d:.5+i*.1})); }
+  var yb2=(nch?y02+(rows-1)*88+100:ya2+95);
+  if(cen){ o.push(R(960,yb2,640,92,{rl:'ac',r:46,anim:'pop',d:.9})); o.push(T('cta',F.cta,960,yb2,600,38,{rl:'ba',d:.95})); ftC(h,F,o,960,yb2+95,yb2+145,900,46); }
+  else { o.push(R(380,yb2,560,92,{rl:'ac',r:46,anim:'pop',d:.9})); o.push(T('cta',F.cta,380,yb2,520,38,{rl:'ba',d:.95})); ftL(h,F,o,720,yb2-12,yb2+42,640,48); } } return o; }
+var AH=function(a){ var r=[['etiket','Üst etiket',a[0]],['baslik','Başlık (satır için Enter)',a[1]],['alt','Alt yazı',a[2]]]; for(var i=0;i<4;i++) if(a[3+i]) r.push(['c'+i,'Kutu '+(i+1),a[3+i]]); r.push(['cta','Düğme yazısı',a[7]]); return r; };
+
+/* maddeli liste kartı */
+function aList(h,F,D,op){ var T=h.T,TL=h.TL,R=h.R,I=h.I,G=h.G,o=[],j;
+ if(D){ o.push(G('v',.2,0,.45)); o.push(R(540,1010,960,1240,{rl:'ba',op:.94,r:44,anim:'kay'})); o.push(R(540,1010,925,1205,{rl:'ac',st:true,lw:2,r:36,op:.55,anim:'belir',d:.1}));
+  o.push(I(op.ic,540,520,92,{rl:'ac',d:.25})); o.push(T('baslik',F.baslik,540,690,820,68,{rl:'wh',weight:700,d:.3})); o.push(R(540,810,760,3,{rl:'ac',anim:'belir',d:.4}));
+  for(j=0;j<4;j++){ var y=910+j*140; o.push(I('tamam',175,y,54,{rl:'ac',d:.5+j*.12})); o.push(TL('r'+j,F['r'+j],250,y,720,40,{rl:'wh',weight:600,d:.5+j*.12})); }
+  o.push(R(540,1430,760,3,{rl:'ac',anim:'belir',d:1})); ftC(h,F,o,540,1510,1572,860,54);
+ } else { o.push(G('h',.2,.75,.0)); o.push(R(1400,540,980,980,{rl:'ba',op:.94,r:40,anim:'kay'})); o.push(R(1400,540,950,950,{rl:'ac',st:true,lw:2,r:32,op:.55,anim:'belir',d:.1}));
+  o.push(I(op.ic,1400,150,66,{rl:'ac',d:.25})); o.push(T('baslik',F.baslik,1400,255,880,50,{rl:'wh',weight:700,d:.3})); o.push(R(1400,350,800,3,{rl:'ac',anim:'belir',d:.4}));
+  for(j=0;j<4;j++){ var y2=445+j*100; o.push(I('tamam',1010,y2,40,{rl:'ac',d:.5+j*.12})); o.push(TL('r'+j,F['r'+j],1065,y2,780,32,{rl:'wh',weight:600,d:.5+j*.12})); }
+  o.push(R(1400,825,800,3,{rl:'ac',anim:'belir',d:1})); ftC(h,F,o,1400,893,950,880,44); } return o; }
+var AL=function(t,r){ return [['baslik','Başlık',t],['r0','Madde 1',r[0]],['r1','Madde 2',r[1]],['r2','Madde 3',r[2]],['r3','Madde 4',r[3]]]; };
+
+/* büyük rakam / harf */
+function aBig(h,F,D,op){ var T=h.T,R=h.R,G=h.G,o=[],bs=op.bsz||360;
+ if(D){ var gh=bs*.72,yB=1130-gh/2,yT=yB+bs*.09,fz=fit(F.baslik,940,88,.62); o.push(G('v',.25,0,.55)); o.push(G('v',.4,1,.93));
+  o.push(R(540,yB-gh/2-95,540,86,{rl:'ac',r:43,anim:'pop'})); o.push(T('etiket',F.etiket,540,yB-gh/2-95,500,36,{rl:'ba',d:.1}));
+  o.push(T('buyuk',F.buyuk,540,yT,980,bs,{rl:'ac',fam:'Bebas Neue',weight:400,anim:'pop',d:.2}));
+  o.push(T('baslik',F.baslik,540,1262,940,fz,{rl:'wh',weight:700,d:.5})); o.push(R(540,1335,420,4,{rl:'ac',anim:'belir',d:.7})); o.push(T('alt',F.alt,540,1395,860,40,{rl:'tx',weight:500,gol:true,d:.8}));
+  o.push(R(540,1520,860,110,{rl:'ac',r:55,anim:'pop',d:1})); o.push(T('cta',F.cta,540,1520,800,44,{rl:'ba',d:1.05})); ftC(h,F,o,540,1655,1725,900,52);
+ } else { var b2=Math.round(bs*.74),gh2=b2*.72,yB2=620-gh2/2,yT2=yB2+b2*.09,fz2=fit(F.baslik,980,70,.62); o.push(G('h',.78,0,.9));
+  o.push(R(520,yB2-gh2/2-85,520,76,{rl:'ac',r:38,anim:'pop'})); o.push(T('etiket',F.etiket,520,yB2-gh2/2-85,480,32,{rl:'ba',d:.1}));
+  o.push(T('buyuk',F.buyuk,520,yT2,1000,b2,{rl:'ac',fam:'Bebas Neue',weight:400,anim:'pop',d:.2}));
+  o.push(T('baslik',F.baslik,520,725,980,fz2,{rl:'wh',weight:700,d:.5})); o.push(T('alt',F.alt,520,795,980,32,{rl:'tx',weight:500,gol:true,d:.8}));
+  o.push(R(520,890,600,88,{rl:'ac',r:44,anim:'pop',d:1})); o.push(T('cta',F.cta,520,890,560,36,{rl:'ba',d:1.05})); ftC(h,F,o,520,975,1030,900,42); } return o; }
+var AB=function(a){ return [['etiket','Üst etiket',a[0]],['buyuk','Büyük yazı',a[1]],['baslik','Başlık',a[2]],['alt','Alt yazı',a[3]],['cta','Düğme yazısı',a[4]]]; };
+
+/* 4 kutu (ehliyet sınıfları) */
+function aGrid(h,F,D){ var T=h.T,TL=h.TL,R=h.R,G=h.G,o=[],i;
+ if(D){ o.push(G('v',.25,0,.55)); o.push(G('v',.4,1,.93)); o.push(T('baslik',F.baslik,540,520,940,80,{rl:'wh',weight:700,d:.1})); o.push(T('alt',F.alt,540,610,900,36,{rl:'tx',weight:500,d:.2}));
+  for(i=0;i<4;i++){ var cx=i%2?790:290,cy=900+(i>>1)*400; o.push(R(cx,cy,460,370,{rl:'ba',op:.93,r:36,anim:'pop',d:.3+i*.12})); o.push(R(cx,cy,436,346,{rl:'ac',st:true,lw:2,r:28,op:.5,anim:'belir',d:.4+i*.12}));
+   o.push(T('k'+i,F['k'+i],cx,cy-35,420,210,{rl:'ac',fam:'Bebas Neue',weight:400,d:.4+i*.12})); o.push(T('l'+i,F['l'+i],cx,cy+110,420,36,{rl:'wh',weight:600,d:.5+i*.12})); }
+  ftC(h,F,o,540,1650,1722,900,54);
+ } else { o.push(G('v',.3,.0,.0)); o.push(G('v',.5,1,.9)); o.push(TL('baslik',F.baslik,100,150,1200,64,{rl:'wh',weight:700,d:.1})); o.push(TL('alt',F.alt,100,225,1200,32,{rl:'tx',weight:500,d:.2}));
+  for(i=0;i<4;i++){ var cx2=300+i*440; o.push(R(cx2,610,410,470,{rl:'ba',op:.93,r:32,anim:'pop',d:.3+i*.12})); o.push(R(cx2,610,388,448,{rl:'ac',st:true,lw:2,r:24,op:.5,anim:'belir',d:.4+i*.12}));
+   o.push(T('k'+i,F['k'+i],cx2,565,390,200,{rl:'ac',fam:'Bebas Neue',weight:400,d:.4+i*.12})); o.push(T('l'+i,F['l'+i],cx2,725,390,32,{rl:'wh',weight:600,d:.5+i*.12})); }
+  ftL(h,F,o,100,945,1000,900,46); } return o; }
+
+/* adım adım */
+function aSteps(h,F,D){ var T=h.T,TL=h.TL,R=h.R,C=h.C,G=h.G,o=[],j;
+ if(D){ o.push(G('v',.2,0,.45)); o.push(R(540,1010,960,1280,{rl:'ba',op:.94,r:44,anim:'kay'})); o.push(T('baslik',F.baslik,540,550,820,68,{rl:'wh',weight:700,d:.2})); o.push(R(540,625,760,3,{rl:'ac',anim:'belir',d:.3}));
+  for(j=0;j<4;j++){ var y=780+j*165; if(j<3) o.push(R(200,y+82,6,70,{rl:'ac',op:.5,anim:'belir',d:.6+j*.2})); o.push(C(200,y,96,{rl:'ac',anim:'pop',d:.5+j*.2})); o.push(T('n'+j,String(j+1),200,y,90,54,{rl:'ba',fam:'Poppins',weight:700,d:.55+j*.2})); o.push(TL('s'+j,F['s'+j],290,y,660,42,{rl:'wh',weight:600,d:.55+j*.2})); }
+  o.push(R(540,1440,760,3,{rl:'ac',anim:'belir',d:1.2})); ftC(h,F,o,540,1520,1582,860,50);
+ } else { o.push(G('v',.3,1,.0)); o.push(R(960,790,1840,500,{rl:'ba',op:.94,r:36,anim:'kay'})); o.push(TL('baslik',F.baslik,100,605,1200,56,{rl:'wh',weight:700,d:.2}));
+  for(j=0;j<4;j++){ var cx=250+j*470; if(j<3) o.push(R(cx+235,740,330,5,{rl:'ac',op:.5,anim:'belir',d:.6+j*.2})); o.push(C(cx,740,110,{rl:'ac',anim:'pop',d:.5+j*.2})); o.push(T('n'+j,String(j+1),cx,740,100,56,{rl:'ba',fam:'Poppins',weight:700,d:.55+j*.2})); o.push(T('s'+j,F['s'+j],cx,850,420,34,{rl:'wh',weight:600,d:.55+j*.2})); }
+  ftL(h,F,o,100,975,1015,800,36); } return o; }
+
+/* soru - cevap */
+function aQA(h,F,D){ var T=h.T,R=h.R,C=h.C,G=h.G,o=[];
+ if(D){ o.push(G('v',.2,0,.45)); o.push(R(540,1010,960,1240,{rl:'ba',op:.94,r:44,anim:'kay'})); o.push(R(540,1010,925,1205,{rl:'ac',st:true,lw:2,r:36,op:.55,anim:'belir',d:.1}));
+  o.push(T('etiket',F.etiket,540,480,800,32,{rl:'ac',weight:600,d:.2})); o.push(C(540,600,104,{rl:'ac',anim:'pop',d:.3})); o.push(T('qs','S',540,600,100,60,{rl:'ba',weight:700,d:.35}));
+  o.push(T('soru',F.soru,540,790,820,62,{rl:'wh',fam:'Playfair Display',weight:700,d:.5})); o.push(R(540,975,600,3,{rl:'ac',anim:'belir',d:.8}));
+  o.push(C(540,1065,104,{rl:'wh',anim:'pop',d:.9})); o.push(T('qc','C',540,1065,100,60,{rl:'ba',weight:700,d:.95})); o.push(T('cevap',F.cevap,540,1265,820,40,{rl:'tx',weight:600,d:1.1})); ftC(h,F,o,540,1500,1560,860,46);
+ } else { o.push(G('h',.2,.75,.0)); o.push(R(1400,540,980,980,{rl:'ba',op:.94,r:40,anim:'kay'})); o.push(R(1400,540,950,950,{rl:'ac',st:true,lw:2,r:32,op:.55,anim:'belir',d:.1}));
+  o.push(T('etiket',F.etiket,1400,120,800,28,{rl:'ac',weight:600,d:.2})); o.push(C(1400,205,80,{rl:'ac',anim:'pop',d:.3})); o.push(T('qs','S',1400,205,80,46,{rl:'ba',weight:700,d:.35}));
+  o.push(T('soru',F.soru,1400,330,880,50,{rl:'wh',fam:'Playfair Display',weight:700,d:.5})); o.push(R(1400,435,600,3,{rl:'ac',anim:'belir',d:.8}));
+  o.push(C(1400,515,80,{rl:'wh',anim:'pop',d:.9})); o.push(T('qc','C',1400,515,80,46,{rl:'ba',weight:700,d:.95})); o.push(T('cevap',F.cevap,1400,655,880,32,{rl:'tx',weight:600,d:1.1})); ftC(h,F,o,1400,885,945,880,42); } return o; }
+
+/* öğrenci yorumu */
+function aQuote(h,F,D){ var T=h.T,R=h.R,I=h.I,G=h.G,o=[],j;
+ if(D){ o.push(G('v',.2,0,.45)); o.push(R(540,1000,960,1120,{rl:'ba',op:.94,r:44,anim:'kay'})); o.push(R(540,1000,925,1085,{rl:'ac',st:true,lw:2,r:36,op:.55,anim:'belir',d:.1}));
+  for(j=0;j<5;j++) o.push(I('yildiz',540+(j-2)*104,620,84,{rl:'ac',sw:2.2,anim:'pop',d:.3+j*.1}));
+  o.push(T('yorum',F.yorum,540,910,820,54,{rl:'wh',fam:'Playfair Display',weight:700,it:true,d:.8})); o.push(R(540,1175,420,3,{rl:'ac',anim:'belir',d:1.1}));
+  o.push(T('isim',F.isim,540,1255,820,52,{rl:'ac',weight:700,d:1.2})); o.push(T('rol',F.rol,540,1320,820,30,{rl:'tx',weight:500,d:1.25})); ftC(h,F,o,540,1440,1500,860,44);
+ } else { o.push(G('h',.2,.75,.0)); o.push(R(1400,540,980,940,{rl:'ba',op:.94,r:40,anim:'kay'})); o.push(R(1400,540,950,910,{rl:'ac',st:true,lw:2,r:32,op:.55,anim:'belir',d:.1}));
+  for(j=0;j<5;j++) o.push(I('yildiz',1400+(j-2)*92,155,72,{rl:'ac',sw:2.2,anim:'pop',d:.3+j*.1}));
+  o.push(T('yorum',F.yorum,1400,400,880,46,{rl:'wh',fam:'Playfair Display',weight:700,it:true,d:.8})); o.push(R(1400,595,400,3,{rl:'ac',anim:'belir',d:1.1}));
+  o.push(T('isim',F.isim,1400,660,880,46,{rl:'ac',weight:700,d:1.2})); o.push(T('rol',F.rol,1400,715,880,28,{rl:'tx',weight:500,d:1.25})); ftC(h,F,o,1400,830,885,880,42); } return o; }
+
+/* büyük slogan + simge */
+function aSlogan(h,F,D,op){ var T=h.T,TL=h.TL,R=h.R,I=h.I,G=h.G,o=[],ln=String(F.baslik).split('\n').length;
+ if(D){ var sz=fit(F.baslik,900,op.sz||110,.64),bh=ln*sz*1.18,yc=1010,yl=yc+bh/2+50; o.push(G('v',.3,0,.6)); o.push(G('v',.3,1,.95)); o.push(I(op.ic,540,yc-bh/2-190,200,{rl:'ac',sw:1.5,anim:'pop',d:.1}));
+  o.push(T('baslik',F.baslik,540,yc,940,sz,{rl:'wh',fam:op.fam||'Poppins',weight:op.wt||700,d:.4})); o.push(R(540,yl,420,4,{rl:'ac',anim:'belir',d:.8}));
+  o.push(T('alt',F.alt,540,yl+90,860,42,{rl:'tx',weight:500,gol:true,d:.9})); ftC(h,F,o,540,1640,1708,900,54);
+ } else { var sz2=fit(F.baslik,1050,(op.sz||110)*.8,.64),bh2=ln*sz2*1.18,yc2=380,yl2=yc2+bh2/2+45; o.push(G('h',.78,0,.9)); o.push(I(op.ic,260,yc2,230,{rl:'ac',sw:1.5,anim:'pop',d:.1}));
+  o.push(TL('baslik',F.baslik,470,yc2,1080,sz2,{rl:'wh',fam:op.fam||'Poppins',weight:op.wt||700,d:.4})); o.push(R(680,yl2,420,4,{rl:'ac',anim:'belir',d:.8}));
+  o.push(TL('alt',F.alt,470,yl2+70,1080,36,{rl:'tx',weight:500,gol:true,d:.9})); ftL(h,F,o,470,yl2+190,yl2+255,900,50); } return o; }
+var ASL=function(t,a){ return [['baslik','Başlık',t],['alt','Alt yazı',a]]; };
+
+/* tebrik */
+function aTebrik(h,F,D){ var T=h.T,R=h.R,C=h.C,G=h.G,o=[],i,cf=[[90,420,40],[960,380,56],[170,640,26],[900,700,34],[60,1000,48],[1010,1060,30],[130,1500,52],[950,1480,36],[260,330,24],[820,280,28],[540,300,20],[70,760,22]];
+ if(D){ o.push(G('v',.3,0,.5)); o.push(G('v',.45,1,.92)); cf.forEach(function(c,k){ o.push(C(c[0],c[1],c[2],{rl:k%2?'ac':'wh',op:.85,anim:'pop',d:.2+k*.07})); });
+  o.push(R(540,640,560,86,{rl:'ac',r:43,anim:'pop',d:.1})); o.push(T('etiket',F.etiket,540,640,520,36,{rl:'ba',d:.15}));
+  o.push(T('baslik',F.baslik,540,860,980,fit(F.baslik,940,230,.58),{rl:'ac',fam:'Dancing Script',weight:700,anim:'pop',d:.3})); o.push(T('isim',F.isim,540,1100,940,fit(F.isim,920,86,.66),{rl:'wh',weight:700,d:.6}));
+  o.push(R(540,1200,420,4,{rl:'ac',anim:'belir',d:.8})); o.push(T('alt',F.alt,540,1300,840,42,{rl:'tx',weight:500,d:.9})); ftC(h,F,o,540,1560,1628,900,52);
+ } else { o.push(G('h',.72,0,.8)); o.push(G('v',.5,1,.5)); cf.forEach(function(c,k){ o.push(C(150+((c[0]*1.7)|0),c[1]*.9+20,c[2]*.8,{rl:k%2?'ac':'wh',op:.85,anim:'pop',d:.2+k*.07})); });
+  o.push(R(960,180,520,78,{rl:'ac',r:39,anim:'pop',d:.1})); o.push(T('etiket',F.etiket,960,180,480,32,{rl:'ba',d:.15}));
+  o.push(T('baslik',F.baslik,960,400,1500,fit(F.baslik,1350,200,.58),{rl:'ac',fam:'Dancing Script',weight:700,anim:'pop',d:.3})); o.push(T('isim',F.isim,960,600,1400,fit(F.isim,1300,80,.66),{rl:'wh',weight:700,d:.6}));
+  o.push(T('alt',F.alt,960,720,1200,36,{rl:'tx',weight:500,d:.9})); ftC(h,F,o,960,860,915,900,46); } return o; }
+
+/* takvim kartı */
+function aTakvim(h,F,D){ var T=h.T,TL=h.TL,R=h.R,G=h.G,o=[];
+ if(D){ o.push(G('v',.3,0,.5)); o.push(G('v',.4,1,.93)); o.push(R(540,520,560,86,{rl:'ac',r:43,anim:'pop'})); o.push(T('etiket',F.etiket,540,520,520,34,{rl:'ba',d:.1}));
+  o.push(R(540,980,600,640,{rl:'wh',op:.97,r:48,anim:'pop',d:.2})); o.push(R(540,740,600,150,{rl:'ac',r:48,anim:'pop',d:.2})); o.push(R(540,790,600,60,{rl:'ac',anim:'pop',d:.2}));
+  o.push(T('ay',F.ay,540,740,560,78,{rl:'ba',weight:700,d:.4})); o.push(T('gun',F.gun,540,975,560,300,{rl:'ba',fam:'Bebas Neue',weight:400,d:.5})); o.push(T('gadi',F.gadi,540,1190,560,48,{rl:'ba',weight:600,d:.6}));
+  o.push(T('baslik',F.baslik,540,1420,940,76,{rl:'wh',weight:700,d:.8})); o.push(T('alt',F.alt,540,1540,860,38,{rl:'tx',weight:500,d:.9})); ftC(h,F,o,540,1650,1718,900,50);
+ } else { o.push(G('h',.78,0,.88)); o.push(R(360,540,480,640,{rl:'wh',op:.97,r:40,anim:'pop',d:.2})); o.push(R(360,285,480,130,{rl:'ac',r:40,anim:'pop',d:.2})); o.push(R(360,330,480,44,{rl:'ac',anim:'pop',d:.2}));
+  o.push(T('ay',F.ay,360,285,440,62,{rl:'ba',weight:700,d:.4})); o.push(T('gun',F.gun,360,515,440,250,{rl:'ba',fam:'Bebas Neue',weight:400,d:.5})); o.push(T('gadi',F.gadi,360,745,440,40,{rl:'ba',weight:600,d:.6}));
+  o.push(R(1230,200,520,76,{rl:'ac',r:38,anim:'pop'})); o.push(T('etiket',F.etiket,1230,200,480,30,{rl:'ba',d:.1}));
+  o.push(TL('baslik',F.baslik,760,420,1080,88,{rl:'wh',weight:700,d:.8})); o.push(TL('alt',F.alt,760,560,1080,36,{rl:'tx',weight:500,d:.9})); ftL(h,F,o,760,720,785,1000,56); } return o; }
+
+/* iletişim / randevu */
+function aIlet(h,F,D){ var T=h.T,TL=h.TL,R=h.R,C=h.C,I=h.I,G=h.G,o=[];
+ if(D){ o.push(G('v',.3,0,.55)); o.push(G('v',.35,1,.94)); o.push(C(540,640,210,{rl:'ac',anim:'pop',d:.1})); o.push(I('telefon',540,640,112,{rl:'ba',sw:2,d:.3}));
+  o.push(T('baslik',F.baslik,540,860,900,100,{rl:'wh',weight:700,d:.4})); o.push(T('tel',F.tel,540,1030,960,96,{rl:'ac',d:.6})); o.push(R(540,1120,500,4,{rl:'ac',anim:'belir',d:.8}));
+  o.push(I('konum',150,1230,50,{rl:'ac',d:.9})); o.push(TL('yer',F.yer,215,1230,800,38,{rl:'wh',weight:600,d:.9})); o.push(I('saat',150,1330,50,{rl:'ac',d:1})); o.push(TL('saat',F.saat,215,1330,800,38,{rl:'wh',weight:600,d:1}));
+  o.push(T('firma',F.firma,540,1500,940,46,{rl:'tx',weight:700,d:1.2}));
+ } else { o.push(G('h',.78,0,.9)); o.push(C(250,380,230,{rl:'ac',anim:'pop',d:.1})); o.push(I('telefon',250,380,124,{rl:'ba',sw:2,d:.3}));
+  o.push(TL('baslik',F.baslik,470,270,1300,88,{rl:'wh',weight:700,d:.4})); o.push(TL('tel',F.tel,470,410,1300,100,{rl:'ac',d:.6}));
+  o.push(I('konum',495,560,46,{rl:'ac',d:.9})); o.push(TL('yer',F.yer,550,560,1200,36,{rl:'wh',weight:600,d:.9})); o.push(I('saat',495,640,46,{rl:'ac',d:1})); o.push(TL('saat',F.saat,550,640,1200,36,{rl:'wh',weight:600,d:1}));
+  o.push(TL('firma',F.firma,470,780,1300,42,{rl:'tx',weight:700,d:1.2})); } return o; }
+
+/* —— şablonlar —— */
+S('s_kayit','Ders Kayıtları Başladı',0,AH(['YENİ DÖNEM','DERS\nKAYITLARI\nBAŞLADI!','A ve B sınıfı ehliyet kursu','A SINIFI EHLİYET','B SINIFI EHLİYET','Esnek ders saatleri','Deneyimli eğitmenler','HEMEN KAYIT OL']),aHero);
+S('s_gec','Geç Kalma',1,AH(['FIRSATI KAÇIRMA','EHLİYET İÇİN\nGEÇ KALMA!','Kontenjanlar sınırlıdır, yerini şimdi ayırt.','B SINIFI','A SINIFI','Taksit imkanı','Hafta sonu grupları','YERİNİ AYIRT']),aHero,{cen:true});
+S('s_asinif','A Sınıfı Ehliyet',2,AB(['MOTOSİKLET','A','SINIFI EHLİYET','Motosiklet ehliyeti için kayıtlar açık','HEMEN KAYIT OL']),aBig,{bsz:600});
+S('s_bsinif','B Sınıfı Ehliyet',3,AB(['OTOMOBİL','B','SINIFI EHLİYET','Otomobil ehliyeti için kayıtlar açık','HEMEN KAYIT OL']),aBig,{bsz:600});
+S('s_siniflar','Ehliyet Sınıfları',4,[['baslik','Başlık','EHLİYET SINIFLARI'],['alt','Alt yazı','Hangi sınıfı almak istiyorsun?'],['k0','Harf 1','A'],['l0','Yazı 1','Motosiklet'],['k1','Harf 2','B'],['l1','Yazı 2','Otomobil'],['k2','Harf 3','C'],['l2','Yazı 3','Kamyon'],['k3','Harf 4','D'],['l3','Yazı 4','Otobüs']],aGrid);
+S('s_kampanya','Kampanya',1,AB(['KAMPANYA','%20','İNDİRİM','Bu aya özel kayıtlarda geçerli','FIRSATI KAÇIRMA']),aBig,{bsz:380});
+S('s_taksit','Taksit İmkanı',3,AB(['KOLAY ÖDEME','12','TAKSİT İMKANI','Kredi kartına taksitle ödeme','DETAYLI BİLGİ']),aBig,{bsz:420});
+S('s_basari','Sınav Başarısı',0,AB(['BAŞARIMIZ','%90','SINAV BAŞARISI','Sen de aramıza katıl','KAYIT OL']),aBig,{bsz:380});
+S('s_yagmur','Yağışlı Havada Dikkat',3,AL('YAĞIŞLI HAVADA\nDİKKAT ET',['Hızını azalt','Takip mesafesini artır','Farlarını yak','Ani fren yapma']),aList,{ic:'yagmur'});
+S('s_takip','Güvenli Takip Mesafesi',0,AL('GÜVENLİ TAKİP\nMESAFESİ',['3 saniye kuralını uygula','Yağmurda mesafeyi artır','Öndeki aracın fren lambasına bak','Telefonla ilgilenme']),aList,{ic:'araba'});
+S('s_motor','Motosiklette Güvenlik',2,AL('MOTOSİKLETTE\nGÜVENLİK',['Kaskını mutlaka tak','Koruyucu ekipman giy','Işıklarını kontrol et','Hızını yola göre ayarla']),aList,{ic:'motor'});
+S('s_evrak','Kayıt Evrakları',4,AL('KAYIT İÇİN\nGEREKLİ EVRAKLAR',['Nüfus cüzdanı fotokopisi','Sağlık raporu','Vesikalık fotoğraf','Öğrenim belgesi']),aList,{ic:'belge'});
+S('s_teorik','Teorik Sınav Hazırlık',1,AL('TEORİK SINAVA\nHAZIRLIK',['Deneme sınavları','Konu anlatımları','Soru çözüm saatleri','Eğitmen desteği']),aList,{ic:'kitap'});
+S('s_adimlar','Ehliyete 4 Adım',4,[['baslik','Başlık','EHLİYETE 4 ADIM'],['s0','Adım 1','Kayıt ol'],['s1','Adım 2','Teorik eğitim'],['s2','Adım 3','Direksiyon eğitimi'],['s3','Adım 4','Sınav ve ehliyet']],aSteps);
+S('s_sss','Sık Sorulan Soru',2,[['etiket','Üst yazı','SIK SORULAN SORULAR'],['soru','Soru','Kaç ders almam gerekir?'],['cevap','Cevap','Ders sayısı adayın ilerlemesine göre belirlenir. Eğitmenin sana yol gösterir.']],aQA);
+S('s_yorum','Öğrenci Yorumu',3,[['yorum','Yorum','Eğitmenler çok ilgiliydi, ilk sınavda geçtim. Herkese tavsiye ederim.'],['isim','Ad Soyad','Ayşe K.'],['rol','Alt yazı','B sınıfı mezunumuz']],aQuote);
+S('s_kemer','Emniyet Kemeri',1,ASL('EMNİYET KEMERİ\nHAYAT KURTARIR','Yola çıkmadan önce tak, herkes için tak.'),aSlogan,{ic:'kalkan',sz:118});
+S('s_gece','Gece Sürüşü',2,ASL('GECE SÜRÜŞÜNDE\nDİKKAT','Farlarını doğru ayarla, hızını düşür.'),aSlogan,{ic:'saat',sz:118});
+S('s_aliskanlik','Güvenli Sürüş',4,ASL('GÜVENLİ SÜRÜŞ\nBİR ALIŞKANLIKTIR','Her yolculukta kurallara uy.'),aSlogan,{ic:'direksiyon',sz:114,fam:'Playfair Display'});
+S('s_randevu','Randevu Al',0,[['baslik','Başlık','RANDEVU AL'],['yer','Adres','Dikmen / Ankara'],['saat','Çalışma saatleri','Hafta içi 09.00 - 18.00']],aIlet);
+S('s_donem','Yeni Dönem',3,[['etiket','Üst etiket','YENİ DÖNEM BAŞLIYOR'],['ay','Ay','OCAK'],['gun','Gün','15'],['gadi','Gün adı','Pazartesi'],['baslik','Başlık','GRUP KAYITLARI\nDEVAM EDİYOR'],['alt','Alt yazı','Kontenjanlar sınırlıdır']],aTakvim);
+S('s_direksiyon','Direksiyon Eğitimi',0,AH(['UYGULAMALI EĞİTİM','DİREKSİYON\nEĞİTİMİ','Deneyimli eğitmenlerle güvenle öğren','Şehir içi sürüş','Park etme','Yokuş kalkış','Sınav parkuru','RANDEVU AL']),aHero,{fam:'Bebas Neue',wt:400});
+S('s_src','SRC Belgesi',4,AH(['MESLEKİ YETERLİLİK','SRC\nBELGESİ','Profesyonel sürücülük için ilk adım','Yolcu taşımacılığı','Eşya taşımacılığı','Tehlikeli madde','Sınav hazırlığı','BİLGİ AL']),aHero);
+S('s_kis','Kış Gelmeden',2,AH(['FAZLA DÜŞÜNME','KIŞ GELMEDEN\nKAYIT OL','Soğuk havalar gelmeden ehliyetini al','','','','','HEMEN ARA']),aHero,{ch:0,cen:true});
+S('s_yariyil','Yarıyıl Tatili',3,AH(['ÖĞRENCİLERE ÖZEL','YARIYIL\nTATİLİNDE\nEHLİYET AL','Tatilini değerlendir, ehliyetini al','Hafta içi grupları','Hafta sonu grupları','Öğrenci indirimi','Taksit imkanı','KAYIT OL']),aHero);
+S('s_ehliyet','Ehliyetini Aldı',1,[['etiket','Üst etiket','EHLİYETİNİ ALDI'],['baslik','Başlık','Tebrikler!'],['isim','Ad Soyad','Ad Soyad'],['alt','Alt yazı','Güvenli yolculuklar dileriz!']],aTebrik);
+S('s_ozelgun','Özel Gün Kutlama',0,[['etiket','Tarih','30 KASIM'],['baslik','Başlık','Kutlu Olsun'],['isim','Gün adı','DÜNYA ŞOFÖRLER GÜNÜ'],['alt','Alt yazı','Yolların emektarlarına teşekkürler.']],aTebrik);
+
+var AG=function(t,a,p){ var r=[['baslik','Başlık',t],['alt','Alt yazı',a]]; for(var i=0;i<4;i++){ r.push(['k'+i,'Büyük yazı '+(i+1),p[i][0]]); r.push(['l'+i,'Yazı '+(i+1),p[i][1]]); } return r; };
+var AS4=function(t,s){ return [['baslik','Başlık',t],['s0','Adım 1',s[0]],['s1','Adım 2',s[1]],['s2','Adım 3',s[2]],['s3','Adım 4',s[3]]]; };
+var AQA=function(q,a){ return [['etiket','Üst yazı','SIK SORULAN SORULAR'],['soru','Soru',q],['cevap','Cevap',a]]; };
+var AQ=function(y,i,r){ return [['yorum','Yorum',y],['isim','Ad Soyad',i],['rol','Alt yazı',r]]; };
+var AT=function(a){ return [['etiket','Üst etiket',a[0]],['baslik','Başlık',a[1]],['isim','Ad / yazı',a[2]],['alt','Alt yazı',a[3]]]; };
+var AK=function(a){ return [['etiket','Üst etiket',a[0]],['ay','Ay',a[1]],['gun','Gün',a[2]],['gadi','Gün adı',a[3]],['baslik','Başlık',a[4]],['alt','Alt yazı',a[5]]]; };
+var AI=function(b,y,s){ return [['baslik','Başlık',b],['yer','Adres',y],['saat','Çalışma saatleri',s]]; };
+function KAT(kat,firma,sp){ CUR={kat:kat,firma:firma,sp:sp}; }
+var P=function(n,ba,ac,tx){ return [n,{ba:ba,ac:ac,tx:tx}]; };
+
+/* ===== EMLAK (yeni) ===== */
+KAT('emlak','Emlak Ofisi Adı',[P('Lacivert ve altın','#10214A','#D8B36A','#F6F0E2'),P('Zümrüt','#0F3B33','#E2C27A','#F3F1E7'),P('Bordo','#4B1020','#E9C9A0','#FBF3EA'),P('Siyah ve altın','#14151A','#D4A650','#F5F1E8'),P('Mavi ve turuncu','#0E2F57','#FF9A3D','#EAF2FB')]);
+S('e_satilik2','Satılık Daire (Kutulu)',0,AH(['SATILIK','SATILIK\nDAİRE','Merkezi konumda, kullanışlı yaşam alanı','3+1','120 m²','Asansörlü','Otoparklı','DETAYLI BİLGİ']),aHero);
+S('e_kiralik2','Kiralık Daire (Kutulu)',4,AH(['KİRALIK','KİRALIK\nDAİRE','Hemen taşınmaya hazır','2+1','Site içi','Metroya yakın','Güvenlikli','HEMEN ARA']),aHero,{cen:true});
+S('e_firsat','Fırsat Daire',2,AB(['FIRSAT DAİRE','%15','İNDİRİM FIRSATI','Sınırlı sayıda dairede geçerli','BİLGİ AL']),aBig,{bsz:380});
+S('e_yeniproje','Yeni Proje Satışta',1,AH(['YENİ PROJE','YENİ PROJE\nSATIŞTA','Modern mimari, geniş sosyal alanlar','Kapalı otopark','Güvenlik','Spor salonu','Çocuk parkı','RANDEVU AL']),aHero,{fam:'Bebas Neue',wt:400});
+S('e_oda','Daire Tipleri',3,AG('DAİRE TİPLERİ','Sana uygun olanı seç',[['1+1','Başlangıç'],['2+1','Genç aile'],['3+1','Geniş aile'],['4+1','Dubleks']]),aGrid);
+S('e_alirken','Ev Alırken Dikkat',0,AL('EV ALIRKEN\nDİKKAT EDİLECEKLER',['Tapu durumunu kontrol et','Konum ve ulaşımı incele','Yapı yaşı ve denetimi','Aidat ve giderleri sor']),aList,{ic:'ev'});
+S('e_tapu','Tapu İşlemleri',1,AL('TAPU İŞLEMLERİ\nİÇİN GEREKLİ',['Nüfus cüzdanı','Vesikalık fotoğraf','DASK poliçesi','Tapu harcı makbuzu']),aList,{ic:'belge'});
+S('e_kredi','Konut Kredisi Hazırlık',4,AL('KONUT KREDİSİ\nİÇİN HAZIRLIK',['Gelir belgeni hazırla','Kredi notunu kontrol et','Peşinatını belirle','Bankaları karşılaştır']),aList,{ic:'para'});
+S('e_bolge','Bölge Avantajları',2,AL('BU BÖLGEDE\nNEDEN YAŞAMALI?',['Metro ve toplu ulaşım','Okul ve hastaneler','Alışveriş merkezleri','Park ve yeşil alan']),aList,{ic:'konum'});
+S('e_satis4','Evini 4 Adımda Sat',3,AS4('EVİNİ 4 ADIMDA SAT',['Ücretsiz değerleme','Fotoğraf ve ilan','Alıcı görüşmeleri','Tapu ve teslim']),aSteps);
+S('e_alis4','Ev Alma 4 Adım',0,AS4('EV ALMA 4 ADIM',['İhtiyacını belirle','Evleri birlikte gez','Fiyatı görüş','Tapuyu devral']),aSteps);
+S('e_sss','Sık Sorulan Soru',1,AQA('Evimi satmak ne kadar sürer?','Fiyat ve konuma göre değişir. Ücretsiz değerleme ile süreyi birlikte planlarız.'),aQA);
+S('e_sss2','Sık Sorulan Soru 2',4,AQA('Komisyon ne zaman ödenir?','Satış tapuda tamamlandığında ödenir. Öncesinde ücret almayız.'),aQA);
+S('e_yorum','Müşteri Yorumu',2,AQ('Evimizi kısa sürede sattılar, süreci çok rahat yönettiler. Teşekkürler.','Mehmet B.','Evini satan müşterimiz'),aQuote);
+S('e_yorum2','Müşteri Yorumu 2',3,AQ('Hayalimizdeki evi birlikte bulduk, her adımda yanımızdaydılar.','Zeynep ve Ali','Ev sahibi olan müşterimiz'),aQuote);
+S('e_hayal','Hayalindeki Ev',0,ASL('HAYALİNDEKİ EV\nBURADA','Birlikte bulalım.'),aSlogan,{ic:'ev',sz:118});
+S('e_yatirim','Gayrimenkul Yatırımı',3,ASL('GAYRİMENKUL\nGELECEK YATIRIMDIR','Doğru yatırımı birlikte seçelim.'),aSlogan,{ic:'bina',sz:110,fam:'Playfair Display'});
+S('e_anahtar','Anahtar Teslimi',1,AT(['ANAHTAR TESLİMİ','Hayırlı Olsun!','Ad Soyad','Yeni evinizde mutlu günler dileriz!']),aTebrik);
+S('e_yeniyil','Yeni Yıl',4,AT(['YENİ YIL','Mutlu Yıllar','2027','Yeni yılda yeni evlere!']),aTebrik);
+S('e_randevu','Randevu Al',2,AI('RANDEVU AL','Çankaya / Ankara','Hafta içi 09.00 - 19.00'),aIlet);
+S('e_acikev2','Açık Ev Günü (Takvim)',1,AK(['AÇIK EV GÜNÜ','ŞUBAT','10','Cumartesi','KAPILAR AÇIK','Gel, evi yerinde gör']),aTakvim);
+S('e_arsa2','İmarlı Arsa',3,AB(['YATIRIMLIK','İMAR','İMARLI ARSA','Tapu hazır, hemen devir','BİLGİ AL']),aBig,{bsz:330});
+S('e_dukkan','Satılık Dükkan',0,AH(['TİCARİ','SATILIK\nDÜKKAN','Işlek caddede, yüksek kazanç','Köşe başı','Geniş vitrin','Depolu','Kiracılı','BİLGİ AL']),aHero);
+S('e_taksit2','Vade Fırsatı',4,AB(['KOLAY ÖDEME','36','AY VADE FIRSATI','Peşinat ve taksit seçenekleri','DETAYLI BİLGİ']),aBig,{bsz:420});
+S('e_deger','Ücretsiz Değerleme',2,AH(['ÜCRETSİZ','EVİNİN DEĞERİ\nNE KADAR?','Uzman ekibimizle ücretsiz değerleme','','','','','DEĞERLEME İSTE']),aHero,{ch:0,cen:true});
+
+/* ===== GELİNLİK ===== */
+KAT('gelinlik','Gelinlik Mağaza Adı',[P('Gül ve şampanya','#4A1F33','#F4C7A1','#FBEFEA'),P('Pudra pembe','#5A2A3C','#FFD9E0','#FFF1F3'),P('Zümrüt ve altın','#10352E','#E8CB8A','#EFF5EE'),P('Lacivert ve gümüş','#141E3C','#D9DEE8','#EEF1F7'),P('Siyah ve altın','#17141A','#E3C088','#F6EFE4')]);
+S('g_yeni','Yeni Koleksiyon',0,AH(['YENİ SEZON','2027 GELİNLİK\nKOLEKSİYONU','Hayalindeki gelinliği bizimle bul','Prenses model','Balık model','A kesim','Dantelli','RANDEVU AL']),aHero,{fam:'Playfair Display'});
+S('g_randevu','Deneme Randevusu',1,AH(['RANDEVU','GELİNLİK DENEME\nRANDEVUSU','Sana özel deneme saati ayırıyoruz','','','','','RANDEVU AL']),aHero,{ch:0,cen:true});
+S('g_indirim','Sezon Sonu İndirimi',2,AB(['SEZON SONU','%30','İNDİRİM','Seçili gelinliklerde geçerli','FIRSATI YAKALA']),aBig,{bsz:380});
+S('g_kiralik','Kiralık Gelinlikler',3,AH(['KİRALIK','KİRALIK\nGELİNLİKLER','Bütçene uygun, şık seçenekler','Prova dahil','Temizlik dahil','Geniş beden','Hızlı teslim','İNCELE']),aHero);
+S('g_modeller','Gelinlik Modelleri',4,AG('GELİNLİK MODELLERİ','Hangi model sana yakışır?',[['A','A Kesim'],['P','Prenses'],['B','Balık'],['S','Sade']]),aGrid);
+S('g_secerken','Gelinlik Seçerken',0,AL('GELİNLİK SEÇERKEN',['Vücut tipine uygun model seç','Kumaşı elinle dene','Prova için erken gel','Bütçeni baştan belirle']),aList,{ic:'elbise'});
+S('g_prova','Prova Günü',1,AL('PROVA GÜNÜ\nHAZIRLIĞI',['Uygun ayakkabı getir','Saç modelini düşün','Güvendiğin biri yanında olsun','Rahat ol, keyfini çıkar']),aList,{ic:'yildiz'});
+S('g_adim','Gelinliğini 4 Adımda Seç',2,AS4('GELİNLİĞİNİ 4 ADIMDA SEÇ',['Randevu al','Modelleri dene','Provanı yap','Teslim al']),aSteps);
+S('g_sss','Sık Sorulan Soru',3,AQA('Provaya kaç kişi gelebilir?','En fazla 3 kişi gelmenizi öneririz, daha rahat karar verirsin.'),aQA);
+S('g_sss2','Sık Sorulan Soru 2',0,AQA('Gelinlik ne zaman teslim edilir?','Düğün tarihinden en geç bir hafta önce hazır olur.'),aQA);
+S('g_yorum','Gelin Yorumu',1,AQ('Hayalimdeki gelinliği buldum. İlgi ve emek için teşekkürler.','Elif K.','Gelinimiz'),aQuote);
+S('g_yorum2','Gelin Yorumu 2',4,AQ('Prova süreci çok keyifliydi, her detayı düşünmüşler.','Merve T.','Gelinimiz'),aQuote);
+S('g_hayal','Hayalindeki Gelinlik',2,ASL('HAYALİNDEKİ GELİNLİK\nBURADA','Seni bekliyoruz.'),aSlogan,{ic:'elbise',sz:104,fam:'Playfair Display'});
+S('g_gunu','En Güzel Sen Ol',0,ASL('EN ÖZEL GÜNÜNDE\nEN GÜZEL SEN OL','Gelinlik, abiye, aksesuar.'),aSlogan,{ic:'kalp',sz:108});
+S('g_tebrik','Evleniyorlar',1,AT(['EVLENİYORLAR','Mutluluklar!','Ad ve Ad','Bir ömür boyu mutluluk dileriz!']),aTebrik);
+S('g_nisan','Nişan Tebriği',3,AT(['NİŞAN','Hayırlı Olsun','Ad ve Ad','Nişanınız kutlu olsun!']),aTebrik);
+S('g_anneler','Anneler Günü',4,AT(['ANNELER GÜNÜ','Anneler Günü','Kutlu Olsun','Tüm annelerin günü kutlu olsun.']),aTebrik);
+S('g_takvim','Koleksiyon Lansmanı',2,AK(['YENİ KOLEKSİYON','ŞUBAT','20','Cumartesi','KOLEKSİYON\nLANSMANI','Davetlisin']),aTakvim);
+S('g_adres','Bizi Ziyaret Et',0,AI('BİZİ ZİYARET ET','Kızılay / Ankara','Her gün 10.00 - 20.00'),aIlet);
+S('g_aksesuar','Aksesuar',3,AH(['AKSESUAR','AKSESUAR\nKOLEKSİYONU','Gelinliğini tamamla','Taçlar','Tüller','Eldivenler','Takılar','İNCELE']),aHero);
+S('g_abiye','Abiye Elbise',4,AH(['ABİYE','ABİYE ELBİSE\nKOLEKSİYONU','Nişan, kına ve davetler için','Uzun abiye','Kısa abiye','Büyük beden','Özel dikim','İNCELE']),aHero);
+
+/* ===== DÜĞÜN MEKANI ===== */
+KAT('dugun','Mekan Adı',[P('Bordo ve altın','#4B1020','#E9C9A0','#FBF3EA'),P('Orman yeşili','#10352E','#E8CB8A','#EFF5EE'),P('Lacivert ve altın','#10214A','#D8B36A','#F6F0E2'),P('Siyah ve altın','#17141A','#E3C088','#F6EFE4'),P('Mor ve pembe','#3B1B4E','#F7B6D2','#F8EAFB')]);
+S('d_rezerv','Tarih Ayırt',0,AH(['TARİH AYIRT','DÜĞÜN TARİHİNİ\nAYIRT','2027 sezonu için tarihler doluyor','Bahçe','Salon','Teras','Fotoğraf alanı','TARİH AL']),aHero);
+S('d_bahce','Bahçede Düğün',1,AH(['AÇIK HAVA','BAHÇEDE\nDÜĞÜN','Doğayla iç içe unutulmaz bir gün','Geniş bahçe','Gün batımı','Dekor alanı','Otopark','RANDEVU AL']),aHero,{fam:'Playfair Display'});
+S('d_kapasite','Mekan Kapasitesi',2,AG('MEKAN KAPASİTESİ','Davetli sayına göre seç',[['100','Kişilik'],['250','Kişilik'],['500','Kişilik'],['800','Kişilik']]),aGrid);
+S('d_paket','Erken Rezervasyon',3,AB(['ERKEN REZERVASYON','%10','İNDİRİM','Seçili tarihlerde geçerli','RANDEVU AL']),aBig,{bsz:380});
+S('d_dahil','Pakete Dahil Olanlar',0,AL('PAKETE DAHİL\nOLANLAR',['Masa ve sandalye düzeni','Ses ve ışık sistemi','Karşılama ve servis','Gelin odası']),aList,{ic:'kadeh'});
+S('d_secerken','Mekan Seçerken',1,AL('MEKAN SEÇERKEN\nSOR',['Kapasite yeterli mi?','Otopark var mı?','Yağmur planı var mı?','Fiyata neler dahil?']),aList,{ic:'bina'});
+S('d_adim','Düğün İçin 4 Adım',2,AS4('DÜĞÜN İÇİN 4 ADIM',['Mekanı gez','Tarihi ayırt','Menüyü seç','Düğün günü']),aSteps);
+S('d_sss','Sık Sorulan Soru',3,AQA('Tarihi nasıl ayırtırım?','Mekanı gezdikten sonra kapora ile tarihin ayrılır.'),aQA);
+S('d_sss2','Sık Sorulan Soru 2',4,AQA('Yağmur olursa ne olur?','Kapalı salon alternatifimiz hazırdır, düğününüz aksamaz.'),aQA);
+S('d_yorum','Çift Yorumu',0,AQ('Düğünümüz hayal ettiğimizden güzeldi. Ekibe çok teşekkürler.','Ayşe ve Can','Düğün yapan çiftimiz'),aQuote);
+S('d_yorum2','Çift Yorumu 2',1,AQ('Misafirlerimiz mekana ve ikramlara hayran kaldı.','Selin ve Burak','Düğün yapan çiftimiz'),aQuote);
+S('d_hayal','Hayalindeki Düğün',2,ASL('HAYALİNDEKİ DÜĞÜN\nBURADA BAŞLAR','Mekanımızı yerinde gör.'),aSlogan,{ic:'halka',sz:104});
+S('d_kina','Kına Gecesi',3,ASL('KINA GECESİ\nDE BURADA','Salon ve bahçe seçenekleri.'),aSlogan,{ic:'yildiz',sz:116,fam:'Playfair Display'});
+S('d_tebrik','Hayırlı Olsun',4,AT(['DÜĞÜN','Hayırlı Olsun','Ad ve Ad','Mutlu yuvanız bereketli olsun!']),aTebrik);
+S('d_nikah','Nikah Törenleri',0,AH(['NİKAH','NİKAH\nTÖRENLERİ','Samimi ve şık nikah organizasyonu','Nikah salonu','Çiçek düzeni','Fotoğraf','İkram','BİLGİ AL']),aHero);
+S('d_takvim','Mekan Tanıtım Günü',1,AK(['KAPILAR AÇIK','MAYIS','18','Pazar','MEKAN TANITIM\nGÜNÜ','Gel, mekanı gez']),aTakvim);
+S('d_adres','Bize Ulaş',2,AI('BİZE ULAŞ','Eskişehir','Her gün 09.00 - 20.00'),aIlet);
+S('d_sezon','2027 Sezonu',3,AB(['2027 SEZONU','2027','TARİHLER AÇILDI','Hemen yerini ayırt','TARİH AL']),aBig,{bsz:380});
+S('d_kisitli','Son Boş Tarihler',4,AH(['SON TARİHLER','SON BOŞ\nTARİHLER','Sezon dolmadan yerini ayırt','','','','','HEMEN ARA']),aHero,{ch:0,cen:true});
+S('d_menu','Menü Seçenekleri',0,AH(['MENÜ','LEZZETLİ MENÜ\nSEÇENEKLERİ','Misafirleriniz doyasıya yesin','Açık büfe','Servis','Pasta','İkram','MENÜYÜ İNCELE']),aHero);
+S('d_sevgili','Sevgililer Günü',1,AT(['SEVGİLİLER GÜNÜ','14 Şubat','Kutlu Olsun','Sevgiyle kalın.']),aTebrik);
+
+/* ===== GÜZELLİK MERKEZİ ===== */
+KAT('guzellik','Güzellik Merkezi Adı',[P('Mor ve pembe','#3B1B4E','#FF8FC2','#F8EAFB'),P('Siyah ve rose','#17141A','#E8A6A0','#F6ECEA'),P('Bordo ve şampanya','#4B1020','#EBD2A6','#FBF1EA'),P('Petrol ve mercan','#0F3A44','#FF8A78','#E9F5F5'),P('Koyu yeşil ve nane','#12362E','#A8E6CF','#ECF7F2')]);
+S('b_cilt','Cilt Bakımı Paketleri',0,AH(['YENİ SEZON','CİLT BAKIMI\nPAKETLERİ','Işıltılı bir cilt için profesyonel bakım','Cilt analizi','Hydrafacial','Leke bakımı','Nemlendirme','RANDEVU AL']),aHero);
+S('b_lazer','Lazer Epilasyon',1,AB(['LAZER EPİLASYON','%30','İNDİRİM','Yeni dönem paketlerinde geçerli','RANDEVU AL']),aBig,{bsz:380});
+S('b_hizmet','Hizmetlerimiz',2,AG('HİZMETLERİMİZ','Sana en uygun bakımı seç',[['SAÇ','Kesim ve boya'],['CİLT','Cilt bakımı'],['EL','Manikür'],['KAŞ','Kaş ve kirpik']]),aGrid);
+S('b_gelin','Gelin Makyajı',3,AH(['GELİN','GELİN\nMAKYAJI','Özel gününde kusursuz görün','Deneme makyajı','Saç tasarımı','Kalıcı ürünler','Evde hizmet','RANDEVU AL']),aHero,{fam:'Playfair Display'});
+S('b_makyaj','Makyaj',4,AH(['MAKYAJ','MAKYAJ\nHİZMETİ','Her ortama uygun profesyonel makyaj','Gün makyajı','Abiye makyaj','Kaş tasarımı','Kirpik','RANDEVU AL']),aHero);
+S('b_ipucu','Cilt Bakımı İpuçları',0,AL('CİLT BAKIMINDA\nDOĞRU ALIŞKANLIKLAR',['Her gün güneş kremi sür','Bol su iç','Yüzünü her gece temizle','Düzenli bakım yaptır']),aList,{ic:'cicek'});
+S('b_sac','Saç Bakımı İpuçları',1,AL('SAÇ BAKIMI\nİPUÇLARI',['Çok sıcak suyla yıkama','Uçlarını düzenli kestir','Fön ısısını düşür','Haftalık maske yap']),aList,{ic:'yildiz'});
+S('b_oncesi','Randevudan Önce',2,AL('RANDEVUDAN\nÖNCE',['Yüzünü temiz bırak','Rahat kıyafet giy','Alerjini mutlaka söyle','Zamanında gel']),aList,{ic:'saat'});
+S('b_adim','Bakım İçin 4 Adım',3,AS4('BAKIM İÇİN 4 ADIM',['Randevu al','Cilt analizi','Bakımını yaptır','Sonucu gör']),aSteps);
+S('b_sss','Sık Sorulan Soru',4,AQA('Bakım kaç dakika sürer?','Uygulamaya göre 45-90 dakika sürer. Randevuda sana net süreyi söyleriz.'),aQA);
+S('b_sss2','Sık Sorulan Soru 2',0,AQA('Lazer kaç seansta biter?','Kişiye göre değişir. Ücretsiz analizde sana özel plan çıkarırız.'),aQA);
+S('b_yorum','Müşteri Yorumu',1,AQ('Cildim çok daha canlı. Ekibin ilgisi harikaydı.','Ceren A.','Müşterimiz'),aQuote);
+S('b_yorum2','Müşteri Yorumu 2',2,AQ('Gelin makyajım tam hayal ettiğim gibiydi, teşekkürler.','Esra D.','Gelinimiz'),aQuote);
+S('b_zaman','Kendine Zaman Ayır',3,ASL('KENDİNE\nZAMAN AYIR','Bakım yaptırmak sana iyi gelir.'),aSlogan,{ic:'kalp',sz:122,fam:'Playfair Display'});
+S('b_isilti','Işıldamaya Hazır mısın',4,ASL('IŞILDAMAYA\nHAZIR MISIN?','Randevunu şimdi al.'),aSlogan,{ic:'yildiz',sz:122});
+S('b_kampanya','Arkadaşınla Gel',0,AB(['KAMPANYA','1+1','AYRICALIKLI FIRSAT','Arkadaşınla gel, birlikte kazan','RANDEVU AL']),aBig,{bsz:420});
+S('b_kadinlar','Kadınlar Günü',1,AT(['KADINLAR GÜNÜ','8 Mart','Kutlu Olsun','Tüm kadınların günü kutlu olsun.']),aTebrik);
+S('b_anneler','Anneler Günü',2,AT(['ANNELER GÜNÜ','Anneler Günü','Kutlu Olsun','Tüm annelere sevgiyle.']),aTebrik);
+S('b_acilis','Yeni Şube Açılışı',3,AK(['YENİ ŞUBE','NİSAN','5','Cumartesi','AÇILIŞ GÜNÜ','Hepinizi bekliyoruz']),aTakvim);
+S('b_adres','Randevu Al',4,AI('RANDEVU AL','Çankaya / Ankara','Her gün 10.00 - 20.00'),aIlet);
+
+/* ===== EĞİTİM / KURS ===== */
+KAT('egitim','Kurs Merkezi Adı',[P('Mavi ve sarı','#0E2A5C','#FFC83D','#E8EEFA'),P('Yeşil ve turuncu','#0F3B2E','#FF9A3D','#EAF5EE'),P('Mor ve limon','#2E1B5C','#D5F03B','#F0EAFB'),P('Siyah ve turkuaz','#111418','#3DD6C6','#E8F5F3'),P('Bordo ve krem','#4B1020','#F2DFB8','#FBF3EA')]);
+S('k_kayit','Yeni Dönem Kayıtları',0,AH(['KAYITLAR BAŞLADI','YENİ DÖNEM\nKAYITLARI','Küçük gruplarla verimli eğitim','Uzman eğitmen','Deneme sınavı','Birebir destek','Çalışma salonu','KAYIT OL']),aHero);
+S('k_yks','YKS Hazırlık',1,AB(['SINAV HAZIRLIK','YKS','HAZIRLIK GRUBU','Hedefine birlikte yürüyelim','KAYIT OL']),aBig,{bsz:460});
+S('k_lgs','LGS Hazırlık',2,AB(['8. SINIFLAR','LGS','HAZIRLIK KURSU','Sınava özel program','KAYIT OL']),aBig,{bsz:460});
+S('k_dil','Yabancı Dil',3,AH(['YABANCI DİL','İNGİLİZCE\nKURSLARI','Konuşarak öğren','Yetişkin grupları','Çocuk grupları','Konuşma kulübü','Sertifika','SEVİYENİ ÖĞREN']),aHero);
+S('k_etut','Etüt Merkezi',4,AH(['ETÜT','ETÜT\nMERKEZİ','Ödev ve ders desteği','İlkokul','Ortaokul','Lise','Birebir','BİLGİ AL']),aHero);
+S('k_yaz','Yaz Okulu',0,AH(['YAZ OKULU','YAZ KURSU\nBAŞLIYOR','Tatilini verimli geçir','Matematik','Fen','Yabancı dil','Kodlama','KAYIT OL']),aHero,{fam:'Bebas Neue',wt:400});
+S('k_siniflar','Sınıf Düzeyleri',1,AG('SINIF DÜZEYLERİ','Çocuğuna uygun grubu seç',[['4','İlkokul'],['6','Ortaokul'],['8','LGS'],['12','YKS']]),aGrid);
+S('k_calisma','Verimli Çalışma',2,AL('VERİMLİ\nÇALIŞMA İPUÇLARI',['Günlük plan yap','Telefonu uzağa koy','Düzenli mola ver','Yeterince uyu']),aList,{ic:'kitap'});
+S('k_sinav','Sınav Günü',3,AL('SINAV GÜNÜ\nHATIRLATMA',['Kimliğini unutma','Erkenden yola çık','Sakin kal','Zamanı iyi kullan']),aList,{ic:'saat'});
+S('k_veli','Velilere Öneriler',4,AL('VELİLERE\nÖNERİLER',['Düzenli çalışma saati belirleyin','Başarıyı takdir edin','Sınav stresini azaltın','Öğretmenle iletişimde olun']),aList,{ic:'kalp'});
+S('k_adim','Kayıt 4 Adımda',0,AS4('KAYIT 4 ADIMDA',['Bilgi al','Seviye tespiti','Kaydını yap','Derse başla']),aSteps);
+S('k_sss','Sık Sorulan Soru',1,AQA('Deneme sınavı ücretli mi?','Deneme sınavlarımız kayıtlı öğrencilerimiz için ücretsizdir.'),aQA);
+S('k_sss2','Sık Sorulan Soru 2',2,AQA('Gruplar kaç kişilik?','Verimli ders için gruplarımızı küçük tutuyoruz.'),aQA);
+S('k_yorum','Veli Yorumu',3,AQ('Çocuğumun notları ve özgüveni arttı. Eğitmenlere teşekkürler.','Fatma H.','Veli'),aQuote);
+S('k_yorum2','Öğrenci Yorumu',4,AQ('Düzenli programla hedefime ulaştım. İyi ki gelmişim.','Burak S.','Öğrencimiz'),aQuote);
+S('k_basari','Başarı Sloganı',0,ASL('BAŞARI DÜZENLİ\nÇALIŞMAKTIR','Hedefine birlikte ulaşalım.'),aSlogan,{ic:'yildiz',sz:112});
+S('k_tebrik','Başardın',1,AT(['TEBRİKLER','Başardın!','Ad Soyad','Yeni başarılara yelken aç!']),aTebrik);
+S('k_karne','Karne Günü',2,AT(['KARNE GÜNÜ','Karne Günü','Kutlu Olsun','Tüm öğrencilerimizi kutluyoruz.']),aTebrik);
+S('k_ogretmen','Öğretmenler Günü',3,AT(['24 KASIM','Öğretmenler Günü','Kutlu Olsun','Emeğiniz için teşekkürler.']),aTebrik);
+S('k_deneme','Deneme Sınavı',4,AK(['DENEME SINAVI','MART','9','Pazar','ÜCRETSİZ\nDENEME SINAVI','Kontenjan sınırlı']),aTakvim);
+S('k_adres','Bize Ulaş',0,AI('BİZE ULAŞ','Çankaya / Ankara','Hafta içi 09.00 - 21.00'),aIlet);
+S('k_erken','Erken Kayıt İndirimi',1,AB(['ERKEN KAYIT','%25','İNDİRİM','Erken kayıtlara özel','KAYIT OL']),aBig,{bsz:380});
 window.TPL={ikon:IK,liste:L,
  rol:function(rl,C){ return rl==='wh'?'#FFFFFF':rl==='bk'?'#000000':rl==='ink'?'#222730':(C&&C[rl])||'#FFFFFF'; }};
 })();

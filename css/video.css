@@ -651,3 +651,21 @@ label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
 .fkTU{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}.fkTU .btn,.fkTU a.btn{flex:1 1 140px;min-height:40px;padding:8px 12px;font-size:13px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;border-radius:10px}
 
 .dzUg{display:flex;gap:8px;padding:0 10px 6px}.dzUg button{height:36px;padding:0 14px;border-radius:10px;border:1px solid #3A3E49;background:#1E2027;color:#fff;font-weight:700;font-size:13px}
+
+/* düzenleme araçları: videonun solunda küçük sütun, alt taraf boş */
+.dzMi{left:6px!important;right:auto!important;top:8px!important;bottom:auto!important;flex-direction:column!important;flex-wrap:wrap!important;align-content:flex-start;gap:4px!important;max-height:calc(100% - 16px)}
+.dzMi button{width:54px;height:30px!important;min-width:0!important;padding:0 2px!important;font-size:11px!important;border-radius:8px!important;line-height:1}
+.dzMi .dzMh{display:block;width:54px;font-size:9px;font-style:normal;font-weight:700;color:rgba(255,255,255,.9);text-shadow:0 1px 2px #000;text-align:center;margin-top:3px}
+.dzMi .dzRp{left:62px!important;bottom:auto!important;top:0!important;width:150px}
+.dzMi .dzRp button{width:30px!important;height:30px!important;min-width:30px!important}
+.dzS{padding-left:62px;box-sizing:border-box}
+.dzMi{left:4px!important}
+
+/* sol şerit: sadece ikon, arkasız */
+.dzS{padding-left:46px!important}
+.dzMi button{background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;width:38px!important;height:34px!important;padding:0!important;font-size:12px!important;font-weight:800!important;text-shadow:0 1px 3px #000,0 0 2px #000}
+.dzMi button svg{width:24px;height:24px;display:block;margin:auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.95))}
+.dzMi button.on{color:#22C55E!important}
+.dzMi .dzSil{color:#FF3B3B!important}
+.dzMi .dzMh{width:38px!important}
+.dzMi .dzRp{left:46px!important}

@@ -50,7 +50,7 @@
     if (perde) return;
     perde = document.createElement('div'); perde.className = 'asPerde';
     perde.innerHTML = '<div class="asKutu" role="dialog" aria-modal="true" aria-labelledby="asBaslik"><div class="asUst"><button type="button" class="asIk" id="asGeri" aria-label="Geri" hidden>‹</button><b id="asBaslik">Spot asistanı</b><button type="button" class="asIk" id="asKapat" aria-label="Kapat">×</button></div><div class="asGovde" id="asGovde"></div><div class="asAlt" id="asAlt" hidden></div></div>';
-    document.body.appendChild(perde);
+    document.body.appendChild(perde); document.documentElement.classList.add('asAcikSayfa');
     kutu = q('.asKutu', perde); govde = q('#asGovde', perde); alt = q('#asAlt', perde); baslikEl = q('#asBaslik', perde); geriB = q('#asGeri', perde);
     q('#asKapat', perde).onclick = kapat; geriB.onclick = function () { menu(); };
     perde.addEventListener('mousedown', function (e) { if (e.target === perde) kapat(); });
@@ -59,7 +59,7 @@
     ayarYukle().then(function () { if (perde && ekran === 'menu') menu(); });
   }
   function esk(e) { if (e.key === 'Escape') kapat(); }
-  function kapat() { if (!perde) return; perde.remove(); perde = null; document.removeEventListener('keydown', esk); mesgul = false; ekran = 'menu'; sohbet = []; sonSorular = []; hayirSay = 0; }
+  function kapat() { if (!perde) return; perde.remove(); perde = null; document.documentElement.classList.remove('asAcikSayfa'); document.removeEventListener('keydown', esk); mesgul = false; ekran = 'menu'; sohbet = []; sonSorular = []; hayirSay = 0; }
   function cerceve(baslik, geriVar, sabit) {
     baslikEl.innerHTML = baslik; geriB.hidden = !geriVar; kutu.classList.toggle('asSabit', !!sabit);
     alt.hidden = true; alt.innerHTML = ''; govde.className = 'asGovde'; govde.scrollTop = 0;

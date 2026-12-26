@@ -1,14 +1,13 @@
 /* Spot asistanı: ana sayfadaki AI düğmesinin açtığı pencere (yalnız index.html'de yüklenir) */
-.asPerde{position:fixed;inset:0;z-index:300;background:rgba(10,14,20,.5);display:flex;align-items:flex-end;justify-content:center;font-family:inherit}
-.asKutu{width:100%;max-width:440px;max-height:88vh;max-height:88dvh;background:#fff;color:#1b2230;border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;box-shadow:0 -8px 40px rgba(10,14,20,.25)}
-.asKutu.asSabit{height:min(88vh,620px);height:min(88dvh,620px)}
-@media (min-width:701px){.asPerde{align-items:center}.asKutu{border-radius:20px;max-height:86vh}}
-.asUst{display:flex;align-items:center;gap:8px;padding:14px 14px 10px 16px;border-bottom:1px solid #e8ecf2;flex:0 0 auto}
+.asPerde{position:fixed;inset:0;z-index:300;background:#fff;display:flex;align-items:stretch;justify-content:stretch;font-family:inherit}
+html.asAcikSayfa,html.asAcikSayfa body{overflow:hidden}
+.asKutu{width:100%;height:100%;background:#fff;color:#1b2230;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}
+.asUst{display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) max(14px,calc((100% - 860px)/2),env(safe-area-inset-right,0px)) 10px max(16px,calc((100% - 860px)/2),env(safe-area-inset-left,0px));border-bottom:1px solid #e8ecf2;flex:0 0 auto}
 .asUst b{flex:1;font-size:16px;color:#1b2230;line-height:1.2}
 .asUst small{display:block;font-size:12px;font-weight:400;color:#6b7482;margin-top:2px}
 .asIk{width:34px;height:34px;border:0;border-radius:50%;background:#f1f4f8;color:#3a4352;font-size:20px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .asIk[hidden]{display:none}
-.asGovde{padding:16px;overflow-y:auto;flex:1 1 auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;min-height:0}
+.asGovde{padding:16px max(16px,calc((100% - 860px)/2),env(safe-area-inset-right,0px)) 16px max(16px,calc((100% - 860px)/2),env(safe-area-inset-left,0px));overflow-y:auto;flex:1 1 auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;min-height:0}
 .asSel{margin:0;font-size:15px;color:#3a4352}
 .asKart{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;box-sizing:border-box;border:1px solid #dbe1ea;border-radius:14px;background:#fff;padding:14px 16px;cursor:pointer;color:#1b2230;font:inherit}
 .asKart:hover,.asKart:focus-visible{border-color:#168089;background:#f3fafa;outline:0}
@@ -41,7 +40,7 @@
 .asYaz i:nth-child(2){animation-delay:.15s}.asYaz i:nth-child(3){animation-delay:.3s}
 @keyframes asNokta{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.asYaz i{animation:none;opacity:.6}}
-.asAlt{flex:0 0 auto;border-top:1px solid #e8ecf2;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.asAlt{flex:0 0 auto;border-top:1px solid #e8ecf2;padding:10px max(12px,calc((100% - 860px)/2),env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,calc((100% - 860px)/2),env(safe-area-inset-left,0px))}
 .asGirdi{display:flex;gap:8px}
 .asGirdi button{flex:0 0 auto;border:0;border-radius:12px;background:#168089;color:#fff;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}
 .asGirdi button[disabled]{opacity:.6}
@@ -49,4 +48,5 @@
 .asForm label.onay{display:flex;gap:8px;font-size:12.5px;color:#3a4352;line-height:1.35;align-items:flex-start}
 .asForm label.onay input{margin-top:2px;flex:0 0 auto}
 .asForm label.onay a{color:#168089}
-.asGovde.metinEkran{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.asGovde.metinEkran{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+@media (min-width:701px){.asUst b{font-size:18px}.asSel{font-size:17px}.asKart{padding:18px 20px}.asKart b{font-size:18px}.asKart span{font-size:14.5px}.asBal{font-size:16px;max-width:75%}.asCip{font-size:15px}.asGovde textarea{min-height:180px}.asMetin{font-size:16.5px}}

@@ -5,7 +5,7 @@
   $('#ozet').innerHTML =
     '<div class="kart prfK"><div class="prfAv">' + esc(harf) + '</div><div class="prfBil"><b class="prfAd">' + esc(o.ad || 'Adınızı ekleyin') + '</b><span class="sol">' + esc(o.email) + '</span></div></div>' +
     '<div class="kart prfK2"><div class="sol">Kredin</div><div class="sayi" style="font-size:1.8rem">' + (K.admin ? 'Sınırsız' : (K.toplam || 0) + ' kredi') + '</div>' + (K.admin ? '<div class="sol">Yönetici hesabı</div>' : '<div class="sol">' + (K.bakiye || 0) + ' satın alınan + ' + (K.ucretsiz || 0) + ' hediye</div>') + '<a class="btn ana kucuk" href="#paketler" style="margin-top:.6rem;display:inline-block">Kredi yükle</a></div>' +
-    '<div class="kart prfK2"><div class="sol">Bu haftaki hediye kredi</div><div class="sayi">' + (K.ucretsiz || 0) + ' / ' + hk + '</div><div class="prfCub"><i style="width:' + hy + '%"></i></div><div class="sol">Her hafta yenilenir. Ses ' + M.ses + ', video 720p ' + M.video720 + ', video 1080p ' + M.video1080 + ' kredi.</div></div>';
+    '<div class="kart prfK2"><div class="sol">Hediye kredin</div><div class="sayi">' + (K.ucretsiz || 0) + ' / ' + hk + '</div><div class="prfCub"><i style="width:' + hy + '%"></i></div><div class="sol">' + (K.sonraki_gun == null ? 'Düzenli olarak yenilenir.' : (K.sonraki_gun <= 0 ? 'Yeni hediye kredin bugün yükleniyor.' : 'Yeni hediye kredin ' + K.sonraki_gun + ' gün sonra yüklenecek.')) + ' Ses ' + M.ses + ', video 720p ' + M.video720 + ', video 1080p ' + M.video1080 + ' kredi.</div></div>';
 
   /* Paketler ve başvuru */
   var tl = function (n) { return Number(n).toLocaleString('tr-TR') + ' TL'; };

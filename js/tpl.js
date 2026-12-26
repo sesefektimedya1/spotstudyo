@@ -1138,6 +1138,74 @@ S('m_slogan','Hayalindeki Ev',3,ASL('HAYALİNDEKİ\nEVİ KURALIM','Her odaya uyg
 S('m_tebrik','Hayırlı Olsun',4,AT(['YENİ EV','Hayırlı Olsun','Yeni Evinize','Mutlulukla kullanın.']),aTebrik);
 S('m_acilis','Yeni Mağaza',0,AK(['YENİ MAĞAZA','MAYIS','10','Cumartesi','AÇILIŞ\nGÜNÜ','İndirim ve hediyeler']),aTakvim);
 S('m_adres','Mağazamız',1,AI('MAĞAZAMIZ','Mobilyacılar Çarşısı / Ankara','Her gün 10.00 - 20.00'),aIlet);
+
+/* ===== ÖZEL GÜNLER VE HAFTALAR (videosuz, kullanıcı kendi videosunu ekler) ===== */
+KAT('ozelgun','Firma Adı',[P('Kırmızı ve beyaz','#B3121F','#FFFFFF','#FFE9EA'),P('Yeşil ve altın','#0F3B2E','#E8C76A','#EAF5EE'),P('Lacivert ve altın','#101A3D','#F2C14E','#EAF0FF'),P('Bordo ve altın','#6A1020','#F5D06B','#FFF1E6'),P('Lacivert ve gümüş','#0F1E4A','#CFE3FF','#F0F6FF'),P('Gül ve pembe','#6B1F3F','#FFB6C9','#FFF0F4'),P('Mavi ve açık mavi','#0E2B4F','#6EC3FF','#E9F5FF'),P('Kahve ve turuncu','#5A2A0A','#FFB347','#FFF3E3')]);
+(function(){
+ var Z=function(id,ad,pi,a,op){ S(id,ad,pi,AZ(a),aZarif,op||{}); };
+ var T_=function(id,ad,pi,a){ S(id,ad,pi,AT(a),aTebrik); };
+ var B_=function(id,ad,pi,a,op){ S(id,ad,pi,AB(a),aBig,op||{bsz:380}); };
+ var K_=function(id,ad,pi,a){ S(id,ad,pi,AK(a),aTakvim); };
+ var SL=function(id,ad,pi,a,op){ S(id,ad,pi,ASL(a[0],a[1]),aSlogan,op); };
+ /* yılbaşı */
+ T_('z_yilbasi','Yeni Yıl Kutlama',3,['YENİ YIL','Mutlu Yıllar','Yeni Yılınız Kutlu Olsun','Sağlık, huzur ve mutluluk dolu bir yıl dileriz.']);
+ Z('z_yilbasi2','Yeni Yıl Zarif',4,['YENİ YIL','Yeni Yılınız\nKutlu Olsun','Sevdiklerinizle huzurlu bir yıl dileriz','Mutlu yıllar']);
+ B_('z_yilbasi3','Yılbaşı Kampanyası',3,['YILBAŞI KAMPANYASI','%30','YENİ YIL İNDİRİMİ','Yılbaşına özel fırsatlar','FIRSATI YAKALA']);
+ K_('z_yilbasi4','Yılbaşı Gecesi',4,['YILBAŞI GECESİ','ARALIK','31','Perşembe','YENİ YILI\nBİRLİKTE KARŞILAYALIM','Rezervasyon için arayın']);
+ B_('z_yilbasi5','Yılbaşına Kalan Gün',3,['YILBAŞINA KALAN','3','GÜN KALDI','Yeni yıla hazır mısın?','BİLGİ AL'],{bsz:420});
+ SL('z_yilbasi6','Yeni Yıl Yeni Başlangıç',4,['YENİ YIL\nYENİ BAŞLANGIÇ','Hedeflerinize ulaşacağınız bir yıl dileriz.'],{ic:'yildiz',sz:118});
+ /* ramazan ve bayramlar */
+ T_('z_ramazan','Hoş Geldin Ramazan',2,['RAMAZAN-I ŞERİF','Hoş Geldin\nRamazan','Ramazanınız Mübarek Olsun','Hayırlı ve bereketli bir ay dileriz.']);
+ Z('z_ramazan2','Ramazan Zarif',2,['RAMAZAN-I ŞERİF','Ramazanınız\nMübarek Olsun','Oruçlarınız ve ibadetleriniz kabul olsun','Hayırlı iftarlar']);
+ K_('z_iftar','İftar Daveti',1,['İFTAR DAVETİ','MART','15','Cumartesi','İFTAR\nSOFRASINA BEKLERİZ','Rezervasyon için arayın']);
+ B_('z_ramazan3','Ramazan Kampanyası',1,['RAMAZAN KAMPANYASI','%25','İNDİRİM','Ramazana özel fırsatlar','HEMEN İNCELE']);
+ SL('z_sahur','Hayırlı Sahurlar',2,['HAYIRLI\nSAHURLAR','Bereketli bir sofra dileriz.'],{ic:'yildiz',sz:128});
+ T_('z_rbayram','Ramazan Bayramı',1,['RAMAZAN BAYRAMI','Bayramınız','Kutlu Olsun','Sevdiklerinizle huzurlu bir bayram dileriz.']);
+ Z('z_rbayram2','Ramazan Bayramı Zarif',1,['RAMAZAN BAYRAMI','Bayramınız\nMübarek Olsun','Sağlık ve huzur dolu bir bayram dileriz','İyi bayramlar']);
+ Z('z_rbayram3','Bayram Tatili Duyurusu',2,['DUYURU','Bayram Nedeniyle\nKapalıyız','Bayram tatilinde hizmet verilmeyecektir','Mesai başlangıcı: Salı']);
+ T_('z_kbayram','Kurban Bayramı',0,['KURBAN BAYRAMI','Bayramınız','Mübarek Olsun','Kurbanlarınız kabul, bayramınız huzurlu olsun.']);
+ Z('z_kbayram2','Kurban Bayramı Zarif',1,['KURBAN BAYRAMI','Kurban Bayramınız\nMübarek Olsun','Paylaşmanın ve birliğin bayramı kutlu olsun','İyi bayramlar']);
+ Z('z_kbayram3','Kurban Bayramı Duyurusu',2,['DUYURU','Bayram Tatili\nDuyurusu','Kurban Bayramı süresince kapalıyız','İyi bayramlar dileriz']);
+ /* kandiller ve dini günler */
+ Z('z_kadir','Kadir Gecesi',2,['KADİR GECESİ','Kadir Geceniz\nMübarek Olsun','Bin aydan hayırlı gece','Dualarınız kabul olsun']);
+ Z('z_mevlid','Mevlid Kandili',1,['MEVLİD KANDİLİ','Mevlid Kandiliniz\nMübarek Olsun','Rahmet ve bereket dolu bir gece dileriz','Hayırlı kandiller']);
+ Z('z_regaip','Regaip Kandili',2,['REGAİP KANDİLİ','Regaip Kandiliniz\nMübarek Olsun','Üç ayların başlangıcı hayırlı olsun','Hayırlı kandiller']);
+ Z('z_mirac','Miraç Kandili',2,['MİRAÇ KANDİLİ','Miraç Kandiliniz\nMübarek Olsun','Dualarınız kabul olsun','Hayırlı kandiller']);
+ Z('z_berat','Berat Kandili',1,['BERAT KANDİLİ','Berat Kandiliniz\nMübarek Olsun','Günahlarımızın affedildiği gece hayırlı olsun','Hayırlı kandiller']);
+ Z('z_cuma','Hayırlı Cumalar',1,['CUMA MESAJI','Hayırlı\nCumalar','Bereketli ve huzurlu bir gün dileriz','Cumanız mübarek olsun']);
+ Z('z_hicri','Hicri Yılbaşı',2,['HİCRİ YILBAŞI','Hicri Yılbaşınız\nKutlu Olsun','Hayırlı ve bereketli bir yıl dileriz','Muharrem ayı mübarek olsun']);
+ Z('z_asure','Aşure Günü',7,['AŞURE GÜNÜ','Aşure Günü\nMübarek Olsun','Paylaştıkça çoğalan bereket','Afiyet olsun']);
+ /* resmi günler */
+ T_('z_23nisan','23 Nisan',0,['23 NİSAN','23 Nisan','Kutlu Olsun','Ulusal Egemenlik ve Çocuk Bayramı kutlu olsun.']);
+ Z('z_23nisan2','23 Nisan Zarif',0,['23 NİSAN','Ulusal Egemenlik ve\nÇocuk Bayramı','Bayramınız kutlu olsun','İyi bayramlar']);
+ T_('z_19mayis','19 Mayıs',0,['19 MAYIS','19 Mayıs','Kutlu Olsun','Atatürk\'ü Anma, Gençlik ve Spor Bayramı kutlu olsun.']);
+ Z('z_19mayis2','19 Mayıs Zarif',0,['19 MAYIS','Gençlik ve\nSpor Bayramı','19 Mayıs kutlu olsun','İyi bayramlar']);
+ T_('z_30agustos','30 Ağustos',0,['30 AĞUSTOS','30 Ağustos','Zafer Bayramı','Zafer Bayramımız kutlu olsun.']);
+ Z('z_30agustos2','30 Ağustos Zarif',0,['30 AĞUSTOS','Zafer Bayramımız\nKutlu Olsun','Büyük zaferin yıl dönümü kutlu olsun','İyi bayramlar']);
+ T_('z_29ekim','29 Ekim',0,['29 EKİM','29 Ekim','Cumhuriyet Bayramı','Cumhuriyet Bayramımız kutlu olsun.']);
+ Z('z_29ekim2','29 Ekim Zarif',0,['29 EKİM','Cumhuriyet\nBayramımız Kutlu Olsun','Cumhuriyetimizin yıl dönümü kutlu olsun','İyi bayramlar']);
+ Z('z_10kasim','10 Kasım Anma',4,['10 KASIM','Saygı ve\nÖzlemle Anıyoruz','Cumhuriyetimizin kurucusunu anıyoruz','10 Kasım']);
+ Z('z_18mart','18 Mart Çanakkale',0,['18 MART','Çanakkale\nŞehitlerini Anıyoruz','Çanakkale Zaferi\'nin yıl dönümü','Rahmet ve minnetle']);
+ Z('z_15temmuz','15 Temmuz',0,['15 TEMMUZ','Demokrasi ve\nMilli Birlik Günü','Şehitlerimizi rahmetle anıyoruz','15 Temmuz']);
+ /* sosyal günler */
+ T_('z_ogretmen','Öğretmenler Günü',2,['24 KASIM','Öğretmenler Günü','Kutlu Olsun','Emeğiniz ve sevginiz için teşekkürler.']);
+ Z('z_ogretmen2','Öğretmenler Günü Zarif',2,['24 KASIM','Öğretmenler\nGünü Kutlu Olsun','Geleceğimizi şekillendiren emekçilere','Teşekkürler']);
+ T_('z_anneler','Anneler Günü',5,['ANNELER GÜNÜ','Anneler Günü','Kutlu Olsun','Dünyanın en güzel sevgisi: anne.']);
+ Z('z_anneler2','Anneler Günü Zarif',5,['ANNELER GÜNÜ','Tüm Annelerin\nGünü Kutlu Olsun','Sevgi ve emeğiniz için teşekkürler','Anneler günü kutlu olsun']);
+ T_('z_babalar','Babalar Günü',6,['BABALAR GÜNÜ','Babalar Günü','Kutlu Olsun','Hayatımızın kahramanlarına teşekkürler.']);
+ Z('z_babalar2','Babalar Günü Zarif',6,['BABALAR GÜNÜ','Tüm Babaların\nGünü Kutlu Olsun','Güven ve emeğiniz için teşekkürler','Babalar günü kutlu olsun']);
+ T_('z_kadinlar','Kadınlar Günü',5,['8 MART','Kadınlar Günü','Kutlu Olsun','Tüm kadınların günü kutlu olsun.']);
+ Z('z_kadinlar2','Kadınlar Günü Zarif',5,['8 MART','Dünya Kadınlar\nGünü Kutlu Olsun','Güçlü kadınlara saygıyla','8 Mart']);
+ T_('z_sevgililer','Sevgililer Günü',5,['14 ŞUBAT','Sevgililer Günü','Kutlu Olsun','Sevgiyle kalın.']);
+ B_('z_sevgililer2','Sevgililer Günü Kampanya',5,['SEVGİLİLER GÜNÜ','%20','İNDİRİM','Sevdiklerinize özel fırsatlar','HEMEN İNCELE']);
+ T_('z_hidirellez','Hıdırellez',1,['6 MAYIS','Hıdırellez','Kutlu Olsun','Bahar, bereket ve umut dolu bir gün dileriz.']);
+ T_('z_dogumgunu','Doğum Günü',7,['DOĞUM GÜNÜ','İyi ki\nDoğdun','Ad Soyad','Nice mutlu yıllara.']);
+ T_('z_hayirli','Hayırlı Olsun',1,['HAYIRLI OLSUN','Hayırlı\nOlsun','Yeni Başlangıcınız','Başarı ve bereket dileriz.']);
+ T_('z_tesekkur','Teşekkürler',2,['TEŞEKKÜRLER','Teşekkür\nEderiz','Bizi tercih ettiğiniz için','Sevgiyle.']);
+ B_('z_efsane','Efsane Cuma',4,['EFSANE CUMA','%50','İNDİRİM','Yılın en büyük indirim günü','FIRSATI KAÇIRMA'],{bsz:380});
+ B_('z_sezon','Sezon Sonu',7,['SEZON SONU','%40','İNDİRİM','Stoklarla sınırlı fırsatlar','HEMEN İNCELE']);
+ Z('z_haftasi','Özel Hafta',6,['HAFTA','Haftası\nKutlu Olsun','Emeği geçen herkese teşekkürler','Kutlu olsun']);
+})();
 window.TPL={ikon:IK,liste:L,
  rol:function(rl,C){ return rl==='wh'?'#FFFFFF':rl==='bk'?'#000000':rl==='ink'?'#222730':(C&&C[rl])||'#FFFFFF'; }};
 })();

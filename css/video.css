@@ -842,3 +842,34 @@ label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
  .fkKolay .fkKum,.fkKolay.fkOyn .fkKum{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
  .fkKolay .fkSkB,.fkKolay.fkOyn .fkSkB{bottom:calc(52px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* V280 web sihirbaz: basliklar (h2/h3) ortadaki sutunda dursun */
+@media(min-width:861px){.fkW>h2,.fkW>h3,.fkW>p{margin-left:auto!important;margin-right:auto!important;width:100%;max-width:560px}}
+/* V281 sablon karti: Onizle + Sec dugmeleri, buyuk onizleme penceresi */
+.fkTC{cursor:default}.fkTC canvas{cursor:zoom-in}
+.fkTBt{display:flex;gap:6px;margin-top:2px}.fkTBt button{flex:1;min-height:30px;border:1px solid #3A3E4C;border-radius:8px;background:#23262F;color:#fff;font:700 11.5px Inter,system-ui,sans-serif;cursor:pointer;padding:0 4px}
+.fkTBt button.pri{background:#2BD0DA;border-color:#2BD0DA;color:#062A2D}
+.fkTPv{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.fkTPb{background:#1B1D24;border-radius:16px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;max-width:96vw;max-height:94vh;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.fkTPb .fkTH{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;font-size:16px}
+.fkTPb .fkTX{width:38px;height:38px;border:0;border-radius:10px;background:#2A2D38;color:#fff;font-size:18px;cursor:pointer}
+.fkTPb canvas{display:block;margin:0 auto;border-radius:10px;background:#222;max-width:88vw;max-height:70vh;width:auto;height:auto;object-fit:contain}
+.fkTBv button{min-height:44px;font-size:15px}
+.fkTC .fkTBt button{background:#23262F!important;color:#fff!important;border:1px solid #3A3E4C!important;border-radius:8px!important;min-height:30px;font:700 11.5px Inter,system-ui,sans-serif!important}
+.fkTC .fkTBt button.pri,.fkTPv .fkTBt button.pri{background:#2BD0DA!important;border-color:#2BD0DA!important;color:#062A2D!important}
+.fkTPv .fkTBt button{background:#2A2D38;color:#fff;border:1px solid #3A3E4C;border-radius:10px;font:700 15px Inter,system-ui,sans-serif}
+
+/* V284 alt menu: dugme araligi esit (genislik yaziya gore, ayni yan bosluk) */
+.fkDz>.dzMi button{flex:0 0 auto!important;width:auto!important;min-width:44px;padding:0 9px!important}
+.fkDz>.dzMi button span{max-width:none!important}
+.fkKolay .fkWB .btn,.fkKolay .fkWB .btn.pri,.fkKolay .fkWB .btn.fkWInd{flex:0 0 auto!important;width:auto!important;min-width:46px;padding:0 9px!important}
+.fkKolay .fkWB .btn span{max-width:none!important;overflow:visible!important}
+
+/* V285 telefon elle kurgu: Medya basligi ve not yazisi yok, turkuaz buton; panel sikisik */
+@media(max-width:860px){#fkPanel h3.fkMh,#fkPanel p.fkMn{display:none}#fkPanel .fkMb{margin:0}}
+
+/* V286 zaman cizelgesi: imlec tutamagi tutulup surulebilir, telefonda oynat/durdur dugmesi */
+.fkPh:after{content:'';position:absolute;top:0;left:-22px;width:44px;height:34px;pointer-events:auto;touch-action:none;cursor:ew-resize}
+.fkP2{display:none}.fkP2 i{display:flex;align-items:center;justify-content:center;font-style:normal}.fkP2 .ia{display:none}
+.fkOyn .fkP2 .ip{display:none}.fkOyn .fkP2 .ia{display:flex}
+@media(max-width:860px){.fkArac .fkP2{display:inline-flex;position:sticky;left:0;z-index:3;background:#33C7D1;color:#062A2D;border-radius:10px;min-width:40px;height:34px;align-items:center;justify-content:center;margin-right:4px}.fkArac .fkP2 svg{width:20px;height:20px}}

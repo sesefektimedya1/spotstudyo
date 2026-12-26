@@ -1,0 +1,11 @@
+/* V287 ana sayfa: yazilar ve uygulama kartlari bir tik koyu / canli (yalnizca index.html) */
+.arGrid .ar b,.ar b{color:#2C3442!important;font-weight:600!important}
+.arGrid .ar svg,.ar svg{stroke:#4B5566!important}
+body .altMenu a,body.acikSayfa .altMenu a{color:#586175!important;font-weight:600!important}
+body .altMenu a.on,body.acikSayfa .altMenu a.on{color:#e03a2c!important}
+.pj.bos span{color:#7A859B!important;font-weight:650!important}
+.pj.bos{color:#8C97AC!important}
+#altBilgi.ftr .ftrM a,#altBilgi.ftr .ftrM span,#altBilgi.ftr .ftrM span a,#altBilgi .ftrCp,.ftrCp{color:#656E7F!important}
+/* proje kutulari: videodan alinan gorsel canli ve tam kaplayan */
+.pj .pjT{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:1!important;filter:none!important}
+.pj.dolu span{position:relative;z-index:2;color:#fff!important}

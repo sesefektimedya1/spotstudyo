@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f6fc"><link rel="manifest" href="manifest.webmanifest"><title>Şablonlar — Spot Stüdyo</title>
-<link rel="preload" href="fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/fontlar.css?v=279">
+<link rel="preload" href="fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/fontlar.css?v=288">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#f3f6fc;color:#10151f;font-family:Inter,system-ui,sans-serif}
@@ -85,7 +85,7 @@ html,body{margin:0;background:#f3f6fc;color:#10151f;font-family:Inter,system-ui,
 <p class="mn">Önizlemeye dokununca şablon baştan oynar. Aşağıdaki yazıları kendi bilgilerinle değiştir.</p>
 <div class="ml" id="mAlan"></div>
 <div class="mb"><button class="pri" id="mKul">Bu şablonu kullan</button><button id="mKay">Şablonlarım'a kaydet</button><button id="mDz" style="display:none">Düzenle</button><button class="sil" id="mSil" style="display:none">Sil</button></div></div></div>
-<script src="js/dil.js?v=279"></script><script src="js/tpl.js?v=279"></script><script src="js/sablonlar.js?v=279"></script><script src="js/tplciz.js?v=279"></script><script src="js/ozel.js?v=279"></script>
+<script src="js/dil.js?v=288"></script><script src="js/tpl.js?v=288"></script><script src="js/sablonlar.js?v=288"></script><script src="js/tplciz.js?v=288"></script><script src="js/ozel.js?v=288"></script>
 <script>
 (function(){
 var T=window.SABLONLAR,iz=document.getElementById('iz'),bos=document.getElementById('bos'),kat=(location.search.match(/k=(\w+)/)||[0,''])[1],q='';
@@ -132,4 +132,4 @@ document.querySelectorAll('#chip button').forEach(function(b){if(b.dataset.c===k
 document.getElementById('pngYk').onclick=function(){document.getElementById('pngDs').click()};document.getElementById('pngDs').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f)return;OZEL.pngSablon(f).then(function(){ciz()}).catch(function(e){alert('Yüklenemedi: '+(e&&e.message||''))})};
 document.getElementById('ara').oninput=function(){q=this.value.toLocaleLowerCase('tr').trim();ciz()};
 (window.OZEL?OZEL.hazir:Promise.resolve()).catch(function(){}).then(ciz)})();
-</script><script src="js/surum.js?v=279"></script></body></html>
+</script><script src="js/surum.js?v=288"></script></body></html>

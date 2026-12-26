@@ -24,13 +24,18 @@
     }
     return L;
   }
-  /* Kredi harcama kuralı (sunucudaki SQL ile aynı): ücretsiz kredi önce gider; 1080p yalnız satın alınan krediyle; ücretsiz krediyle indirilen videoda yazı çıkar. */
+  /* Kredi harcama kuralı (sunucudaki SQL ile aynı): 720p video ve ses/spot hediye krediden de düşer, 720p videoda yazı çıkmaz.
+     1080p: satın alınan kredi yetiyorsa o düşer ve yazı çıkmaz; yetmiyorsa kredi düşmeden, sınırsız, köşede "Spot Stüdyo" yazısıyla iner. */
   function krediHesap(bak, ucr, tur, m, admin) {
     var c = m[tur === 'video720' ? 'video720' : tur === 'video1080' ? 'video1080' : tur === 'efekt' ? 'efekt' : 'ses'];
     if (admin) return { ok: true, maliyet: 0, f: 0, p: 0, filigran: false };
-    var f = tur === 'video1080' ? 0 : Math.min(ucr, c), p = c - f;
-    if (p > bak) return { ok: false, gerekli: c, neden: tur === 'video1080' ? 'yetersiz_1080' : 'yetersiz' };
-    return { ok: true, maliyet: c, f: f, p: p, filigran: tur.indexOf('video') === 0 && p === 0 };
+    if (tur === 'video1080') {
+      if (bak >= c) return { ok: true, maliyet: c, f: 0, p: c, filigran: false };
+      return { ok: true, maliyet: 0, f: 0, p: 0, filigran: true };
+    }
+    var f = Math.min(ucr, c), p = c - f;
+    if (p > bak) return { ok: false, gerekli: c, neden: 'yetersiz' };
+    return { ok: true, maliyet: c, f: f, p: p, filigran: false };
   }
   var PLAN_AD = { ucretsiz: 'Ücretsiz', baslangic: 'Başlangıç', standart: 'Standart', sinirsiz: 'Premium', pro_aylik: 'Pro Aylık', pro_yillik: 'Pro Yıllık' };
   var YILLIK = { baslangic: 1, standart: 1, sinirsiz: 1, pro_yillik: 1 };
@@ -45,7 +50,7 @@
   function planListesi(a) {
     function md(m, v) { var L = (m || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); return L.length ? L : v; }
     var h = +a.ucretsiz_haftalik_kredi || 0;
-    var L = [{ k: 'ucretsiz', ad: a.paket_ucretsiz_ad || 'Ücretsiz', fy: '0 TL', fiyat: 0, kredi: 0, md: md(a.paket_ucretsiz_md, ['Her hafta ' + h + ' kredi hediye', '720p video ve ses / spot indirme', 'Videonun köşesinde küçük “Spot Stüdyo” yazısı', 'Ses ve video programlarının hepsi']) }];
+    var L = [{ k: 'ucretsiz', ad: a.paket_ucretsiz_ad || 'Ücretsiz', fy: '0 TL', fiyat: 0, kredi: 0, md: md(a.paket_ucretsiz_md, ['Her hafta ' + h + ' kredi hediye', '720p video ve ses / spot indirme', '1080p video sınırsız, köşede küçük “Spot Stüdyo” yazısıyla', 'Ses ve video programlarının hepsi']) }];
     return L.concat(krediPaketleri(a));
   }
   function tarihYaz(d) { var z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }

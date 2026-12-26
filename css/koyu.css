@@ -16,3 +16,13 @@ body.acikSayfa .pk h3{color:#1f2530!important}
 body.acikSayfa .pk .fy{color:#1b212b!important}
 body.acikSayfa .pk .fy small{color:#3f4756!important}
 body.acikSayfa .pk ul,body.acikSayfa .pk li{color:#363e4c!important;font-weight:500!important}
+/* proje satiri: bilgisayarda sol/sag ok ve fareyle surukleme (telefon ayni) */
+.pjOkW{display:none}
+@media(min-width:701px) and (hover:hover){
+.prjSira{cursor:grab}.prjSira.tut{cursor:grabbing;-webkit-user-select:none;user-select:none}
+.prjSira.tasar .pjOkW{display:block;position:sticky;flex:0 0 0;width:0;overflow:visible;align-self:center;z-index:5}
+.prjSira .pjOkW.sol{left:6px;margin-right:-10px}.prjSira .pjOkW.sag{right:6px;margin-left:-10px}
+.pjOk{position:absolute;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#2C3442;box-shadow:0 2px 10px rgba(16,21,31,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.pjOkW.sol .pjOk{left:0}.pjOkW.sag .pjOk{right:0}
+.prjSira.bsl .pjOkW.sol,.prjSira.bts .pjOkW.sag{visibility:hidden}
+}

@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f6fc"><link rel="manifest" href="manifest.webmanifest"><title>Şablonlar — Spot Stüdyo</title>
-<link rel="preload" href="fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/fontlar.css?v=243">
+<link rel="preload" href="fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/fontlar.css?v=247">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#f3f6fc;color:#10151f;font-family:Inter,system-ui,sans-serif}
@@ -77,16 +77,15 @@ html,body{margin:0;background:#f3f6fc;color:#10151f;font-family:Inter,system-ui,
 <div class="chip" id="chip"><button class="on" data-c="">Hepsi</button><button data-c="emlak">Emlak</button><button data-c="gelinlik">Gelinlik</button><button data-c="dugun">Düğün mekanı</button><button data-c="guzellik">Güzellik merkezi</button><button data-c="egitim">Eğitim / Kurs</button><button data-c="surucu">Sürücü kursu</button><button data-c="otomotiv">Otomotiv</button><button data-c="mobilya">Mobilya</button><button data-c="ozelgun">Özel günler</button><button data-c="benim">Şablonlarım</button></div></div>
 <div class="bkt" id="bkt"><a class="bk" href="tasarla">Şablon tasarla</a><button class="bk" id="pngYk" type="button">PNG şablonu yükle</button><input type="file" id="pngDs" accept="image/*" style="display:none"></div><div class="izgara" id="iz"></div>
 <div class="bos" id="bos"></div>
-<div class="bar"><input id="fikir" type="text" placeholder="Fikrinizden bahsedin" autocomplete="off"><div class="ik"><a class="o d" href="video#otomatik" aria-label="Video ekle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a><span class="o"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></svg>Video</span><button class="son" id="uret" aria-label="Üret"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div>
 <nav class="altMenu" aria-label="Ana menü"><a href="tasarla"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.500 4.500a2 2 0 013 3L8 19zM14 7l3 3"/></svg>Şablon tasarla</a><a href="sablon" class="on"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 4v16M5 9h4M5 15h4"/></svg>Şablonlar</a><a href="studyo#oto"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM6 11a6 6 0 0012 0M12 17v4"/></svg>Ses kaydı</a><a href="kutuphane"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Kütüphane</a><a href="./#giris"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Ben</a></nav>
-<div class="yk" id="yk"><div><b>Yapay zeka ile üret</b><p>Çok yakında: fikrini yaz, video hazırlansın.</p><button id="ykK">Kapat</button></div></div>
+
 <div class="mdl" id="mdl"><div class="mk"><div class="mh"><b id="mAd"></b><button id="mX" aria-label="Kapat">✕</button></div>
 <div class="mv"><canvas id="mCn" aria-label="Şablon önizleme"></canvas></div>
 <div class="mo"><button class="f on" data-f="d">Dikey</button><button class="f" data-f="y">Yatay</button><span style="margin-left:6px">Renk</span><span id="mPal" style="display:flex;gap:8px"></span></div>
 <p class="mn">Önizlemeye dokununca şablon baştan oynar. Aşağıdaki yazıları kendi bilgilerinle değiştir.</p>
 <div class="ml" id="mAlan"></div>
 <div class="mb"><button class="pri" id="mKul">Bu şablonu kullan</button><button id="mKay">Şablonlarım'a kaydet</button><button id="mDz" style="display:none">Düzenle</button><button class="sil" id="mSil" style="display:none">Sil</button></div></div></div>
-<script src="js/dil.js?v=243"></script><script src="js/tpl.js?v=243"></script><script src="js/sablonlar.js?v=243"></script><script src="js/tplciz.js?v=243"></script><script src="js/ozel.js?v=243"></script>
+<script src="js/dil.js?v=247"></script><script src="js/tpl.js?v=247"></script><script src="js/sablonlar.js?v=247"></script><script src="js/tplciz.js?v=247"></script><script src="js/ozel.js?v=247"></script>
 <script>
 (function(){
 var T=window.SABLONLAR,iz=document.getElementById('iz'),bos=document.getElementById('bos'),kat=(location.search.match(/k=(\w+)/)||[0,''])[1],q='';
@@ -132,7 +131,5 @@ document.getElementById('mSil').onclick=function(){if(M.cur.T.ozel){var id=M.cur
 document.querySelectorAll('#chip button').forEach(function(b){if(b.dataset.c===kat){document.querySelectorAll('#chip button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}b.onclick=function(){document.querySelectorAll('#chip button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');kat=b.dataset.c;ciz()}});
 document.getElementById('pngYk').onclick=function(){document.getElementById('pngDs').click()};document.getElementById('pngDs').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f)return;OZEL.pngSablon(f).then(function(){ciz()}).catch(function(e){alert('Yüklenemedi: '+(e&&e.message||''))})};
 document.getElementById('ara').oninput=function(){q=this.value.toLocaleLowerCase('tr').trim();ciz()};
-var yk=document.getElementById('yk');document.getElementById('uret').onclick=function(){var v=document.getElementById('fikir').value;if(v&&navigator.clipboard)try{navigator.clipboard.writeText(v).catch(function(){})}catch(e){}yk.classList.add('a')};
-document.getElementById('ykK').onclick=function(){yk.classList.remove('a')};yk.onclick=function(e){if(e.target===yk)yk.classList.remove('a')};
 (window.OZEL?OZEL.hazir:Promise.resolve()).catch(function(){}).then(ciz)})();
 </script></body></html>

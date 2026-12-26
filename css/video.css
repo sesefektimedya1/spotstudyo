@@ -640,12 +640,14 @@ label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
  .fkKolay .fkOrt::after{content:'';order:7;flex:0 0 40px;width:40px}
  .fkKolay .fkOrt>*{flex:0 0 auto}
 }
-.dzRw button.on{background:#19D3C5;border-color:#19D3C5;color:#06231f}
+.dzRw button.on{background:#22C55E;border-color:#22C55E;color:#04260f}
 .dzAr{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .dzAr .dzRw button{height:40px;font-size:13px;padding:0 6px}
 .dzMi{flex-wrap:wrap;right:76px}
 .dzMi button{height:40px;font-size:13px;padding:0 10px}
-.dzMi button.on{background:#19D3C5;color:#06231f}
+.dzMi button.on{background:#22C55E;color:#04260f}
 
 .fkSes2{display:flex;gap:8px;margin:6px 0 4px}.fkSes2 button{flex:1;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:11px 8px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}.fkSes2 button.on{background:#25d3e6;border-color:#25d3e6;color:#06222a}
 .fkTU{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}.fkTU .btn,.fkTU a.btn{flex:1 1 140px;min-height:40px;padding:8px 12px;font-size:13px;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;border-radius:10px}
+
+.dzUg{display:flex;gap:8px;padding:0 10px 6px}.dzUg button{height:36px;padding:0 14px;border-radius:10px;border:1px solid #3A3E49;background:#1E2027;color:#fff;font-weight:700;font-size:13px}

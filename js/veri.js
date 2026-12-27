@@ -95,6 +95,7 @@
     ayarlar: async function () { return adlariYukle(Object.assign({}, VARSAYILAN_AYAR, LS.oku('ayarlar', {}))); },
     ayarKaydet: async function (a, d) { var s = LS.oku('ayarlar', {}); s[a] = String(d); LS.yaz('ayarlar', s); },
     indirmeler: async function (uid_) { return LS.oku('indirmeler', []).filter(function (x) { return x.user_id === uid_; }).reverse(); },
+    indirmeYonetim: async function () { var u = LS.oku('uyeler', []); return LS.oku('indirmeler', []).slice().reverse().map(function (x) { var m = u.filter(function (a) { return a.id === x.user_id; })[0] || {}; return { created_at: x.created_at, proje_adi: x.proje_adi, tur: x.tur, ad: m.ad || '', email: m.email || '' }; }); },
     indirmeHakki: async function (proje, tur) {
       var o = await demo.oturum(); if (!o) throw new Error('Giriş yapmalısınız.');
       var a = await demo.ayarlar(), lim = limitOf(etkinPlan(o.plan, o.plan_bitis), a);
@@ -198,6 +199,7 @@
     ayarlar: async function () { var d = hata(await sb.from('ayarlar').select('*')), o = Object.assign({}, VARSAYILAN_AYAR); d.forEach(function (x) { o[x.anahtar] = x.deger; }); return adlariYukle(o); },
     ayarKaydet: async function (a, d) { hata(await sb.from('ayarlar').upsert({ anahtar: a, deger: String(d) })); },
     indirmeler: async function () { return hata(await sb.from('indirmeler').select('*').order('created_at', { ascending: false }).limit(200)); },
+    indirmeYonetim: async function (n) { return hata(await sb.rpc('yonetim_indirmeler', { p_adet: n || 300 })) || []; },
     indirmeHakki: async function (proje, tur) { var r = hata(await sb.rpc('indirme_hakki_al', { p_proje: proje, p_tur: tur })); return r; },
     hakDurumu: async function () { return hata(await sb.rpc('indirme_durumu')); },
     krediDurumu: async function () { var r = hata(await sb.rpc('kredi_durumu')) || {}; if (!r.maliyet) { try { r.maliyet = krediMaliyet(await canliApi.ayarlar()); } catch (e) { r.maliyet = krediMaliyet(VARSAYILAN_AYAR); } } r.toplam = (r.bakiye || 0) + (r.ucretsiz || 0); return r; },

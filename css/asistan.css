@@ -66,3 +66,8 @@ html.asAcikSayfa,html.asAcikSayfa body{overflow:hidden}
 .asGovde.metinEkran .asBil{font-size:15px}
 .asGovde.metinEkran .asMetin{font-size:18px}
 }
+
+/* V295: gönder alanı yaklaşık 1,5 cm yukarı, kutu kenarı daha belirgin */
+.asAlt{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+.asGirdi input{border:1.5px solid #8a96a8}
+.asGirdi input:focus{border-color:#168089}

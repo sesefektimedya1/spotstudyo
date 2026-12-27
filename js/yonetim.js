@@ -2,14 +2,30 @@
   var o = await korumali('yonetim', true); if (!o) return;
   var ic = $('#icerik'), SAYFA = 25, durum = { sayfa: 0, ara: '', plan: '' };
   $$('#sekme button').forEach(function (b) { b.onclick = function () { $$('#sekme button').forEach(function (x) { x.classList.remove('acik'); }); b.classList.add('acik'); ac(b.dataset.s); }; });
-  function ac(s) { try { var p = ({ ozet: ozet, basvuru: basvuru, geri: geri, uyeler: uyeler, kutup: kutupSayfa, ayar: ayar, talep: talepSayfa })[s](); if (p && p.catch) p.catch(hataGoster); } catch (e) { hataGoster(e); } }
+  function ac(s) { try { var p = ({ ozet: ozet, basvuru: basvuru, geri: geri, uyeler: uyeler, kutup: kutupSayfa, ayar: ayar, talep: talepSayfa, indirme: indirme })[s](); if (p && p.catch) p.catch(hataGoster); } catch (e) { hataGoster(e); } }
   function hataGoster(e) { var m = (e && e.message) || String(e); ic.innerHTML = '<div class="kart"><b>Bu sayfa açılamadı.</b><div class="sol" style="margin:.4rem 0">' + esc(/relation|does not exist|schema cache|42P01/i.test(m) ? 'Supabase’de bu bölümün tablosu kurulmamış. İlgili kurulum SQL dosyasını SQL Editor’de çalıştırın.' : m) + '</div><div class="sol" style="font-size:12px">' + esc(m) + '</div></div>'; }
 
   function tl(n) { return Number(n || 0).toLocaleString('tr-TR') + ' TL'; }
-  async function rozet() { try { var z = await Veri.ozet(); var r = $('#bkRozet'); if (r) r.innerHTML = z.bekleyen > 0 ? '<span class="etiket p">' + z.bekleyen + '</span>' : ''; return z; } catch (e) { return null; } }
+  function tar(t) { return t ? new Date(t).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''; }
+  function hc(et, ic) { return '<td data-l="' + et + '">' + ic + '</td>'; }
+  function yt(basl, satirlar, bos) {
+    if (!satirlar.length) return '<div class="ytBos">' + esc(bos || 'Kayıt yok.') + '</div>';
+    return '<div class="ytKap"><table class="yt"><thead><tr>' + basl.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + satirlar.join('') + '</tbody></table></div>';
+  }
+  function ytBaslik(ad, n, alt) { return '<div class="ytBas"><h3>' + ad + (n != null ? ' <span class="ytSay">' + n + '</span>' : '') + '</h3>' + (alt ? '<div class="sol">' + alt + '</div>' : '') + '</div>'; }
+  function git(s) { var b = $('#sekme button[data-s="' + s + '"]'); if (b) b.click(); }
+  async function rozet() {
+    try {
+      var z = await Veri.ozet(), r = $('#bkRozet'); if (r) r.textContent = z.bekleyen > 0 ? z.bekleyen : '';
+      try { var t = await Veri.talepTum(), n = t.filter(function (x) { return (x.durum || 'yeni') === 'yeni'; }).length, q = $('#tlRozet'); if (q) q.textContent = n > 0 ? n : ''; } catch (e2) {}
+      return z;
+    } catch (e) { return null; }
+  }
   async function ozet() {
     var z = await Veri.ozet(); rozet();
-    ic.innerHTML = '<div class="izgara g4">' + [['Toplam üye', z.uye], ['Pro üye', z.premium], ['Onay bekleyen başvuru', z.bekleyen || 0], ['Bu ay indirme', z.bu_ay], ['Müzik', z.muzik]].map(function (a) { return '<div class="kart"><div class="sol">' + a[0] + '</div><div class="sayi">' + a[1] + '</div></div>'; }).join('') + '</div>';
+    var K = [['Toplam üye', z.uye, 'uyeler', 0], ['Pro üye', z.premium, 'uyeler', 0], ['Onay bekleyen başvuru', z.bekleyen || 0, 'basvuru', (z.bekleyen || 0) > 0], ['Bu ay indirme', z.bu_ay, 'indirme', 0], ['Müzik', z.muzik, 'kutup', 0]];
+    ic.innerHTML = '<div class="ozK">' + K.map(function (a) { return '<button type="button" class="ozKart' + (a[3] ? ' uyari' : '') + '" data-git="' + a[2] + '"><span class="ozEt">' + a[0] + '</span><span class="ozSy">' + a[1] + '</span></button>'; }).join('') + '</div>';
+    $$('.ozKart', ic).forEach(function (b) { b.onclick = function () { git(b.dataset.git); }; });
   }
 
   function faturaBlok(x) {
@@ -20,27 +36,58 @@
   function faturaMetin(x) { var f = x.fatura || {}; return f.tur === 'ticari' ? [f.unvan, 'V.D.: ' + f.vd, 'VKN: ' + f.vkn, f.adres, 'Tutar: ' + tl(x.fiyat_tl) + ' (' + Veri.planAd(x.paket) + ')'].join('\n') : [f.ad, 'TC: ' + f.tc, f.adres, 'Tutar: ' + tl(x.fiyat_tl) + ' (' + Veri.planAd(x.paket) + ')'].join('\n'); }
   async function basvuru() {
     var L = await Veri.basvuruTum(), bek = L.filter(function (x) { return x.durum === 'beklemede'; }), gec = L.filter(function (x) { return x.durum !== 'beklemede'; });
-    var fat = L.filter(function (x) { return x.durum === 'onaylandi' && !x.fatura_kesildi; });
+    var fat = L.filter(function (x) { return x.durum === 'onaylandi' && !x.fatura_kesildi; }), byId = {};
+    L.forEach(function (x) { byId[x.id] = x; });
     var DB = { onaylandi: 'Onaylandı', reddedildi: 'Reddedildi' };
-    ic.innerHTML = '<div class="kart"><h3 style="font-size:1.3rem;margin-bottom:.7rem">Fatura kesilecekler (' + fat.length + ')</h3>' + (fat.length ? fat.map(function (x, i) {
-      return '<div class="ftSatir" data-id="' + x.id + '" data-i="' + i + '" style="padding:.8rem 0;border-bottom:1px solid var(--cizgi);display:flex;gap:1rem;flex-wrap:wrap;align-items:center"><div style="min-width:260px;flex:1">' + faturaBlok(x) + '</div><span class="etiket p">' + esc(Veri.planAd(x.paket)) + '</span><b>' + tl(x.fiyat_tl) + '</b><span style="margin-left:auto;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap"><button class="btn kucuk kop">Bilgileri kopyala</button><input class="fno" placeholder="Fatura no (isteğe bağlı)" style="width:170px"><button class="btn ana kucuk fk">Fatura kesildi</button></span></div>';
-    }).join('') : '<span class="sol">Kesilecek fatura yok.</span>') + '</div>' +
-    '<div class="kart" style="margin-top:1rem"><h3 style="font-size:1.3rem;margin-bottom:.7rem">Onay bekleyenler (' + bek.length + ')</h3>' + (bek.length ? bek.map(function (x) {
-      return '<div class="bvSatir" data-id="' + x.id + '" style="padding:.8rem 0;border-bottom:1px solid var(--cizgi);display:flex;gap:1rem;flex-wrap:wrap;align-items:center"><div style="min-width:220px"><b>' + esc(x.ad || '') + '</b><div class="sol" style="font-size:13px">' + esc(x.eposta || '') + ' · ' + esc(x.telefon || 'telefon yok') + '</div></div><div style="min-width:240px">' + faturaBlok(x) + '</div><span class="etiket">' + Veri.basvuruKod(x) + '</span><span class="etiket p">' + esc(Veri.planAd(x.paket)) + '</span><b>' + tl(x.fiyat_tl) + '</b><span class="sol">' + new Date(x.created_at).toLocaleString('tr-TR') + '</span><span style="margin-left:auto;display:flex;gap:.5rem"><button class="btn ana kucuk ok">Ödeme geldi, onayla</button><button class="btn kucuk red">Reddet</button></span></div>';
-    }).join('') : '<span class="sol">Bekleyen başvuru yok.</span>') + '</div>' +
-    '<div class="kart" style="margin-top:1rem"><h3 style="font-size:1.3rem;margin-bottom:.7rem">Paket geçmişi</h3>' + (gec.length ? '<div style="overflow-x:auto"><table><tr><th>Başvuru</th><th>Kod</th><th>Ad</th><th>E-posta</th><th>Telefon</th><th>Paket</th><th>Tutar</th><th>Sonuç</th><th>Fatura</th><th>İşlem tarihi</th></tr>' + gec.map(function (x) {
-      return '<tr><td>' + new Date(x.created_at).toLocaleDateString('tr-TR') + '</td><td>' + Veri.basvuruKod(x) + '</td><td>' + esc(x.ad || '') + '</td><td>' + esc(x.eposta || '') + '</td><td>' + esc(x.telefon || '') + '</td><td>' + esc(Veri.planAd(x.paket)) + '</td><td>' + tl(x.fiyat_tl) + '</td><td><span class="etiket' + (x.durum === 'onaylandi' ? ' p' : '') + '">' + DB[x.durum] + '</span></td><td>' + (x.durum !== 'onaylandi' ? '' : x.fatura_kesildi ? '<span class="etiket p">Kesildi' + (x.fatura_no ? ' · ' + esc(x.fatura_no) : '') + '</span>' : '<span class="etiket">Bekliyor</span>') + '</td><td>' + (x.islem_tarihi ? new Date(x.islem_tarihi).toLocaleDateString('tr-TR') : '') + '</td></tr>';
-    }).join('') + '</table></div>' : '<span class="sol">Henüz işlem yok.</span>') + '</div>';
+    function ftur(x) { return x.fatura ? (x.fatura.tur === 'ticari' ? 'Ticari' : 'Bireysel') : '—'; }
+    function detay(x, kol) {
+      return '<tr class="det" hidden><td colspan="' + kol + '"><div class="detay"><div><span>E-posta</span><b>' + esc(x.eposta || '—') + '</b></div><div><span>Telefon</span><b>' + esc(x.telefon || '—') + '</b></div><div><span>Başvuru kodu</span><b>' + esc(Veri.basvuruKod(x)) + '</b></div><div class="gen"><span>Fatura bilgisi</span>' + faturaBlok(x) + '</div></div></td></tr>';
+    }
+    var bekS = bek.map(function (x) {
+      return '<tr class="ana bvSatir" data-id="' + x.id + '">' + hc('Tarih', tar(x.created_at)) + hc('Ad Soyad', '<b>' + esc(x.ad || '') + '</b>') + hc('Paket', '<span class="etiket p">' + esc(Veri.planAd(x.paket)) + '</span>') + hc('Tutar', '<b>' + tl(x.fiyat_tl) + '</b>') + hc('Fatura', ftur(x)) +
+        hc('İşlem', '<span class="ytIs"><button class="btn kucuk dt" type="button">Detay</button><button class="btn ana kucuk ok" type="button">Onayla</button><button class="btn kucuk red" type="button">Reddet</button></span>') + '</tr>' + detay(x, 6);
+    });
+    var fatS = fat.map(function (x) {
+      var f = x.fatura || {}, ad = f.tur === 'ticari' ? f.unvan : (f.ad || x.ad);
+      return '<tr class="ana ftSatir" data-id="' + x.id + '">' + hc('Ad / Ünvan', '<b>' + esc(ad || x.ad || '') + '</b><div class="sol">' + ftur(x) + '</div>') + hc('Paket', '<span class="etiket p">' + esc(Veri.planAd(x.paket)) + '</span>') + hc('Tutar', '<b>' + tl(x.fiyat_tl) + '</b>') +
+        hc('İşlem', '<span class="ytIs"><button class="btn kucuk dt" type="button">Detay</button><button class="btn kucuk kop" type="button">Bilgileri kopyala</button><input class="fno" placeholder="Fatura no (isteğe bağlı)"><button class="btn ana kucuk fk" type="button">Fatura kesildi</button></span>') + '</tr>' + detay(x, 4);
+    });
+    var gecS = gec.map(function (x) {
+      return '<tr class="ana">' + hc('Tarih', tar(x.created_at)) + hc('Ad Soyad', '<b>' + esc(x.ad || '') + '</b>') + hc('Paket', esc(Veri.planAd(x.paket))) + hc('Tutar', tl(x.fiyat_tl)) + hc('Sonuç', '<span class="etiket' + (x.durum === 'onaylandi' ? ' p' : '') + '">' + DB[x.durum] + '</span>') +
+        hc('Fatura', x.durum !== 'onaylandi' ? '—' : x.fatura_kesildi ? '<span class="etiket p">Kesildi' + (x.fatura_no ? ' · ' + esc(x.fatura_no) : '') + '</span>' : '<span class="etiket">Bekliyor</span>') + hc('', '<button class="btn kucuk dt" type="button">Detay</button>') + '</tr>' + detay(x, 7);
+    });
+    ic.innerHTML = '<div class="kart ytKart">' + ytBaslik('Onay bekleyenler', bek.length, 'Ödemeyi gördüğünde "Onayla" de, paket üyeye açılır.') + yt(['Tarih', 'Ad Soyad', 'Paket', 'Tutar', 'Fatura', ''], bekS, 'Bekleyen başvuru yok.') + '</div>' +
+      '<div class="kart ytKart">' + ytBaslik('Fatura kesilecekler', fat.length) + yt(['Ad / Ünvan', 'Paket', 'Tutar', ''], fatS, 'Kesilecek fatura yok.') + '</div>' +
+      '<div class="kart ytKart">' + ytBaslik('Başvuru geçmişi', gec.length) + yt(['Tarih', 'Ad Soyad', 'Paket', 'Tutar', 'Sonuç', 'Fatura', ''], gecS, 'Henüz işlem yok.') + '</div>';
+    $$('.dt', ic).forEach(function (b) { b.onclick = function () { var d = b.closest('tr').nextElementSibling; if (d && d.classList.contains('det')) { d.hidden = !d.hidden; b.textContent = d.hidden ? 'Detay' : 'Kapat'; } }; });
     $$('.ftSatir', ic).forEach(function (tr) {
-      var x = fat[+tr.dataset.i];
+      var x = byId[tr.dataset.id];
       tr.querySelector('.kop').onclick = function () { try { navigator.clipboard.writeText(faturaMetin(x)); toast('Fatura bilgileri kopyalandı'); } catch (e) { toast('Kopyalanamadı'); } };
       tr.querySelector('.fk').onclick = async function () { try { await Veri.faturaGuncelle(x.id, { fatura_kesildi: true, fatura_no: tr.querySelector('.fno').value.trim() || null, fatura_tarihi: new Date().toISOString() }); toast('Fatura kesildi olarak işaretlendi'); basvuru(); } catch (e) { toast(e.message); } };
     });
     $$('.bvSatir', ic).forEach(function (tr) {
-      async function karar(onay) { if (!confirm(onay ? 'Ödeme geldi, paket açılsın mı?' : 'Başvuru reddedilsin mi?')) return; try { await Veri.basvuruKarar(tr.dataset.id, onay); toast(onay ? 'Paket açıldı. Fatura bilgileri üstte.' : 'Reddedildi'); basvuru(); rozet(); } catch (e) { toast(e.message); } }
+      async function karar(onay) { if (!confirm(onay ? 'Ödeme geldi, paket açılsın mı?' : 'Başvuru reddedilsin mi?')) return; try { await Veri.basvuruKarar(tr.dataset.id, onay); toast(onay ? 'Paket açıldı. Fatura bilgileri "Fatura kesilecekler" listesinde.' : 'Reddedildi'); basvuru(); rozet(); } catch (e) { toast(e.message); } }
       tr.querySelector('.ok').onclick = function () { karar(true); }; tr.querySelector('.red').onclick = function () { karar(false); };
     });
   }
+
+  async function indirme() {
+    var L = await Veri.indirmeYonetim(500), f = { ara: '', tur: '' };
+    var simdi = new Date(), gunBasi = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate()).getTime(), ayBasi = new Date(simdi.getFullYear(), simdi.getMonth(), 1).getTime();
+    var bugun = L.filter(function (x) { return new Date(x.created_at).getTime() >= gunBasi; }).length, buAy = L.filter(function (x) { return new Date(x.created_at).getTime() >= ayBasi; }).length;
+    ic.innerHTML = '<div class="ozK kucuk"><div class="ozKart sabit"><span class="ozEt">Bugün</span><span class="ozSy">' + bugun + '</span></div><div class="ozKart sabit"><span class="ozEt">Bu ay</span><span class="ozSy">' + buAy + '</span></div><div class="ozKart sabit"><span class="ozEt">Listelenen</span><span class="ozSy">' + L.length + '</span></div></div>' +
+      '<div class="kart ytKart">' + ytBaslik('İndirmeler', null, 'Son 500 indirme, en yeni üstte.') + '<div class="ytAra"><input type="search" id="inAra" placeholder="Üye, e-posta ya da proje adı ara"><select id="inTur"><option value="">Tümü</option><option value="video">Video</option><option value="mp3">Ses (MP3)</option></select></div><div id="inTab"></div></div>';
+    function ciz() {
+      var q = f.ara.toLowerCase(), S = L.filter(function (x) { return (!f.tur || x.tur === f.tur) && (!q || ((x.ad || '') + ' ' + (x.email || '') + ' ' + (x.proje_adi || '')).toLowerCase().indexOf(q) > -1); });
+      $('#inTab').innerHTML = yt(['Tarih', 'Üye', 'Proje', 'Tür'], S.map(function (x) {
+        return '<tr class="ana">' + hc('Tarih', tar(x.created_at)) + hc('Üye', '<b>' + esc(x.ad || 'İsimsiz') + '</b><div class="sol">' + esc(x.email || '') + '</div>') + hc('Proje', esc(x.proje_adi || '—')) + hc('Tür', '<span class="etiket' + (x.tur === 'video' ? ' p' : '') + '">' + (x.tur === 'video' ? 'Video' : 'Ses (MP3)') + '</span>') + '</tr>';
+      }), 'Kayıt bulunamadı.');
+    }
+    var zm; $('#inAra').oninput = function () { clearTimeout(zm); zm = setTimeout(function () { f.ara = $('#inAra').value.trim(); ciz(); }, 200); };
+    $('#inTur').onchange = function () { f.tur = $('#inTur').value; ciz(); };
+    ciz();
+  }
+
 
   async function talepSayfa() {
     var L = await Veri.talepTum(), DR = { yeni: 'Yeni', arandi: 'Arandı', tamam: 'Tamamlandı', iptal: 'İptal' };
@@ -51,7 +98,7 @@
     }).join('') : '<span class="sol">Henüz talep yok.</span>') + '</div>';
     $$('.tpSatir').forEach(function (r) {
       r.querySelector('.tpKaydet').onclick = async function () {
-        try { await Veri.talepGuncelle(r.dataset.id, { durum: r.querySelector('.tpDurum').value, yonetici_notu: r.querySelector('.tpNot').value.trim() || null }); toast('Kaydedildi'); } catch (e) { toast(e.message); }
+        try { await Veri.talepGuncelle(r.dataset.id, { durum: r.querySelector('.tpDurum').value, yonetici_notu: r.querySelector('.tpNot').value.trim() || null }); toast('Kaydedildi'); rozet(); } catch (e) { toast(e.message); }
       };
     });
   }

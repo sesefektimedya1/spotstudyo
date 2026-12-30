@@ -262,7 +262,15 @@
       if (r && r.dosya_yolu) await sb.storage.from(t).remove([r.dosya_yolu]);
       hata(await sb.from(t).delete().eq('id', id));
     },
-    url: async function (k, t) { var r = await sb.storage.from(t).createSignedUrl(k.dosya_yolu, 120); if (r.error) throw new Error(r.error.message); return r.data.signedUrl; },
+    url: async function (k, t) {
+      var yol = k.dosya_yolu, r = await sb.storage.from(t).createSignedUrl(yol, 3600);
+      if (!r.error && r.data && r.data.signedUrl) return r.data.signedUrl;
+      /* 1. yol olmadı: dosyayı doğrudan indirip çal (imzalı bağlantı sorunlarını aşar) */
+      var d = await sb.storage.from(t).download(yol);
+      if (!d.error && d.data) return URL.createObjectURL(d.data);
+      var m1 = (r.error && r.error.message) || '', m2 = (d.error && d.error.message) || '';
+      throw new Error('[' + t + '/' + yol + '] ' + (m2 || m1 || 'bilinmeyen hata'));
+    },
     uyeler: async function (o) {
       var r = hata(await sb.rpc('uye_listesi', { p_ara: o.ara || '', p_plan: o.plan || '', p_sayfa: o.sayfa || 0, p_adet: o.adet }));
       return r;

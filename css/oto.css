@@ -127,3 +127,5 @@ body.st:not(.tManuel) .sekmeler .hizli{display:none}
 #p-oto .mixGrup span{font-size:13px;color:#6b7280;min-width:2.8rem}
 #p-oto .mixGrup b{min-width:1.8rem;text-align:center;font-size:14px}
 #p-oto .mixGrup .btn.kucuk{width:40px;padding:.3rem 0;font-size:18px;line-height:1}
+#p-oto .onSatir{display:flex;justify-content:center;margin-top:.7rem}
+#p-oto .onMix{margin-top:.9rem}

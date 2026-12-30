@@ -1,4 +1,4 @@
-body.st{display:flex;flex-direction:column;height:100vh;overflow:hidden;--bg:#e9ebee;--y1:#ffffff;--y2:#f3f4f6;--y3:#e8ebef;--cizgi:#c9cfd6;--yazi:#1d2430;--sol:#5d6673;--pirinc:#d83a2c;--pirinc2:#b8281c;--ses:#1f55a8;--muzik:#17855a;--kirmizi:#d83a2c;--yesil:#2f9e6b;background:var(--bg);color:var(--yazi)}
+body.st{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;--bg:#e9ebee;--y1:#ffffff;--y2:#f3f4f6;--y3:#e8ebef;--cizgi:#c9cfd6;--yazi:#1d2430;--sol:#5d6673;--pirinc:#d83a2c;--pirinc2:#b8281c;--ses:#1f55a8;--muzik:#17855a;--kirmizi:#d83a2c;--yesil:#2f9e6b;background:var(--bg);color:var(--yazi)}
 body.st .btn{background:#fff;border-color:#c3c9d1;color:#1d2430}
 body.st .btn:hover{background:#e8eef9;border-color:#9fb4d6}
 body.st .btn.ana{background:var(--pirinc);border-color:var(--pirinc);color:#fff}

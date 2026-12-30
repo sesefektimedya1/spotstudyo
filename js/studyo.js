@@ -1490,7 +1490,7 @@
     var c = $(cid), su = $(sid); if (!c || !p || !p.L) return;
     var W = c.clientWidth || 260, H = 64, dpr = window.devicePixelRatio || 1; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    var D = dalgaVeri(p, W), gain = Math.pow(10, db / 20), base = D.pk > 0 ? .7 / D.pk : 1, kok = cid === '#onDalga' ? '#d93025' : '#f26b1d';
+    var D = dalgaVeri(p, W), gain = Math.pow(10, db / 20), base = D.pk > 0 ? .7 / D.pk : 1, kok = cid === '#onDalga' ? '#d93025' : '#1e9e5f';
     g.fillStyle = kok; for (var q = 0; q < D.v.length; q++) { var f = Math.min(1, D.v[q] * base * gain), h = Math.max(2, f * (H - 6)); g.fillRect(q * (D.bar + D.gap), (H - h) / 2, D.bar, h); }
     if (su) { var sn = p.L.length / (p.sr || SR), d = Math.floor(sn / 60) + ':' + ('0' + Math.floor(sn % 60)).slice(-2), tepe = D.pk * gain, hal = ''; if (cid === '#onDalga') hal = D.pk < .08 ? ' · ses çok kısık' : (tepe >= .98 ? ' · ses yüksek, bozulabilir' : ' · ses seviyesi iyi'); su.textContent = d + hal; su.className = 'onSure' + (hal.indexOf('iyi') > -1 ? ' iyi' : hal ? ' kotu' : ''); }
   }

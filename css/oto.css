@@ -221,3 +221,10 @@ body.st:not(.tManuel) .sekmeler .hizli{display:none}
   #p-oto .adim{padding:.9rem .9rem 1rem}
   #p-oto .otoSecili{max-width:58%;flex-basis:auto;order:0;margin-left:auto}
 }
+/* V305: renk dengesi — turuncu yalnız kart çizgisi/rozet, müzik düğmeleri yeşil */
+#p-oto #otoMuzikAc{background:#1e9e5f;border-color:#1e9e5f;color:#fff}
+#p-oto #otoMuzikAc:hover{background:#178a52;border-color:#178a52}
+#p-oto .muzikKutu summary{background:#1e9e5f;color:#fff}
+#p-oto #otoMuzDinle{background:#1e9e5f;border-color:#1e9e5f;color:#fff}
+#p-oto #otoSesDinle{background:#d93025;border-color:#d93025;color:#fff}
+#p-oto #onMix .onDalgaKutu{background:#e8f6ee}

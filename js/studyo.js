@@ -387,14 +387,14 @@
       })();
       K.bitir = function () {
         alive = false; kayitPanel(false); try { sp.onaudioprocess = null; sp.disconnect(); src.disconnect(); } catch (e) {} stream.getTracks().forEach(function (t) { t.stop(); });
-        $('#metre i').style.width = '0'; $('#kayitBtn').classList.remove('kayitta'); $('#kayitBtn').title = 'Mikrofonla kayıt  (Ctrl+R)'; $('#otoKayit').textContent = '● Mikrofonla kayıt al'; oynatIk(0);
+        $('#metre i').style.width = '0'; $('#kayitBtn').classList.remove('kayitta'); $('#kayitBtn').title = 'Mikrofonla kayıt  (Ctrl+R)'; $('#otoKayit').classList.remove('kayitAcik'); oynatIk(0);
         p.kayitta = false; kayit = null;
         if (Math.round(c.sampleRate) !== SR) { buf = yenidenOrnekle(buf.subarray(0, n), c.sampleRate); n = buf.length; }
         if (n < SR * 0.1) { toast('Kayıt çok kısa, alınmadı. Önceki sesiniz yerinde duruyor.'); if (otodan && yeniAcildi) { kapat(p); return; } if (p.el.isConnected) { p.L = p.R = new Float32Array(SR * 2); p.bos = true; p.ovC = null; tumuGoster(p); } guncelle(); return; }
         p.L = p.R = buf.slice(0, n); p.kirli = true; p.ovC = null; p.imlec = 0; tumuGoster(p); odak(p); if (otodan && o.otoEski && o.otoEski !== p && S.pen.indexOf(o.otoEski) >= 0) kapat(o.otoEski);
         otoListeleri(); if (otodan) { $('#otoSes').value = 'p' + p.id; otoOzet(); toast(o.otoEski ? 'Yeni kaydınız yüklendi, önceki ses kaldırıldı.' : 'Sesiniz yüklendi. Müziği seçebilirsiniz.'); } guncelle();
       };
-      kayit = K; $('#kayitBtn').classList.add('kayitta'); $('#kayitBtn').title = 'Kaydı bitir'; $('#otoKayit').textContent = '■ Kaydı bitir'; oynatIk(1);
+      kayit = K; $('#kayitBtn').classList.add('kayitta'); $('#kayitBtn').title = 'Kaydı bitir'; $('#otoKayit').classList.add('kayitAcik'); oynatIk(1);
       if (S.tab !== 'manuel' && S.tab !== 'oto') sekme('manuel');
     } catch (e) {
       kayitPanel(false); kayit = null; p.kayitta = false; if (yeniAcildi) kapat(p); else if (eskiBos) { p.bos = true; p.L = p.R = new Float32Array(SR * 2); p.ovC = null; tumuGoster(p); ciz(p); } kayitNo--;

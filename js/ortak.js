@@ -63,7 +63,7 @@
   (function () {
     /* Yeni sürüm kontrolü: sunucudaki surum.json bu sayfanın sürümünden yeniyse "Yenile" şeridi çıkar */
     (function () {
-      var SURUM = 301, gosterildi = false, ilkKontrol = true; window.SPOT_SURUM = SURUM;
+      var SURUM = 302, gosterildi = false, ilkKontrol = true; window.SPOT_SURUM = SURUM;
       try { var ym = sessionStorage.getItem('spotYenilendi'); if (ym) { sessionStorage.removeItem('spotYenilendi'); setTimeout(function () { var t = document.createElement('div'); t.textContent = 'Güncellendi · Sürüm ' + SURUM; t.style.cssText = 'position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:#12a594;color:#fff;font:600 14px/1.2 system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35)'; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3500); }, 600); } } catch (e) {}
       async function yenile() {
         try { if (window.caches) { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } } catch (e) {}
@@ -116,7 +116,7 @@
     if (!Veri.planAd) Veri.planAd = function (p) { return ({ ucretsiz: 'Ücretsiz plan', pro_aylik: 'Pro Aylık', pro_yillik: 'Pro Yıllık', premium: 'Pro Aylık' })[p] || 'Ücretsiz plan'; };
     var h = '';
     if (!Veri.canli) h += '<div class="deneme">Deneme modu: kayıtlar yalnız bu tarayıcıda durur. Canlı yayın için Supabase bilgilerini js/config.js dosyasına yazın.</div>';
-    h += '<header class="ust"><a class="logo" href="./" title="Spot Stüdyo"><svg class="logoIk" viewBox="0 0 40 40" width="26" height="26" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e03a2c"/><g fill="#fff"><rect x="8" y="16.5" width="2.6" height="7" rx="1.3"/><rect x="12.6" y="12" width="2.6" height="16" rx="1.3"/><rect x="17.2" y="8.5" width="2.6" height="23" rx="1.3"/><rect x="21.8" y="14" width="2.6" height="12" rx="1.3"/><rect x="26.4" y="10.5" width="2.6" height="19" rx="1.3"/><rect x="31" y="16" width="2.6" height="8" rx="1.3"/></g></svg><b>sesefekti.com</b><span>/spot-stüdyo</span></a><nav>';
+    h += '<header class="ust"><a class="logo" href="./" title="Spot Stüdyo"><svg class="logoIk" viewBox="0 0 40 40" width="26" height="26" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e03a2c"/><g fill="#fff" transform="translate(20 20) scale(.86) translate(-20 -20)"><rect x="8" y="16.5" width="2.6" height="7" rx="1.3"/><rect x="12.6" y="12" width="2.6" height="16" rx="1.3"/><rect x="17.2" y="8.5" width="2.6" height="23" rx="1.3"/><rect x="21.8" y="14" width="2.6" height="12" rx="1.3"/><rect x="26.4" y="10.5" width="2.6" height="19" rx="1.3"/><rect x="31" y="16" width="2.6" height="8" rx="1.3"/></g></svg><b>sesefekti.com</b><span>/spot-stüdyo</span></a><nav>';
     if (aktif === 'studyo') {
       h += '<span class="stBas">' + ((location.hash || '') === '#manuel' ? 'Manuel stüdyo' : 'Hızlı spot') + '</span>';
     } else if (aktif === 'panel') {
@@ -182,7 +182,7 @@
   };
   /* Ödeme şeridi: iyzico ile Öde + Mastercard, Visa, American Express, Troy (iyzico'nun resmî logo bandı). Koyu zeminde okunsun diye beyaz kutu içinde. */
   window.odemeSeridi = function (kucuk) {
-    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=301" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
+    return '<div class="odS' + (kucuk ? ' ic' : '') + '"><img src="img/odeme-bandi.svg?v=302" width="429" height="32" alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy ile güvenli ödeme" loading="lazy"></div>';
   };
 
   /* Kartların üstündeki küçük resim: ses için dalga, video için kare dizisi */

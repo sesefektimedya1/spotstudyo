@@ -1473,6 +1473,24 @@
   var BZ = { filtre: '', fs: '', fr: '', ay: {} };
   var SEKT_L = ['Genel', 'Emlak', 'Düğün / Gelinlik', 'Otomotiv', 'Sürücü kursu', 'Eğitim / Kurs', 'Güzellik / Kuaför', 'Sağlık', 'Restoran / Kafe', 'Market / Perakende', 'Turizm / Otel', 'İnşaat / Sanayi', 'Tekstil / Moda', 'Radyo / TV'], SURE_L = ['0-30 sn', '30 sn - 2 dk', '2 - 4 dk', '4 - 8 dk', '8 dk ve üzeri'];
   Veri.ayarlar().then(function (a) { BZ.ay = a || {}; try { bankaCiz(); } catch (e) {} try { yzCiz(); } catch (e) {} }).catch(function () {});
+  function trSade(t) { return String(t || '').replace(/İ/g, 'i').replace(/I/g, 'i').toLowerCase().replace(/ı/g, 'i').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u'); }
+  function sureYaz(sn) { if (!(sn > 0)) return ''; sn = Math.round(sn); var d = Math.floor(sn / 60), n = sn % 60; return d + ':' + (n < 10 ? '0' : '') + n; }
+  var SR = { kuyruk: [], calisan: 0 };
+  function sureSira(ml) {
+    var kt = document.querySelector('.muzikKutu'); if (kt && !kt.open) return;
+    ml.forEach(function (z) { if (z.m._sure == null && !z.m._yok && SR.kuyruk.indexOf(z) < 0) SR.kuyruk.push(z); }); sureIs();
+  }
+  function sureIs() {
+    while (SR.calisan < 2 && SR.kuyruk.length) {
+      var z = SR.kuyruk.shift(); if (z.m._sure != null) continue; SR.calisan++;
+      (function (z) {
+        var a = new Audio(), bit = false;
+        function son(sn) { if (bit) return; bit = true; z.m._sure = sn > 0 && isFinite(sn) ? sn : 0; try { a.removeAttribute('src'); a.load(); } catch (e) {} SR.calisan--; var el = document.querySelector('#muzikListe [data-sure="' + z.i + '"]'); if (el) el.textContent = sureYaz(z.m._sure); sureIs(); }
+        a.preload = 'metadata'; a.onloadedmetadata = function () { son(a.duration); }; a.onerror = function () { son(0); }; setTimeout(function () { son(0); }, 8000);
+        Promise.resolve(Veri.url(z.m, 'muzikler')).then(function (u) { a.src = u; }).catch(function () { son(0); });
+      })(z);
+    }
+  }
   function bankaCiz() {
     var l = $('#muzikListe'); if (!l) return;
     var ara = (($('#mAra') || {}).value || '').toLowerCase(), fl = BZ.filtre, turler = [], sec = $('#otoMuzik').value;
@@ -1480,11 +1498,12 @@
     S.kut.muzikler.forEach(function (m) { etk(m).forEach(function (t) { if (turler.indexOf(t) < 0) turler.push(t); }); });
     var KS = ['Radyo spotu', 'Şiir', 'Fon müziği', 'Dini / Ramazan', 'Kampanya / İndirim', 'Santral müziği', 'Reklam müziği', 'Reklam filmi müziği', 'Duygusal', 'Romantik', 'Tanıtım filmi', 'Jingle', 'Anons', 'Haber', 'Özel gün', 'Eğlenceli', 'Kurumsal', 'Modern', 'Klasik', 'Türkü / Halk', 'Pop', 'Elektronik', 'Dramatik', 'Yavaş', 'Hareketli', 'Enerjik', 'Sakin', 'Neşeli']; turler.sort(function (a, b) { var x = KS.indexOf(a), y = KS.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || a.localeCompare(b, 'tr'); });
     var tur0 = KS.concat(turler.filter(function (t) { return KS.indexOf(t) < 0 && SEKT_L.indexOf(t) < 0 && SURE_L.indexOf(t) < 0; }));
-    function chp(t) { return '<button type="button" class="chip' + (fl === t ? ' acik' : '') + '" data-b="mflt" data-v="' + esc(t) + '" aria-pressed="' + (fl === t ? 'true' : 'false') + '">' + esc(t) + '</button>'; }
-    var fh = '<div class="mfB">Müzik türü</div>' + tur0.map(chp).join('') + '<div class="mfB">Sektörler</div>' + SEKT_L.map(chp).join('') + '<div class="mfB">Süre</div>' + SURE_L.map(chp).join('');
-    var mf = $('#mFiltre'); if (mf.dataset.h !== fh) { mf.innerHTML = fh; mf.dataset.h = fh; }
-    var ml = S.kut.muzikler.map(function (m, i) { return { m: m, i: i }; }).filter(function (z) { var e2 = etk(z.m); return (!fl || e2.indexOf(fl) > -1) && (!BZ.fs || e2.indexOf(BZ.fs) > -1) && (!BZ.fr || e2.indexOf(BZ.fr) > -1) && (!ara || z.m.ad.toLowerCase().indexOf(ara) > -1); });
-    l.innerHTML = ml.length ? ml.map(function (z) { var sc = sec === 'k' + z.i, cl = BZ.son === 'muzikler' + z.i; return '<div class="spRow' + (sc ? ' sec' : '') + (cl ? ' cal' : '') + '"><button type="button" class="spPlay" data-b="cal" data-t="muzikler" data-i="' + z.i + '" title="' + (cl ? 'Durdur' : 'Dinle') + '" aria-label="' + (cl ? 'Durdur' : 'Dinle') + '" aria-pressed="' + (cl ? 'true' : 'false') + '">' + (cl ? '■' : '▶') + '</button><div class="spAd"><b>' + esc(z.m.ad) + '</b>' + (z.m._yok ? '<small style="color:#d93025;font-weight:600">Dosyası yok</small>' : '') + '<small>' + esc(String(z.m.etiket || z.m.tur || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean).join(' · ')) + '</small></div><button type="button" class="btn kucuk spSec" data-b="mekle" data-i="' + z.i + '"' + (z.m._yok ? ' disabled' : '') + '>' + (z.m._yok ? 'Dosya yok' : sc ? '✓ Seçildi' : 'Seç') + '</button></div>'; }).join('') : '<div class="bosListe">' + (S.kut.muzikler.length ? ((fl || BZ.fs || BZ.fr) && !ara ? 'Bu filtreye uyan müzik yok. Filtreleri "Hepsi" yapıp tekrar deneyin.' : 'Aramanıza uyan müzik yok.') : 'Müzik kütüphanesi henüz boş.') + '</div>';
+    function opt(t) { return '<option value="' + esc(t) + '"' + (fl === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }
+    var fh = '<option value="">Tüm müzikler</option><optgroup label="Müzik türü">' + tur0.map(opt).join('') + '</optgroup><optgroup label="Sektörler">' + SEKT_L.map(opt).join('') + '</optgroup>';
+    var mf = $('#mSel'); if (mf && mf.dataset.h !== fh) { mf.innerHTML = fh; mf.dataset.h = fh; } if (mf) mf.value = fl;
+    var ml = S.kut.muzikler.map(function (m, i) { return { m: m, i: i }; }).filter(function (z) { var e2 = etk(z.m); return (!fl || e2.indexOf(fl) > -1) && (!BZ.fs || e2.indexOf(BZ.fs) > -1) && (!BZ.fr || e2.indexOf(BZ.fr) > -1) && (!ara || trSade(z.m.ad + ' ' + String(z.m.etiket || z.m.tur || '')).indexOf(trSade(ara)) > -1); });
+    l.innerHTML = ml.length ? ml.map(function (z) { var sc = sec === 'k' + z.i, cl = BZ.son === 'muzikler' + z.i; return '<div class="spRow' + (sc ? ' sec' : '') + (cl ? ' cal' : '') + '"><button type="button" class="spPlay" data-b="cal" data-t="muzikler" data-i="' + z.i + '" title="' + (cl ? 'Durdur' : 'Dinle') + '" aria-label="' + (cl ? 'Durdur' : 'Dinle') + '" aria-pressed="' + (cl ? 'true' : 'false') + '">' + (cl ? '■' : '▶') + '</button><div class="spAd"><b>' + esc(z.m.ad) + '</b>' + (z.m._yok ? '<small style="color:#d93025;font-weight:600">Dosyası yok</small>' : '') + '<small>' + esc(String(z.m.etiket || z.m.tur || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean).join(' · ')) + '</small></div><span class="spSure" data-sure="' + z.i + '">' + sureYaz(z.m._sure) + '</span><button type="button" class="btn kucuk spSec" data-b="mekle" data-i="' + z.i + '"' + (z.m._yok ? ' disabled' : '') + '>' + (z.m._yok ? 'Dosya yok' : sc ? '✓ Seçildi' : 'Seç') + '</button></div>'; }).join('') : '<div class="bosListe">' + (S.kut.muzikler.length ? ((fl || BZ.fs || BZ.fr) && !ara ? 'Bu filtreye uyan müzik yok. Filtreyi "Tüm müzikler" yapıp tekrar deneyin.' : 'Aramanıza uyan müzik yok.') : 'Müzik kütüphanesi henüz boş.') + '</div>';
+    sureSira(ml);
   }
   /* V304: seçilen ses ve müziğin dalga şekli; −/+ ile dalga büyür/küçülür, dinlerken de aynı seviye çalar */
   function dalgaDb(k) { return MIX[k] * MIX.adim; }
@@ -1523,6 +1542,8 @@
     else { sl.value = ''; bankaCiz(); otoOzet(); }
   });
   $('#mAra').addEventListener('input', bankaCiz);
+  $('#mSel').addEventListener('change', function () { BZ.filtre = this.value; bankaCiz(); });
+  (function () { var kt = document.querySelector('.muzikKutu'); if (kt) kt.addEventListener('toggle', function () { if (kt.open) bankaCiz(); }); })();
   document.addEventListener('click', async function (e) {
     var b = e.target.closest ? e.target.closest('[data-b]') : null; if (!b) return; var i = +b.dataset.i, v = b.dataset.b;
     try {

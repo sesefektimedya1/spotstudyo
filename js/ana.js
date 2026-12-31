@@ -32,7 +32,7 @@
     return '<div class="aKart" data-k="' + k.id + '" style="--ac:' + k.renk + '">' + kartGorsel(k.grup === 'Video' ? 'video' : 'ses') + '<div class="aUst"><div class="aIk" style="background:' + k.renk + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IK[k.ik] + '</svg></div><div><h3>' + esc(k.ad) + (k.yakinda ? '<span class="aYak">Yakında</span>' : '') + '</h3></div></div>' +
       '<p>' + esc(k.ozet) + '</p><div class="aEt">' + k.et.map(function (e) { return '<span>' + esc(e) + '</span>'; }).join('') + '</div>' +
       '<div class="aAlt"><div class="aS1">' + fiyatMetin + '<button type="button" class="aOz" data-oz="' + k.id + '">Özellikler</button></div>' +
-      '<div class="aS2"><button type="button" class="aTl" data-tl="' + k.id + '">Bizden talep et</button><a class="aAc" href="' + k.git + '">Aç ›</a></div></div></div>';
+      '<div class="aS2">' + (k.grup === 'Video' ? '<a class="aTl" href="tasarla" style="text-decoration:none;display:inline-flex;align-items:center">Şablon tasarla</a>' : '') + '<button type="button" class="aTl" data-tl="' + k.id + '">Bizden talep et</button><a class="aAc" href="' + k.git + '">Aç ›</a></div></div></div>';
   }
   var grup = function (ad) { return '<section class="anaGrup"><h2>' + (ad === 'Ses' ? 'Ses ve Spot Yap' : ad === 'Video' ? 'Video Yap' : ad) + '</h2><div class="anaUc">' + K.filter(function (k) { return k.grup === ad; }).map(kartHtml).join('') + '</div></section>'; };
   $('#kartlar').innerHTML = grup('Ses') + grup('Video');

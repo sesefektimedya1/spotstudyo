@@ -460,6 +460,8 @@
     "Tatil": "Holiday",
     "Mağaza": "Store",
     "Yeni video": "New video",
+    "Otomatik kurgu başlat": "Start auto edit",
+    "Şablon tasarla": "Design a template",
     "Ses kaydet": "Record audio",
     "Otomatik iyileştir": "Auto enhance",
     "Şablonlar": "Templates",

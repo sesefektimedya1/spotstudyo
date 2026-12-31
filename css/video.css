@@ -982,3 +982,10 @@ label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
 .fkYk .a{stroke:rgba(255,255,255,.15)}
 .fkYk .b{stroke:#1fd6c8;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:119.4;transition:stroke-dashoffset .15s linear}
 .fkYk b{position:relative;color:#fff;font:700 20px/1 system-ui,sans-serif}
+
+.fkW .fkWf:has(#kwF){min-height:124px!important;height:auto!important;padding:28px 20px 32px!important;justify-content:center!important;overflow:visible!important}
+.fkW .fkWf:has(#kwF) span{line-height:1.45}
+
+.fkYk.kc{width:58px;height:58px}
+.fkYk.kc svg{inset:5px;width:48px;height:48px}
+.fkYk.kc b{font-size:14px}

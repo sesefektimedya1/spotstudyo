@@ -915,3 +915,15 @@ label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
 @media(hover:none) and (pointer:coarse){.fkStA{display:none}}
 .fkStF{position:absolute;z-index:3;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .fkStF .btn{width:100%;min-height:56px;border-radius:28px;font-size:18px;font-weight:800;background:#FF5A2C!important;color:#fff!important;border:0;box-shadow:0 8px 22px rgba(255,90,44,.35)}
+
+.fkStI{bottom:calc(172px + env(safe-area-inset-bottom,0px))}
+.fkStF{display:flex;flex-direction:column;gap:10px}
+.fkStKs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}
+.fkStKs::-webkit-scrollbar{display:none}
+.fkStK{flex:0 0 auto;min-width:84px;max-width:120px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.5);color:#fff;padding:7px 10px;text-align:left;font:inherit;cursor:pointer;backdrop-filter:blur(6px)}
+.fkStK b{display:block;font-size:15px}
+.fkStK small{display:block;font-size:10.5px;color:#d6d8e2;line-height:1.25;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fkStK.on{background:#fff;color:#14151a;border-color:#fff}
+.fkStK.on small{color:#4a4d5c}
+.fkKsB .fkKsV{margin-top:8px}
+.fkRail button span{white-space:nowrap}

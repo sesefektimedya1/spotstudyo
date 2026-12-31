@@ -927,3 +927,29 @@ label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
 .fkStK.on small{color:#4a4d5c}
 .fkKsB .fkKsV{margin-top:8px}
 .fkRail button span{white-space:nowrap}
+
+/* V326 kompakt sonuç şeridi: video ve oynat düğmesi görünsün */
+.fkKsB .fkKs{min-width:0;padding:7px 13px;border-radius:999px;display:block}
+.fkKsB .fkKs b{font-size:13px;white-space:nowrap}
+.fkKsB .fkKs small{display:none}
+.fkKsB .fkKsL{gap:6px}
+.fkKsN{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.fkKsN button{border:1.5px solid rgba(255,255,255,.22);background:rgba(20,21,25,.88);color:#fff;border-radius:999px;padding:7px 12px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.fkKsN span{color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 3px #000}
+.fkKsB.mesgul{opacity:.6;pointer-events:none}
+
+/* V326 resimli tarz kutuları (TikTok alt şerit gibi) */
+.fkKsB .fkKs{position:relative;width:62px;height:88px;min-width:62px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#1b1c21}
+.fkKsB .fkKs.on{border-color:#fff;background:#1b1c21}
+.fkKsB .fkKi{position:absolute;inset:0;background:#2a2c33 center/cover no-repeat}
+.fkKsB .fkKs b{position:absolute;left:0;right:0;bottom:0;padding:14px 3px 5px;font-size:10.5px;font-weight:700;text-align:center;white-space:normal;line-height:1.1;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff}
+.fkKsB .fkKs.on b{background:linear-gradient(transparent,rgba(224,58,44,.95))}
+
+.fkKsB{bottom:calc(var(--wbh,70px) + 56px)!important}
+.fkKolay.fkKsVar .fkKum{bottom:calc(var(--wbh,150px) + 56px + 100px)!important}
+
+.fkQ{margin:14px 0}.fkQ h3{font-size:15px;margin:0 0 7px;color:#fff}
+.fkQ>div{display:flex;gap:8px}
+.fkQb{flex:1;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:13px 8px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.fkQb.on{background:#e03a2c;border-color:#e03a2c}
+.fkKsB .fkKt .fkKi{display:flex;align-items:center;justify-content:center;color:#fff;background:#2f3340}

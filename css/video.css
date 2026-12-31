@@ -953,3 +953,6 @@ label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
 .fkQb{flex:1;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:13px 8px;font:600 14px inherit;font-family:inherit;cursor:pointer}
 .fkQb.on{background:#e03a2c;border-color:#e03a2c}
 .fkKsB .fkKt .fkKi{display:flex;align-items:center;justify-content:center;color:#fff;background:#2f3340}
+.fkWB .btn.bBd{color:#2ee6d0!important}
+.fkWB .btn.bBd span{color:#2ee6d0!important;font-weight:800!important}
+.fkWB .btn.bBd i{background:linear-gradient(135deg,#2ee6d0,#16b8a6)!important;color:#06201d!important}

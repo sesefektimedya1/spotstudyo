@@ -1479,11 +1479,10 @@
     function etk(m) { var l = String(m.etiket || m.tur || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); return l; }
     S.kut.muzikler.forEach(function (m) { etk(m).forEach(function (t) { if (turler.indexOf(t) < 0) turler.push(t); }); });
     var KS = ['Radyo spotu', 'Şiir', 'Fon müziği', 'Dini / Ramazan', 'Kampanya / İndirim', 'Santral müziği', 'Reklam müziği', 'Reklam filmi müziği', 'Duygusal', 'Romantik', 'Tanıtım filmi', 'Jingle', 'Anons', 'Haber', 'Özel gün', 'Eğlenceli', 'Kurumsal', 'Modern', 'Klasik', 'Türkü / Halk', 'Pop', 'Elektronik', 'Dramatik', 'Yavaş', 'Hareketli', 'Enerjik', 'Sakin', 'Neşeli']; turler.sort(function (a, b) { var x = KS.indexOf(a), y = KS.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || a.localeCompare(b, 'tr'); });
-    var tur0 = KS.concat(turler.filter(function (t) { return KS.indexOf(t) < 0; })).filter(function (t) { return turler.indexOf(t) > -1 && SEKT_L.indexOf(t) < 0 && SURE_L.indexOf(t) < 0; });
-    var sek0 = SEKT_L.filter(function (t) { return turler.indexOf(t) > -1; }), sur0 = SURE_L.filter(function (t) { return turler.indexOf(t) > -1; });
-    function sel(id, ad, liste, cur) { return '<label class="mfS"><span>' + ad + '</span><select data-b="mflt" data-k="' + id + '" aria-label="' + ad + '"><option value="">Hepsi</option>' + liste.map(function (t) { return '<option value="' + esc(t) + '"' + (cur === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label>'; }
-    var fh = sel('filtre', 'Tür', tur0, BZ.filtre) + (sek0.length ? sel('fs', 'Sektör', sek0, BZ.fs) : '') + (sur0.length ? sel('fr', 'Süre', sur0, BZ.fr) : '');
-    var mf = $('#mFiltre'); if (mf.dataset.h !== fh) { var ae = document.activeElement; mf.innerHTML = fh; mf.dataset.h = fh; }
+    var tur0 = KS.concat(turler.filter(function (t) { return KS.indexOf(t) < 0 && SEKT_L.indexOf(t) < 0 && SURE_L.indexOf(t) < 0; }));
+    function chp(t) { return '<button type="button" class="chip' + (fl === t ? ' acik' : '') + '" data-b="mflt" data-v="' + esc(t) + '" aria-pressed="' + (fl === t ? 'true' : 'false') + '">' + esc(t) + '</button>'; }
+    var fh = '<div class="mfB">Müzik türü</div>' + tur0.map(chp).join('') + '<div class="mfB">Sektörler</div>' + SEKT_L.map(chp).join('') + '<div class="mfB">Süre</div>' + SURE_L.map(chp).join('');
+    var mf = $('#mFiltre'); if (mf.dataset.h !== fh) { mf.innerHTML = fh; mf.dataset.h = fh; }
     var ml = S.kut.muzikler.map(function (m, i) { return { m: m, i: i }; }).filter(function (z) { var e2 = etk(z.m); return (!fl || e2.indexOf(fl) > -1) && (!BZ.fs || e2.indexOf(BZ.fs) > -1) && (!BZ.fr || e2.indexOf(BZ.fr) > -1) && (!ara || z.m.ad.toLowerCase().indexOf(ara) > -1); });
     l.innerHTML = ml.length ? ml.map(function (z) { var sc = sec === 'k' + z.i, cl = BZ.son === 'muzikler' + z.i; return '<div class="spRow' + (sc ? ' sec' : '') + (cl ? ' cal' : '') + '"><button type="button" class="spPlay" data-b="cal" data-t="muzikler" data-i="' + z.i + '" title="' + (cl ? 'Durdur' : 'Dinle') + '" aria-label="' + (cl ? 'Durdur' : 'Dinle') + '" aria-pressed="' + (cl ? 'true' : 'false') + '">' + (cl ? '■' : '▶') + '</button><div class="spAd"><b>' + esc(z.m.ad) + '</b>' + (z.m._yok ? '<small style="color:#d93025;font-weight:600">Dosyası yok</small>' : '') + '<small>' + esc(String(z.m.etiket || z.m.tur || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean).join(' · ')) + '</small></div><button type="button" class="btn kucuk spSec" data-b="mekle" data-i="' + z.i + '"' + (z.m._yok ? ' disabled' : '') + '>' + (z.m._yok ? 'Dosya yok' : sc ? '✓ Seçildi' : 'Seç') + '</button></div>'; }).join('') : '<div class="bosListe">' + (S.kut.muzikler.length ? ((fl || BZ.fs || BZ.fr) && !ara ? 'Bu filtreye uyan müzik yok. Filtreleri "Hepsi" yapıp tekrar deneyin.' : 'Aramanıza uyan müzik yok.') : 'Müzik kütüphanesi henüz boş.') + '</div>';
   }
@@ -1518,12 +1517,12 @@
   }
   setInterval(function () { otoOzet(); var cur = (S.mzCal && S.cal && S.cal === S.mzKaynak) ? S.mzCal : null; if (cur !== (BZ.son || null)) { BZ.son = cur; if (!cur) S.mzCal = null; try { bankaCiz(); } catch (e) {} } }, 500);
   document.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-b="mekle"],[data-b="mtemiz"]') : null; if (!b) return; var v = b.dataset.b, sl = $('#otoMuzik');
+    var b = e.target.closest ? e.target.closest('[data-b="mekle"],[data-b="mflt"],[data-b="mtemiz"]') : null; if (!b) return; var v = b.dataset.b, sl = $('#otoMuzik');
     if (v === 'mekle') { var k = 'k' + b.dataset.i; sl.value = sl.value === k ? '' : k; bankaCiz(); otoOzet(); }
+    else if (v === 'mflt') { BZ.filtre = BZ.filtre === b.dataset.v ? '' : b.dataset.v; bankaCiz(); }
     else { sl.value = ''; bankaCiz(); otoOzet(); }
   });
   $('#mAra').addEventListener('input', bankaCiz);
-  $('#mFiltre').addEventListener('change', function (e) { var t = e.target; if (!t || t.dataset.b !== 'mflt') return; BZ[t.dataset.k] = t.value; bankaCiz(); });
   document.addEventListener('click', async function (e) {
     var b = e.target.closest ? e.target.closest('[data-b]') : null; if (!b) return; var i = +b.dataset.i, v = b.dataset.b;
     try {

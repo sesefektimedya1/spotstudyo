@@ -14,7 +14,7 @@
   yetmis:['70\'ler','sepia(.45) saturate(1.3) contrast(.95) hue-rotate(-8deg)','rgba(255,160,60,.12)','Retro'],doksan:['90\'lar','contrast(1.05) saturate(1.1) brightness(1.04)','rgba(255,230,200,.08)','Retro'],polaroid:['Polaroid','sepia(.2) contrast(.92) saturate(1.15) brightness(1.08)','rgba(255,200,170,.12)','Retro'],eskifilm:['Eski film','sepia(.7) contrast(1.1) brightness(.92)','rgba(90,60,20,.12)','Retro'],
   netlik:['Netlik artır','contrast(1.1) saturate(1.05) '+SH,null,'Kalite'],canlihd:['Canlı HD','contrast(1.15) saturate(1.25) '+SH,null,'Kalite'],
   sepya:['Sepya','sepia(1) contrast(1.05)',null,'Siyah-beyaz'],sbyumusak:['Siyah beyaz yumuşak','grayscale(1) contrast(.95) brightness(1.06)',null,'Siyah-beyaz'],cyano:['Mavi mono','grayscale(1) sepia(1) hue-rotate(180deg) saturate(2)',null,'Siyah-beyaz']};
-  const GEC={yok:['Yok','Klasik'],kararma:['Kararma','Klasik'],yakin:['Yakınlaşma','Klasik'],don:['Dönme','Klasik'],parla:['Beyaz parlama','Işık'],sol:['Sola kayma','Kayma'],sag:['Sağa kayma','Kayma'],yukari:['Yukarı kayma','Kayma'],asagi:['Aşağı kayma','Kayma'],silme:['Silme','Kayma'],bulanik:['Bulanıklaşma','Bulanıklık'],glitch:['Glitch','Glitch'],mozaik:['Mozaik','Bozulma'],daire:['Daire açılış','Maske'],perdey:['Perde (ortadan)', 'Parçalı'],perdex:['Perde (yatay)', 'Parçalı'],kapi:['Çift kapı', 'Parçalı'],satranc:['Satranç', 'Parçalı'],seritv:['Dikey şerit', 'Parçalı'],serith:['Yatay şerit', 'Parçalı'],piksel:['Piksel dağılma', 'Parçalı'],merdiven:['Merdiven', 'Parçalı'],dalga2:['Dalga', 'Parçalı'],sutun:['Rastgele sütun', 'Parçalı'],sagsilme:['Sağdan silme', 'Silme'],ustsilme:['Üstten silme', 'Silme'],altsilme:['Alttan silme', 'Silme'],capraz:['Çapraz silme', 'Silme'],capraz2:['Ters çapraz', 'Silme'],yumusak:['Yumuşak silme', 'Silme'],zigzag:['Zikzak', 'Silme'],yanma:['Yanma', 'Silme'],saat:['Saat', 'Şekil'],kare:['Kare', 'Şekil'],elmas:['Elmas', 'Şekil'],yildiz:['Yıldız', 'Şekil'],mercek:['Mercek', 'Şekil'],girdap:['Girdap', 'Şekil'],noktalar:['Noktalar', 'Şekil'],patla:['Işık patlaması', 'Işık'],renkflas:['Renkli parlama', 'Işık'],cevir:['Çevirme', 'Hareket'],kaydirdiag:['Çapraz kayma', 'Hareket'],kaydirdiag2:['Ters çapraz kayma', 'Hareket'],hizli:['Hızlı kayma', 'Hareket'],zoomblur:['Zoom bulanık', 'Hareket'],carpis:['Zoom çarpması', 'Hareket'],uzaklas:['Uzaklaşma', 'Hareket'],titre:['Titreme', 'Hareket'],rgb:['RGB kayması', 'Glitch']};
+  const GEC={yok:['Yok','Klasik'],kararma:['Kararma','Klasik'],yakin:['Yakınlaşma','Klasik'],don:['Dönme','Klasik'],parla:['Beyaz parlama','Işık'],sol:['Sola kayma','Kayma'],sag:['Sağa kayma','Kayma'],yukari:['Yukarı kayma','Kayma'],asagi:['Aşağı kayma','Kayma'],silme:['Silme','Kayma'],bulanik:['Bulanıklaşma','Bulanıklık'],glitch:['Glitch','Glitch'],mozaik:['Mozaik','Bozulma'],daire:['Daire açılış','Maske'],perdey:['Perde (ortadan)', 'Parçalı'],perdex:['Perde (yatay)', 'Parçalı'],kapi:['Çift kapı', 'Parçalı'],satranc:['Satranç', 'Parçalı'],seritv:['Dikey şerit', 'Parçalı'],serith:['Yatay şerit', 'Parçalı'],piksel:['Piksel dağılma', 'Parçalı'],merdiven:['Merdiven', 'Parçalı'],dalga2:['Dalga', 'Parçalı'],sutun:['Rastgele sütun', 'Parçalı'],sagsilme:['Sağdan silme', 'Silme'],ustsilme:['Üstten silme', 'Silme'],altsilme:['Alttan silme', 'Silme'],capraz:['Çapraz silme', 'Silme'],capraz2:['Ters çapraz', 'Silme'],yumusak:['Yumuşak silme', 'Silme'],zigzag:['Zikzak', 'Silme'],yanma:['Yanma', 'Silme'],saat:['Saat', 'Şekil'],kare:['Kare', 'Şekil'],elmas:['Elmas', 'Şekil'],yildiz:['Yıldız', 'Şekil'],mercek:['Mercek', 'Şekil'],girdap:['Girdap', 'Şekil'],noktalar:['Noktalar', 'Şekil'],patla:['Işık patlaması', 'Işık'],renkflas:['Renkli parlama', 'Işık'],cevir:['Çevirme', 'Hareket'],kaydirdiag:['Çapraz kayma', 'Hareket'],kaydirdiag2:['Ters çapraz kayma', 'Hareket'],hizli:['Hızlı kayma', 'Hareket'],zoomblur:['Zoom bulanık', 'Hareket'],carpis:['Zoom çarpması', 'Hareket'],uzaklas:['Uzaklaşma', 'Hareket'],titre:['Titreme', 'Hareket'],rgb:['RGB kayması', 'Glitch'],isik_turuncu:['Işık sızıntısı (turuncu)','Işık'],isik_altin:['Işık sızıntısı (altın)','Işık'],isik_pembe:['Işık sızıntısı (pembe)','Işık'],mercek_patla:['Mercek patlaması','Işık'],altin_cizgi:['Altın ışık çizgisi','Işık'],sari_patla:['Sarı ışık patlaması','Işık'],pembe_patla:['Pembe ışık patlaması','Işık'],flas_zoom:['Flaş ve zoom','Işık'],dikey_flas:['Dikey flaş','Işık'],simsek:['Şimşek','Işık'],beyaz_solma:['Beyaz solma','Işık'],bulanik_kayma:['Bulanık kayma','Hareket'],dikey_bulanik:['Dikey bulanık kayma','Hareket'],spin:['Spin','Hareket'],odak_kaydir:['Odak kaydırma','Bulanıklık'],film_bulanik:['Film bulanıklığı','Bulanıklık'],dilimli_cam:['Dilimli cam','Parçalı'],kutu_dagil:['Kutu dağılma','Parçalı'],sinyal:['TV sinyali','Glitch'],dilim_glitch:['Dilimli glitch','Glitch'],gerilme:['Gerilen kayma','Kayma'],panel:['Panel kayma','Kayma'],ustune_kay:['Üstüne kayma','Kayma']};
   const GA={kayma:'sol'};
   const _cv={}; const tmp=(n,W,H)=>{ const k=n+W+'_'+H; let c=_cv[k]; if(!c){ c=_cv[k]=document.createElement('canvas'); c.width=W; c.height=H; } return c; };
   const snapOf=(g,W,H)=>{ const c=tmp('snap',W,H), x=c.getContext('2d'); x.setTransform(1,0,0,1,0,0); x.globalAlpha=1; x.globalCompositeOperation='source-over'; x.filter='none'; x.clearRect(0,0,W,H); x.drawImage(g.canvas,0,0); return c; };
@@ -214,7 +214,7 @@
       else if(k==='glitch'){ const f=Math.floor(p*14); g.globalAlpha=Math.min(1,.3+e); g.drawImage(lay,0,0); g.globalAlpha=1; for(let i=0;i<8;i++){ const y=R(f*7+i)*H, h=H*.05, dx=(R(f*5+i)-.5)*W*.25*(1-e); g.drawImage(lay,0,y,W,h,dx,y,W,h); } }
       else if(k==='daire'){ g.beginPath(); g.arc(cx,cy,Math.hypot(W,H)/2*e,0,7); g.clip(); g.drawImage(lay,0,0); }
       else if(k==='mozaik'){ const px=Math.max(2,Math.round((1-e)*W/12)+2), w=Math.ceil(W/px), h=Math.ceil(H/px), t=tmp('pxt',w,h); t.getContext('2d').drawImage(lay,0,0,w,h); g.globalAlpha=Math.min(1,e*2); g.imageSmoothingEnabled=false; g.drawImage(t,0,0,w,h,0,0,W,H); g.imageSmoothingEnabled=true; }
-      else if(!trans2(g,lay,W,H,k,e,p)) g.drawImage(lay,0,0); }
+      else if(!trans2(g,lay,W,H,k,e,p)&&!trans3(g,lay,W,H,k,e,p)) g.drawImage(lay,0,0); }
     function trans2(g,lay,W,H,k,e,p){ const cx=W/2, cy=H/2, D=Math.hypot(W,H), cl=v=>Math.max(0,Math.min(1,v));
       const cd=fn=>{ g.save(); g.beginPath(); fn(); g.clip(); g.drawImage(lay,0,0); g.restore(); return true; };
       switch(k){
@@ -254,6 +254,40 @@
         case 'carpis': g.save(); g.globalAlpha=Math.min(1,e*1.6); g.translate(cx,cy); g.scale(1+(1-e)*2,1+(1-e)*2); g.translate(-cx,-cy); g.drawImage(lay,0,0); g.restore(); return true;
         case 'uzaklas': g.save(); g.globalAlpha=e; g.translate(cx,cy); g.scale(.4+.6*e,.4+.6*e); g.translate(-cx,-cy); g.drawImage(lay,0,0); g.restore(); return true;
         case 'yanma': { cd(()=>g.rect(0,0,W*e+1,H)); const x=W*e, gr=g.createLinearGradient(x-W*.12,0,x,0), a=Math.sin(Math.PI*Math.min(1,p)); gr.addColorStop(0,'rgba(255,120,0,0)'); gr.addColorStop(.7,'rgba(255,150,20,'+(.7*a)+')'); gr.addColorStop(1,'rgba(255,255,220,'+(.95*a)+')'); g.fillStyle=gr; g.fillRect(x-W*.12,0,W*.12+2,H); return true; }
+      }
+      return false; }
+    /* V317: ışıklı / bulanık / cam / glitch geçişler (senin CapCut örneklerinden) */
+    function trans3(g,lay,W,H,k,e,p){ const cx=W/2, cy=H/2, D=Math.hypot(W,H), cl=v=>Math.max(0,Math.min(1,v)), pk=Math.sin(Math.PI*p), inA=cl((p-.35)/.3);
+      const show=a=>{ g.save(); g.globalAlpha=cl(a); g.drawImage(lay,0,0); g.restore(); };
+      switch(k){
+        case 'isik_turuncu': case 'isik_altin': case 'isik_pembe': { show(inA);
+          const pal={isik_turuncu:['255,70,30','255,170,40','255,235,130','90,220,235'],isik_altin:['255,150,0','255,210,70','255,246,175','255,255,255'],isik_pembe:['255,90,160','255,170,205','255,228,242','255,255,255']}[k], x=W*(-.35+1.7*p);
+          g.save(); g.globalCompositeOperation='screen'; const gr=g.createLinearGradient(x-W*.75,H*.2,x+W*.75,H*.8), a=Math.pow(pk,.8);
+          gr.addColorStop(0,'rgba('+pal[0]+',0)'); gr.addColorStop(.28,'rgba('+pal[0]+','+(.85*a)+')'); gr.addColorStop(.5,'rgba('+pal[1]+','+(.95*a)+')'); gr.addColorStop(.7,'rgba('+pal[2]+','+(.9*a)+')'); gr.addColorStop(.88,'rgba('+pal[3]+','+(.55*a)+')'); gr.addColorStop(1,'rgba('+pal[3]+',0)');
+          g.fillStyle=gr; g.fillRect(0,0,W,H); g.fillStyle='rgba(255,255,255,'+(.8*Math.pow(pk,4))+')'; g.fillRect(0,0,W,H); g.restore(); return true; }
+        case 'mercek_patla': { show(inA); g.save(); g.globalCompositeOperation='screen'; const r=D*(.12+.75*p), gr=g.createRadialGradient(cx,cy*.8,0,cx,cy*.8,r); gr.addColorStop(0,'rgba(255,255,255,'+pk+')'); gr.addColorStop(.5,'rgba(255,240,200,'+(.7*pk)+')'); gr.addColorStop(1,'rgba(255,200,120,0)'); g.fillStyle=gr; g.fillRect(0,0,W,H);
+          for(let i=0;i<4;i++){ g.strokeStyle='hsla('+(i*70+20)+',100%,65%,'+(.45*pk)+')'; g.lineWidth=W*.012; g.beginPath(); g.arc(cx,cy*.8,D*(.15+i*.11)*(.6+p*.8),0,7); g.stroke(); } g.restore(); return true; }
+        case 'altin_cizgi': { show(inA); g.save(); g.globalCompositeOperation='lighter'; g.fillStyle='rgba(255,190,70,'+(.3*pk)+')'; g.fillRect(0,0,W,H);
+          for(let i=0;i<7;i++){ const x=W*(-.3+1.6*p)+i*W*.07, lw=W*(.004+.012*R(i+3)); g.strokeStyle='rgba(255,'+(190+Math.round(R(i)*50))+',90,'+(.85*pk)+')'; g.lineWidth=lw; g.shadowColor='rgba(255,200,90,1)'; g.shadowBlur=W*.03; g.beginPath(); g.moveTo(x,-H*.05); g.lineTo(x-H*.32,H*1.05); g.stroke(); } g.restore(); return true; }
+        case 'sari_patla': { show(inA); g.save(); g.globalCompositeOperation='screen'; const w=W*(.06+.9*pk), gr=g.createLinearGradient(cx-w,0,cx+w,0); gr.addColorStop(0,'rgba(255,220,80,0)'); gr.addColorStop(.5,'rgba(255,250,200,'+pk+')'); gr.addColorStop(1,'rgba(255,220,80,0)'); g.fillStyle=gr; g.fillRect(0,0,W,H); g.fillStyle='rgba(255,230,120,'+(.45*pk*pk)+')'; g.fillRect(0,0,W,H); g.restore(); return true; }
+        case 'pembe_patla': { show(inA); g.save(); g.globalCompositeOperation='screen'; const gr=g.createRadialGradient(cx,cy,0,cx,cy,D*(.2+.7*p)); gr.addColorStop(0,'rgba(255,255,255,'+pk+')'); gr.addColorStop(.55,'rgba(255,170,210,'+(.8*pk)+')'); gr.addColorStop(1,'rgba(255,120,180,0)'); g.fillStyle=gr; g.fillRect(0,0,W,H); g.restore(); return true; }
+        case 'flas_zoom': { g.save(); g.globalAlpha=inA; g.translate(cx,cy); g.scale(1.25-.25*e,1.25-.25*e); g.translate(-cx,-cy); g.drawImage(lay,0,0); g.restore(); g.fillStyle='rgba(255,255,255,'+(.95*Math.pow(pk,2))+')'; g.fillRect(0,0,W,H); return true; }
+        case 'dikey_flas': { show(inA); g.save(); g.globalCompositeOperation='screen'; const w=W*(.015+.6*pk), gr=g.createLinearGradient(cx-w,0,cx+w,0); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(.5,'rgba(255,255,255,'+pk+')'); gr.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=gr; g.fillRect(0,0,W,H); g.restore(); return true; }
+        case 'simsek': { show(inA); const f=Math.floor(p*10), on=R(f*3.3)>.3?1:.45; g.save(); g.globalCompositeOperation='screen'; g.fillStyle='rgba(190,215,255,'+(.5*pk*on)+')'; g.fillRect(0,0,W,H);
+          g.strokeStyle='rgba(255,255,255,'+(pk>.1?on:0)+')'; g.lineWidth=W*.009; g.shadowColor='rgba(150,190,255,1)'; g.shadowBlur=W*.05; let x=W*(.3+.4*R(f)), y=0; g.beginPath(); g.moveTo(x,y); for(let i=1;i<=14;i++){ x+=(R(f*17+i)-.5)*W*.14; y=H*i/14; g.lineTo(x,y); } g.stroke(); g.restore(); return true; }
+        case 'beyaz_solma': { g.save(); g.globalAlpha=e; g.drawImage(lay,0,0); g.restore(); g.fillStyle='rgba(255,255,255,'+(.65*pk)+')'; g.fillRect(0,0,W,H); return true; }
+        case 'bulanik_kayma': { g.save(); if(FILTOK) g.filter='blur('+Math.round((1-e)*W/24)+'px)'; for(let i=0;i<4;i++){ g.globalAlpha=i===3?1:.22; g.drawImage(lay,(1-e)*W*(1+(3-i)*.05),0); } g.restore(); return true; }
+        case 'dikey_bulanik': { g.save(); if(FILTOK) g.filter='blur('+Math.round((1-e)*W/24)+'px)'; for(let i=0;i<4;i++){ g.globalAlpha=i===3?1:.22; g.drawImage(lay,0,(1-e)*H*(1+(3-i)*.05)); } g.restore(); return true; }
+        case 'spin': { g.save(); g.globalAlpha=cl(e*1.3); g.translate(cx,cy); g.rotate((1-e)*Math.PI*.9); g.scale(1.6-.6*e,1.6-.6*e); g.translate(-cx,-cy); g.drawImage(lay,0,0); g.restore(); return true; }
+        case 'odak_kaydir': { g.save(); if(FILTOK) g.filter='blur('+Math.round((1-e)*W/16)+'px)'; g.globalAlpha=cl(e*1.5); g.translate(cx,cy); g.scale(1+(1-e)*.08,1+(1-e)*.08); g.translate(-cx,-cy); g.drawImage(lay,0,0); g.restore(); return true; }
+        case 'film_bulanik': { g.save(); if(FILTOK) g.filter='blur('+Math.round((1-e)*W/20)+'px)'; g.globalAlpha=cl(e*1.4); g.drawImage(lay,0,0); g.restore(); g.fillStyle='rgba(255,200,140,'+(.16*pk)+')'; g.fillRect(0,0,W,H); return true; }
+        case 'dilimli_cam': { const n=12, sw=W/n; for(let i=0;i<n;i++){ const q=cl(e*1.9-(i/n)*.9); if(q<=0) continue; g.save(); g.beginPath(); g.rect(i*sw,0,sw*q+1,H); g.clip(); g.drawImage(lay,(1-q)*sw*.6,0); g.restore(); g.fillStyle='rgba(255,255,255,'+(.4*(1-q)*q*4)+')'; g.fillRect(i*sw+sw*q-1,0,2,H); } return true; }
+        case 'kutu_dagil': { const n=6, cw=W/n, rows=Math.max(1,Math.round(H/cw)), ch=H/rows; for(let i=0;i<n;i++) for(let j=0;j<rows;j++){ const q=cl(e*1.8-R(i*5.1+j*9.7+2)*.8); if(q<=0) continue; g.save(); g.beginPath(); g.rect(i*cw+cw*(1-q)/2,j*ch+ch*(1-q)/2,cw*q+1,ch*q+1); g.clip(); g.drawImage(lay,0,0); g.restore(); } return true; }
+        case 'sinyal': { show(inA); const f=Math.floor(p*16); for(let i=0;i<12;i++){ const y=R(f*5+i)*H, h=H*(.01+R(f*3+i)*.045), dx=(R(f*7+i)-.5)*W*.35*(1-e*.6); g.save(); g.beginPath(); g.rect(0,y,W,h); g.clip(); g.globalAlpha=.9; g.drawImage(lay,dx,0); g.restore(); g.fillStyle='rgba(255,255,255,'+(.25*pk)+')'; g.fillRect(0,y+h*.45,W,Math.max(1,h*.1)); } return true; }
+        case 'dilim_glitch': { show(inA); const f=Math.floor(p*12); for(let i=0;i<10;i++){ const y=i*H/10, dx=(R(f*9+i)-.5)*W*.5*(1-e); g.save(); g.beginPath(); g.rect(0,y,W,H/10+1); g.clip(); g.globalAlpha=cl(.35+e); g.drawImage(lay,dx,0); g.restore(); } return true; }
+        case 'gerilme': { g.save(); g.beginPath(); g.rect(0,0,W,H); g.clip(); g.translate((1-e)*W,0); g.scale(1+(1-e)*1.2,1); g.drawImage(lay,0,0); g.restore(); return true; }
+        case 'panel': { for(let i=0;i<3;i++){ const q=cl(e*1.6-i*.3); g.save(); g.beginPath(); g.rect(0,i*H/3,W,H/3+1); g.clip(); g.drawImage(lay,(1-q)*W,0); g.restore(); } return true; }
+        case 'ustune_kay': { const x=(1-e)*W, gr=g.createLinearGradient(x-W*.1,0,x,0); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,'+(.5*(1-e))+')'); g.fillStyle=gr; g.fillRect(x-W*.1,0,W*.1,H); g.drawImage(lay,x,0); return true; }
       }
       return false; }
     function clipLayer(c,fr,W,H,nm){ const lay=tmp(nm,W,H), lg=lay.getContext('2d'); lg.setTransform(1,0,0,1,0,0); lg.globalAlpha=1; lg.globalCompositeOperation='source-over'; lg.filter='none'; if(nm==='lay3') lg.clearRect(0,0,W,H); else{ lg.fillStyle='#000'; lg.fillRect(0,0,W,H); }
@@ -552,6 +586,20 @@
 
     /* ---------- otomatik kurgu ---------- */
     const mixV=m=>({v:Math.max(.25,1-.7*m/100),m:Math.max(0,Math.min(1,m/100))});
+    /* V317: müziğin vuruşlarını tarayıcıda bulur (sunucu yok, SQL yok). Sonuç: {bpm, beats:[sn...]} ya da null */
+    async function vurusBul(m){ if(!m) return null; if(m._vr!==undefined) return m._vr; m._vr=null;
+      try{ const ab=await (await fetch(m.url)).arrayBuffer(); const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext; const dc=new OC(1,44100,44100);
+        const buf=await new Promise((ok,no)=>{ const r=dc.decodeAudioData(ab,ok,no); if(r&&r.then) r.then(ok,no); });
+        const x=buf.getChannelData(0), sr=buf.sampleRate, hop=Math.round(sr*.01), n=Math.floor(x.length/hop); if(n<400) return null;
+        const e=new Float32Array(n), st=Math.max(1,Math.floor(hop/8));
+        for(let i=0;i<n;i++){ let sm=0,c=0; for(let j=0;j<hop;j+=st){ const v=x[i*hop+j]; sm+=v*v; c++; } e[i]=Math.sqrt(sm/c); }
+        const on=new Float32Array(n); for(let i=1;i<n;i++) on[i]=Math.max(0,Math.log(1e-3+e[i])-Math.log(1e-3+e[i-1]));
+        let mx=0; for(let i=0;i<n;i++) if(on[i]>mx) mx=on[i]; if(mx<=0) return null; for(let i=0;i<n;i++) on[i]/=mx;
+        const N=Math.min(n,6000); let best=-1,bl=50,bp=0;
+        for(let lag=35;lag<=86;lag+=.05){ let sc0=-1,ph0=0; for(let ph=0;ph<lag;ph+=1){ let sc=0; for(let t=ph;t<N;t+=lag){ const k=Math.round(t); sc+=on[k]+.5*(on[k-1]||0)+.5*(on[k+1]||0); } sc/=Math.floor(N/lag); if(sc>sc0){ sc0=sc; ph0=ph; } }
+          const w=1-Math.abs(Math.log2((6000/lag)/120))*.12; sc0*=w; if(sc0>best){ best=sc0; bl=lag; bp=ph0; } }
+        const beats=[]; for(let t=bp;t<n;t+=bl) beats.push(+(t*hop/sr).toFixed(3)); if(beats.length<8) return null;
+        m._vr={bpm:Math.round(6000/bl),beats}; return m._vr; }catch(_){ return null; } }
     function otoKurgu(o){
       const kaynak=S.media.filter(m=>m.kind!=='audio'); if(!kaynak.length) return alert('Önce medya sekmesinden video ya da fotoğraf ekle.');
       const SK=KSTIL[o.stil]?o.stil:({hizli:'enerjik',orta:'tanitim',sakin:'sakin'}[o.tempo]||'tanitim'), ST=KSTIL[SK], tohum=o.tohum||(Math.floor(Math.random()*9e5)+1), rr=i=>R(tohum*17.3+i*3.1+1);
@@ -578,8 +626,9 @@
       } else kaynak.forEach(m=>tut(m).forEach(x=>sirali.push(x)));
       D=sirali.reduce((a,s)=>a+(s.out-s.in),0)+1;
       const enh=m=>{ const p=m._an&&m._an.par; if(!p) return null; const d=Math.abs(p[0]-1)+Math.abs(p[1]-1)+Math.abs(p[2]-1); return null; };
-      let used=[]; const pickG=n=>{ const P=GPOOL[SK]||gl; let ad=P.filter(x=>!used.includes(x)); if(!ad.length){ used=used.slice(-1); ad=P.filter(x=>!used.includes(x)); } const g=ad[Math.floor(rr(n+40)*ad.length)%ad.length]; used.push(g); return g; }; const sf=(o.filtre&&o.filtre!=='yok')?o.filtre:null, gl=['yumusak','capraz','bulanik','uzaklas'], off=Math.floor(rr(99)*gl.length);
-      S.clips=[]; let acc=0; sirali.forEach((s,i)=>{ if(acc>=D-.05) return; let l=s.out-s.in; if(acc+l>D) l=D-acc; if(l<.3) return; const fl=[]; const e1=enh(s.m); if(e1) fl.push(e1); if(sf&&FILT[sf]) fl.push({k:sf,v:60});
+      let used=[]; const pickG=n=>{ const P=GPOOL[SK]||gl; let ad=P.filter(x=>!used.includes(x)); if(!ad.length){ used=used.slice(-1); ad=P.filter(x=>!used.includes(x)); } const g=ad[Math.floor(rr(n+40)*ad.length)%ad.length]; used.push(g); return g; }; const sf=(o.filtre&&o.filtre!=='yok')?o.filtre:((o.filtre===undefined||o.filtre===null)&&FILT[ST.filt]&&ST.filt!=='yok'?ST.filt:null), gl=['yumusak','capraz','bulanik','uzaklas'], off=Math.floor(rr(99)*gl.length);
+      const VB=o.vurus&&o.vurus.beats&&o.vurus.beats.length?o.vurus.beats:null; S.clips=[]; let acc=0; sirali.forEach((s,i)=>{ if(acc>=D-.05) return; let l=s.out-s.in; if(acc+l>D) l=D-acc; if(l<.3) return;
+        if(VB&&o.kes!==false&&acc+l<D-.4){ const hd=s.m.kind==='image'?1e9:(s.m.dur||1)-s.in, hedef=acc+l; let bb=null,bd=1e9; for(const b of VB){ const dd=Math.abs(b-hedef); if(dd<bd&&b-acc>=.5&&b-acc<=hd+1e-6){ bd=dd; bb=b; } } if(bb!=null&&bd<=l*.35) l=bb-acc; } const fl=[]; const e1=enh(s.m); if(e1) fl.push(e1); if(sf&&FILT[sf]) fl.push({k:sf,v:60});
         S.clips.push({id:nid(),mid:s.m.id,in:s.in,out:s.in+l,sp:1,vol:o.muzik?mixV(o.mix==null?35:o.mix).v:1,fit:'doldur',fl,gec:S.clips.length===0?'yok':pickG(S.clips.length),gs:Math.max(.4,Math.min(Math.max(ST.gs,.6),l*.4))}); acc+=l; });
       if(o.sesm==='mik') S.clips.forEach(c=>{ const mm=M(c.mid); if(mm&&mm.kind==='video') c.sf='mik'; });
       S.vo=[]; S.vn=0; S.ov=[]; S.music=[]; S.fx=[]; layout();
@@ -702,7 +751,7 @@
       const bps=BPS[hq]*({dus:.6,onr:1,yuk:1.6}[o.bit||'onr']), mb=Math.ceil(W/16)*Math.ceil(H/16), SV=[[0x28,8192,245760],[0x2a,8704,522240],[0x32,22080,589824],[0x33,36864,983040],[0x34,36864,2073600]];
       let vcfg=null; for(const lv of SV){ if(mb>lv[1]||mb*fps>lv[2]) continue; const c={codec:'avc1.6400'+lv[0].toString(16).padStart(2,'0'),width:W,height:H,bitrate:Math.round(bps),framerate:fps,latencyMode:'quality',avc:{format:'avc'}}; try{ const r=await VideoEncoder.isConfigSupported(c); if(r&&r.supported){ vcfg=c; break; } }catch(_){} } if(!vcfg) return null;
       let aac=false, acfg=null; if(sesli){ const A=(cd)=>({codec:cd,sampleRate:SR,numberOfChannels:2,bitrate:192000}); try{ aac=!!(await AudioEncoder.isConfigSupported(A('mp4a.40.2'))).supported; }catch(_){} if(aac) acfg=A('mp4a.40.2'); else { try{ if((await AudioEncoder.isConfigSupported(A('opus'))).supported) acfg=A('opus'); }catch(_){} } if(!acfg) return null; }
-      await betikYukle('js/vendor/mp4-muxer.js?v=316'); pause(); await prepFrz();
+      await betikYukle('js/vendor/mp4-muxer.js?v=317'); pause(); await prepFrz();
       const bar=document.createElement('div'); bar.className='mdl'; bar.innerHTML='<div class="mdlK" style="width:min(460px,100%);text-align:center"><h2>Dışa aktarılıyor</h2><p class="muted small" id="fkMs">Ses hazırlanıyor</p><div class="fkBar"><i id="fkPr"></i></div><p id="fkPt" class="small">0%</p><p class="muted small">Video kare kare, orijinal kaliteye yakın hazırlanır. Süre videodan uzun olabilir. Bu sekmeyi açık tut.</p><button class="btn" id="fkIptal">Vazgeç</button></div>'; document.body.appendChild(bar);
       let iptal=false, hata=null; bar.querySelector('#fkIptal').onclick=()=>{ iptal=true; }; const yaz=(p,m)=>{ try{ bar.querySelector('#fkPr').style.width=p+'%'; bar.querySelector('#fkPt').textContent='%'+Math.round(p); if(m) bar.querySelector('#fkMs').textContent=m; }catch(_){} };
       S.exporting=true; const frames=Math.max(1,Math.round(S.total*fps)); let ve=null, ae=null, bl=null;
@@ -1046,13 +1095,28 @@
     const KW={mix:35,adim:0,fmt:'dikey',sure:0,tempo:'orta',stil:'tanitim',tohum:0,logo:false,baslik:'',muzik:null,mlib:null,onizle:null,sentetik:false};
     const GPOOL={ enerjik:['yakin','sol','sag','parla','hizli','kaydirdiag','zoomblur'], sinematik:['yumusak','bulanik','uzaklas','capraz','parla'], tanitim:['sol','sag','yumusak','silme','capraz','sagsilme','altsilme'], eglenceli:['daire','yildiz','noktalar','kare','saat','elmas','mercek','yumusak'], sakin:['yumusak','bulanik','uzaklas','parla','capraz'], retro:['yumusak','sol','mozaik','piksel','capraz'] };
     const KSTIL={
-      enerjik:{ad:'Enerjik',acik:'Hızlı, canlı',tempo:'hizli',gs:.3,gec:['hizli','zoomblur','carpis','kaydirdiag','rgb','titre','patla','cevir'],filt:'hd'},
-      sinematik:{ad:'Sinematik',acik:'Yavaş, sinema renkleri',tempo:'sakin',gs:.9,gec:['yumusak','bulanik','uzaklas','capraz'],filt:'tealor'},
-      tanitim:{ad:'Tanıtım',acik:'Net ve profesyonel',tempo:'orta',gs:.5,gec:['sol','yumusak','sagsilme','kapi','perdey','daire','altsilme'],filt:'hd'},
-      eglenceli:{ad:'Eğlenceli',acik:'Renkli şekiller',tempo:'hizli',gs:.5,gec:['noktalar','yildiz','satranc','girdap','mercek','kare','saat','elmas'],filt:'canli'},
-      sakin:{ad:'Sakin',acik:'Yumuşak, pastel',tempo:'sakin',gs:.9,gec:['yumusak','bulanik','parla','capraz'],filt:'pastel'},
-      retro:{ad:'Retro',acik:'Eski kamera havası',tempo:'orta',gs:.45,gec:['glitch','rgb','titre','piksel','mozaik','sol'],filt:'doksan'}
+      sinematik:{ad:'Sinematik',acik:'Yavaş, sinema renkleri',tempo:'sakin',gs:.9,gec:['odak_kaydir','film_bulanik','isik_altin','yumusak','kararma','uzaklas','capraz'],filt:'sinema'},
+      minimal:{ad:'Minimal',acik:'Sade ve temiz',tempo:'orta',gs:.6,gec:['yumusak','capraz','kararma','ustune_kay','silme'],filt:'dogal'},
+      eglenceli:{ad:'Eğlenceli',acik:'Renkli, neşeli',tempo:'hizli',gs:.5,gec:['noktalar','yildiz','pembe_patla','spin','kutu_dagil','satranc','girdap','mercek','kare','saat','elmas'],filt:'canli'},
+      enerjik:{ad:'Enerjik',acik:'Hızlı, canlı',tempo:'hizli',gs:.3,gec:['hizli','zoomblur','bulanik_kayma','flas_zoom','dikey_bulanik','kaydirdiag','carpis','rgb','spin','patla'],filt:'hd'},
+      zarif:{ad:'Zarif',acik:'Yumuşak ışıklı',tempo:'sakin',gs:.9,gec:['isik_altin','film_bulanik','odak_kaydir','yumusak','beyaz_solma','capraz'],filt:'kremsi'},
+      luks:{ad:'Lüks',acik:'Altın ışıltılı',tempo:'sakin',gs:.8,gec:['altin_cizgi','isik_altin','mercek_patla','kararma','yumusak','film_bulanik'],filt:'sinema'},
+      romantik:{ad:'Romantik',acik:'Pembe, yumuşak',tempo:'sakin',gs:.9,gec:['isik_pembe','pembe_patla','beyaz_solma','film_bulanik','odak_kaydir','yumusak'],filt:'sicak'},
+      dinamik:{ad:'Dinamik',acik:'Kayan, hareketli',tempo:'hizli',gs:.4,gec:['bulanik_kayma','panel','gerilme','ustune_kay','dilimli_cam','kaydirdiag','dikey_bulanik','sol','sag'],filt:'hd'},
+      gece:{ad:'Gece',acik:'Neon, parıltılı',tempo:'orta',gs:.45,gec:['sinyal','dikey_flas','simsek','rgb','glitch','dilim_glitch','renkflas'],filt:'gece'},
+      retro:{ad:'Retro',acik:'Eski kamera havası',tempo:'orta',gs:.45,gec:['glitch','rgb','titre','sinyal','dilim_glitch','piksel','mozaik','sol'],filt:'retro'},
+      tanitim:{ad:'Kurumsal',acik:'Net ve profesyonel',tempo:'orta',gs:.5,gec:['sol','sag','ustune_kay','yumusak','sagsilme','altsilme','odak_kaydir','kapi'],filt:'hd'},
+      story:{ad:'Story',acik:'Orta tempo, kayarak',tempo:'orta',gs:.45,gec:['sol','sag','ustune_kay','gerilme','bulanik_kayma','panel','yukari'],filt:'canli'},
+      isiltili:{ad:'Işıltılı',acik:'Işık patlamalı',tempo:'orta',gs:.6,gec:['isik_turuncu','isik_altin','isik_pembe','sari_patla','mercek_patla','altin_cizgi','pembe_patla'],filt:'parlak'},
+      dramatik:{ad:'Dramatik',acik:'Karanlık, vurgulu',tempo:'sakin',gs:.7,gec:['kararma','simsek','flas_zoom','dikey_flas','zoomblur','uzaklas'],filt:'koyu'},
+      nostaljik:{ad:'Nostaljik',acik:'Sepya, eski film',tempo:'sakin',gs:.8,gec:['film_bulanik','isik_turuncu','beyaz_solma','yumusak','capraz'],filt:'film'},
+      klasik:{ad:'Klasik siyah beyaz',acik:'Siyah beyaz, sade',tempo:'sakin',gs:.8,gec:['kararma','yumusak','capraz','silme','beyaz_solma'],filt:'bw'},
+      canli:{ad:'Canlı',acik:'Parlak renkler',tempo:'hizli',gs:.4,gec:['renkflas','pembe_patla','sari_patla','spin','noktalar','bulanik_kayma','flas_zoom'],filt:'canli'},
+      akiskan:{ad:'Akışkan',acik:'Yumuşak akan geçişler',tempo:'orta',gs:.6,gec:['bulanik_kayma','dikey_bulanik','odak_kaydir','dalga2','gerilme','film_bulanik','yumusak'],filt:'dogal'},
+      vurucu:{ad:'Vurucu',acik:'Güçlü vuruşlu',tempo:'hizli',gs:.25,gec:['flas_zoom','simsek','dikey_flas','carpis','patla','titre','hizli'],filt:'koyu'},
+      sakin:{ad:'Sakin',acik:'Yumuşak, dingin',tempo:'sakin',gs:.9,gec:['yumusak','film_bulanik','odak_kaydir','beyaz_solma','capraz','uzaklas'],filt:'soluk'}
     };
+    Object.keys(KSTIL).forEach(k=>{ GPOOL[k]=KSTIL[k].gec; });
     async function kwAnaliz(m){
       if(m.kind!=='video') return null; if(m._an) return m._an;
       const W=48,H=Math.max(8,Math.round(48*(m.h||9)/Math.max(1,m.w||16))), cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d',{willReadFrequently:true});
@@ -1259,7 +1323,8 @@
       ajCiz(1); await bekle(quick?0:500);
       let mid=KW._mid||null; if(!mid){ try{ const M0=KW.muzik; if(M0&&M0.t==='lib'){ const x=KW.mlib[M0.i]; const bl=await (await fetch(x.url)).blob(); const m=await ekleDosya(new File([bl],x.ad+'.mp3',{type:bl.type||'audio/mpeg'})); if(m) mid=m.id; } else if(M0&&M0.t==='dos'){ const m=await ekleDosya(M0.f); if(m) mid=m.id; } KW._mid=mid; }catch(_){ toast('Müzik eklenemedi, müziksiz kuruluyor'); } }
       ajCiz(2); await bekle(quick?0:500);
-      try{ otoKurgu({fmt:KW.fmt,sure:KW.sure,tempo:KW.tempo,stil:KW.stil,kes:KW.kes!==false,tohum:KW.tohum,baslik:(KW.baslik||'').trim(),muzik:mid,mix:KW.mix,sesm:KW.sesm}); }catch(err){ if(w) w.innerHTML='<div class="fkWbek"><h2>Kurulamadı</h2><p class="fkWs">Videolarını kontrol edip tekrar dene.</p><button class="btn pri" data-w="degis">Geri dön</button></div>'; return; }
+      let vrs=null; try{ if(mid&&KW.kes!==false) vrs=await vurusBul(M(+mid)); }catch(_){}
+      try{ otoKurgu({fmt:KW.fmt,sure:KW.sure,tempo:KW.tempo,stil:KW.stil,kes:KW.kes!==false,tohum:KW.tohum,baslik:(KW.baslik||'').trim(),muzik:mid,mix:KW.mix,sesm:KW.sesm,vurus:vrs}); }catch(err){ if(w) w.innerHTML='<div class="fkWbek"><h2>Kurulamadı</h2><p class="fkWs">Videolarını kontrol edip tekrar dene.</p><button class="btn pri" data-w="degis">Geri dön</button></div>'; return; }
       if(KW.stab){ try{ const cl=S.clips.filter(c=>{ const mm=M(c.mid); return mm&&mm.kind==='video'&&(c.out-c.in)<=60; }); for(let i=0;i<cl.length;i++){ ajCiz(3,'Sallantı azaltılıyor: '+(i+1)+' / '+cl.length,i/Math.max(1,cl.length)); const mm=M(cl[i].mid); cl[i].stab=await stabHesap(mm,cl[i].in,cl[i].out,null,()=>false); } }catch(_){ toast('Sallantı azaltılamadı, videolar olduğu gibi kaldı'); } }
       ajCiz(3); await bekle(quick?0:500);
       try{ S.clips.forEach(c=>{ if(mid){ c.vol=Math.min(c.vol==null?1:c.vol,.9); } }); }catch(_){}

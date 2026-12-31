@@ -1475,17 +1475,17 @@
   Veri.ayarlar().then(function (a) { BZ.ay = a || {}; try { bankaCiz(); } catch (e) {} try { yzCiz(); } catch (e) {} }).catch(function () {});
   function trSade(t) { return String(t || '').replace(/İ/g, 'i').replace(/I/g, 'i').toLowerCase().replace(/ı/g, 'i').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u'); }
   function sureYaz(sn) { if (!(sn > 0)) return ''; sn = Math.round(sn); var d = Math.floor(sn / 60), n = sn % 60; return d + ':' + (n < 10 ? '0' : '') + n; }
-  var SR = { kuyruk: [], calisan: 0 };
+  var SQ = { kuyruk: [], calisan: 0 };
   function sureSira(ml) {
     var kt = document.querySelector('.muzikKutu'); if (kt && !kt.open) return;
-    ml.forEach(function (z) { if (z.m._sure == null && !z.m._yok && SR.kuyruk.indexOf(z) < 0) SR.kuyruk.push(z); }); sureIs();
+    ml.forEach(function (z) { if (z.m._sure == null && !z.m._yok && SQ.kuyruk.indexOf(z) < 0) SQ.kuyruk.push(z); }); sureIs();
   }
   function sureIs() {
-    while (SR.calisan < 2 && SR.kuyruk.length) {
-      var z = SR.kuyruk.shift(); if (z.m._sure != null) continue; SR.calisan++;
+    while (SQ.calisan < 2 && SQ.kuyruk.length) {
+      var z = SQ.kuyruk.shift(); if (z.m._sure != null) continue; SQ.calisan++;
       (function (z) {
         var a = new Audio(), bit = false;
-        function son(sn) { if (bit) return; bit = true; z.m._sure = sn > 0 && isFinite(sn) ? sn : 0; try { a.removeAttribute('src'); a.load(); } catch (e) {} SR.calisan--; var el = document.querySelector('#muzikListe [data-sure="' + z.i + '"]'); if (el) el.textContent = sureYaz(z.m._sure); sureIs(); }
+        function son(sn) { if (bit) return; bit = true; z.m._sure = sn > 0 && isFinite(sn) ? sn : 0; try { a.removeAttribute('src'); a.load(); } catch (e) {} SQ.calisan--; var el = document.querySelector('#muzikListe [data-sure="' + z.i + '"]'); if (el) el.textContent = sureYaz(z.m._sure); sureIs(); }
         a.preload = 'metadata'; a.onloadedmetadata = function () { son(a.duration); }; a.onerror = function () { son(0); }; setTimeout(function () { son(0); }, 8000);
         Promise.resolve(Veri.url(z.m, 'muzikler')).then(function (u) { a.src = u; }).catch(function () { son(0); });
       })(z);

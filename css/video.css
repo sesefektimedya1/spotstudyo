@@ -975,3 +975,10 @@ label.btn:has(#fkA)::before{content:"\266A";font-size:22px}
 .fkW .fkSw b{font-size:14px!important}
 .fkSw i{width:44px;height:26px}.fkSw i::after{width:20px;height:20px}.fkSw.on i::after{transform:translateX(18px)}
 .fkKsB .fkKo .fkKi{display:flex;align-items:center;justify-content:center;color:#fff;background:#3a3f4d}
+
+.fkYk{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;background:rgba(8,12,18,.88);display:grid;place-items:center;z-index:99999;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.fkYk svg{position:absolute;inset:8px;width:88px;height:88px;transform:rotate(-90deg)}
+.fkYk circle{fill:none;stroke-width:3.4}
+.fkYk .a{stroke:rgba(255,255,255,.15)}
+.fkYk .b{stroke:#1fd6c8;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:119.4;transition:stroke-dashoffset .15s linear}
+.fkYk b{position:relative;color:#fff;font:700 20px/1 system-ui,sans-serif}

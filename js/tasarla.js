@@ -85,7 +85,7 @@ function islem(a){ var L=selL(); if(a==='cokluB'){ S.coklu=!S.coklu; durum(); ip
 $('#arac').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b&&!b.disabled) islem(b.dataset.a); });
 $('#ugeri').onclick=geriAl; $('#uileri').onclick=ileriAl; $('#uoyna').onclick=function(){ if(S.play){ S.play=false; draw(); } else oynat(); };
 $('#geri').onclick=function(){ location.href='sablon?k=benim'; };
-$('#zm').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; S.zem=b.dataset.z; $$('#zm button').forEach(function(x){ x.classList.toggle('on',x===b); }); draw(); });
+$('#zm').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||!b.dataset.z) return; S.zem=b.dataset.z; $$('#zm button').forEach(function(x){ x.classList.toggle('on',x===b); }); draw(); });
 
 /* ---------- işaretçi (dokunma / fare) ---------- */
 var P={},G=null,sonDokun={id:null,t:0};
@@ -214,4 +214,7 @@ document.addEventListener('contextmenu',function(e){ if(e.target.closest('#ov'))
   OZEL.hazir.catch(function(){}).then(function(){ if(d){ return OZEL.al(d).then(function(o){ if(o&&o.list&&!o.png){ basla(o.tf,o.list,o.id,o.ad); } else if(o&&o.png){ toast('PNG şablonlar düzenlenmez, yeniden yükleyebilirsin'); } }); }
     if(tf==='d'||tf==='y'){ basla(tf); return; }
     return OZEL.al('_taslak').then(function(t){ if(t&&t.list&&t.list.length){ var b=$('#devam'); b.style.display='block'; b.onclick=function(){ basla(t.tf,t.list); }; } }); }); })();
+(function(){ var tb=$('#tamB'), y=$('#yan'); if(!tb||!y) return; function et(){ tb.textContent=y.classList.contains('kapali')?'Araçlar':'Tam sayfa'; setTimeout(fit,30); }
+ tb.addEventListener('click',function(){ y.classList.toggle('kapali'); et(); });
+ if(window.MutationObserver) new MutationObserver(et).observe(y,{attributes:true,attributeFilter:['class']}); })();
 })();

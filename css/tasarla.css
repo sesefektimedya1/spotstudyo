@@ -109,3 +109,7 @@ svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke
  .ray button.on{border-left-color:#5B8CFF}
  .pn{padding:14px}
 }
+
+.zm .tamB{border-color:#5B8CFF;color:#cfe0ff;margin-left:6px}
+@media(min-width:900px){.zm .tamB{display:none}}
+.zm .tamB{white-space:nowrap}
